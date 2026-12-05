@@ -63,7 +63,6 @@ i break into things for a living.
            check team member, 2015-2016; penetration tester at dxc, 2016-2018
 <span class="k">cves</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product }}){{ end }}
            plus a <a href="{{ "research/#acknowledgements" | relURL }}">synology acknowledgement</a>, 2020
-<span class="k">writing</span>{{ len $w.covertswarm }} pieces at covertswarm, {{ len $w.bridewell }} articles at bridewell, plus press
 <span class="k">built</span><a href="https://github.com/smittix/intercept">intercept</a>, an open-source sigint platform
 <span class="k">into</span>red teaming, hardware, ai security
 <span class="k">off duty</span>radio <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, sdr, satellites
@@ -146,7 +145,6 @@ SHALL WE PLAY A GAME?
         <p>Penetration testing since 2015. Previously Head of Offensive Security and Head of Penetration Testing at Bridewell, where I spent seven years, built the offensive security team from one tester to more than 20, and led the company through NCSC CHECK accreditation. Before that I was a CESG CHECK Team Member and a penetration tester at DXC Technology.</p>
         <ul>
           <li>CVEs: {{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ $c.Params.product }}){{ end }}, plus a <a href="{{ "research/#acknowledgements" | relURL }}">Synology acknowledgement</a>, 2020</li>
-          <li>Writing: {{ len $w.covertswarm }} pieces at CovertSwarm, {{ len $w.bridewell }} articles at Bridewell, plus press</li>
           <li>I built <a href="https://github.com/smittix/intercept">iNTERCEPT</a>, an open-source SIGINT platform</li>
         </ul>
         <p class="dim">Off the clock I'm a radio amateur, <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>. <a href="{{ "cv/" | relURL }}">CV</a> · <a href="{{ "research/" | relURL }}">Research</a> · <a href="{{ "about/" | relURL }}">More about me</a>.</p>

@@ -58,16 +58,16 @@ i break into things for a living.
 
 <span class="hl">track record</span>
 <span class="k">roles</span>head of offensive security and head of penetration testing at bridewell, seven years
-      built the team from one tester to more than 20
-      led bridewell through ncsc check accreditation
-      check team member, 2015-2016; penetration tester at dxc, 2016-2018
+           built the team from one tester to more than 20
+           led bridewell through ncsc check accreditation
+           check team member, 2015-2016; penetration tester at dxc, 2016-2018
 <span class="k">cves</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product }}){{ end }}
-      plus a <a href="{{ "research/#acknowledgements" | relURL }}">synology acknowledgement</a>, 2020
+           plus a <a href="{{ "research/#acknowledgements" | relURL }}">synology acknowledgement</a>, 2020
 <span class="k">writing</span>{{ len $w.covertswarm }} pieces at covertswarm, {{ len $w.bridewell }} articles at bridewell, plus press
 <span class="k">built</span><a href="https://github.com/smittix/intercept">intercept</a>, an open-source sigint platform
 <span class="k">into</span>red teaming, hardware, ai security
-off the clock: radio <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, sdr, satellites
-more: <a href="{{ "cv/" | relURL }}">/cv</a> · <a href="{{ "research/" | relURL }}">/research</a> · <a href="{{ "about/" | relURL }}">/about</a></pre></template>
+<span class="k">off duty</span>radio <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, sdr, satellites
+<span class="k">more</span><a href="{{ "cv/" | relURL }}">/cv</a> · <a href="{{ "research/" | relURL }}">/research</a> · <a href="{{ "about/" | relURL }}">/about</a></pre></template>
 
   <template data-cmd="ai"><pre class="block"><span class="k">inference</span>getting models running fast and cheap on real hardware
 <span class="k">tools</span>a handful of ai-powered tools built on top of that

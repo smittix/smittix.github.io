@@ -31,6 +31,13 @@
   <h2 id="writing">Write-ups elsewhere</h2>
   {{- partial "writing-list.html" . }}
 
+  <h2 id="talks">Podcasts and talks</h2>
+  <ul>
+    {{- range site.Data.talks.podcasts }}
+    <li><a href="{{ .url }}">{{ .title }}</a> <span class="dim">{{ .show }}, {{ (time .date).Format "2 Jan 2006" }}, {{ .length }}</span><br>{{ .note }}</li>
+    {{- end }}
+  </ul>
+
   <h2 id="press">Press</h2>
   <p>Places I've been quoted. The links live on my <a href="{{ $w.bio }}">CovertSwarm bio</a>.</p>
   <ul>

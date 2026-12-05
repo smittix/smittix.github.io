@@ -34,7 +34,7 @@
     pwd: function () { line("/home/smittix"); },
     echo: function (arg) { line(arg || ""); }
   };
-  var aliases = { "?": "help", man: "help", about: "whoami", resume: "cv", research: "cves", articles: "writing", writeups: "writing", blog: "posts", email: "contact", falken: "joshua", "ls -la": "ls", "ls -l": "ls" };
+  var aliases = { "?": "help", man: "help", about: "whoami", resume: "cv", research: "cves", articles: "writing", writeups: "writing", podcast: "talks", podcasts: "talks", blog: "posts", email: "contact", falken: "joshua", "ls -la": "ls", "ls -l": "ls" };
   var completable = Object.keys(templates).concat(["clear", "plain", "cd"]).filter(function (c) { return c !== "joshua"; }).sort();
 
   function line(text, cls) {

@@ -21,7 +21,7 @@
       </div>
     </div>
     <ul class="chips" aria-label="Run a command">
-      {{- $cmds := slice "help" "whoami" "cves" "cv" "projects" "writing" "ai" "radio" "setup" }}
+      {{- $cmds := slice "help" "whoami" "cves" "cv" "projects" "writing" "talks" "ai" "radio" "setup" }}
       {{- with $r.current }}{{ $cmds = $cmds | append "reading" }}{{ end }}
       {{- $cmds = $cmds | append "contact" }}
       {{- range $cmds }}
@@ -38,6 +38,7 @@
 <span class="k">cv</span>roles and experience
 <span class="k">projects</span>things i build
 <span class="k">writing</span>articles and press
+<span class="k">talks</span>podcasts and talks
 <span class="k">ai</span>inference, ai tools, ai security
 <span class="k">posts</span>the blog
 <span class="k">radio</span>{{ $s.callsign }}
@@ -89,6 +90,11 @@ details: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
   <template data-cmd="writing"><pre class="block">{{ len $w.covertswarm }} pieces at covertswarm, {{ len $w.bridewell }} articles at bridewell, plus press
 {{ range $w.covertswarm }}{{ with .date }}{{ (time .).Format "2006-01-02" }}{{ else }}          {{ end }}  <a href="{{ .url }}">{{ .title }}</a>
 {{ end }}all of them: <a href="{{ "research/#writing" | relURL }}">/research#writing</a></pre></template>
+
+  <template data-cmd="talks"><pre class="block">{{ range site.Data.talks.podcasts }}<span class="k">podcast</span><a href="{{ .url }}">{{ lower .short }}</a>
+           {{ lower .show }}, {{ (time .date).Format "2006-01-02" }}
+           {{ .blurb }}
+{{ end }}all of them: <a href="{{ "research/#talks" | relURL }}">/research#talks</a></pre></template>
 
   <template data-cmd="cv"><pre class="block"><span class="ok">{{ $s.role | lower }}</span>, {{ $s.employer }}           nov 2025 - now
 head of offensive security, bridewell    2021 - 2025
@@ -185,6 +191,16 @@ SHALL WE PLAY A GAME?
         {{- end }}
       </ul>
       <p><a href="{{ "research/#writing" | relURL }}">All write-ups, including Bridewell</a></p>
+    </section>
+
+    <section id="talks" aria-labelledby="h-talks">
+      <h2 id="h-talks">talks</h2>
+      <ul>
+        {{- range site.Data.talks.podcasts }}
+        <li><time datetime="{{ (time .date).Format "2006-01-02" }}" class="dim">{{ (time .date).Format "2006-01-02" }}</time> <a href="{{ .url }}">{{ .short }}</a>, {{ .show }}</li>
+        {{- end }}
+      </ul>
+      <p><a href="{{ "research/#talks" | relURL }}">Podcasts and talks</a></p>
     </section>
 
     <section id="ai" aria-labelledby="h-ai">

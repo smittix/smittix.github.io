@@ -17,9 +17,6 @@ covertswarm:
   - title: "iNTERCEPT – How A Small RF Experiment Turned Into A Community SIGINT Platform"
     date: 2026-02-16
     url: https://www.covertswarm.com/post/intercept-rf-experiment-community-sigint-platform
-  - title: "Podcast S2 E7: The Ghost in the Machine (operational technology)"
-    date: 2026-02-02
-    url: https://www.covertswarm.com/podcasts/s2-e7-ghost-in-the-machine-operational-technology
 bridewell:
   - title: "CVE-2024-44678: Identified Vulnerability in Gigastone Wi-Fi Range Extenders"
     date: 2024-09-24

@@ -81,7 +81,13 @@ experience:
 community:
   - what: Fedora Project, UK Ambassador
     when: Mar 2012 to now
-    detail: Representing Fedora in the UK, helping new contributors in, and acting as a link between Fedora and other open-source projects.
+    detail: >-
+      In 2014 I helped Fedora with the response to the Bash Shellshock bug
+      (the Shellshocked badge). I've been a UK ambassador since 2012,
+      representing Fedora here, helping new contributors in, and acting as
+      a link between Fedora and other open-source projects. I've also
+      written for Planet Fedora, tagged packages, and tested updates in
+      Bodhi. The record is on my [Fedora badges](https://badges.fedoraproject.org/userpast/smittix) page.
   - what: Rosslyn School, Parent Governor (IT)
     when: 2013 to 2014
 

@@ -57,7 +57,7 @@
   <section class="role">
     <h3>{{ .what }}</h3>
     <p class="when">{{ .when }}</p>
-    {{- with .detail }}<p>{{ . }}</p>{{ end }}
+    {{- with .detail }}<p>{{ . | markdownify }}</p>{{ end }}
   </section>
   {{- end }}
   <p>Amateur radio: <a href="{{ "radio/" | relURL }}">{{ site.Params.callsign }}</a>, UK Foundation licence since April 2026.</p>

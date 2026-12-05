@@ -21,7 +21,7 @@ I spend a lot of my time on AI inference: getting models running fast and cheap 
 
 ## Linux
 
-I'm a massive Linux fan, with a soft spot for **Fedora**. I've been one of Fedora's UK ambassadors since 2012, and I was using Red Hat before Fedora existed (Red Hat Linux 6, I think).
+I'm a massive Linux fan, with a soft spot for **Fedora**. I've been one of Fedora's UK ambassadors since 2012, and I was using Red Hat before Fedora existed (Red Hat Linux 6, I think). In 2014 I helped Fedora with the response to the Bash Shellshock bug. I've also written for Planet Fedora, tagged packages and tested updates. The record is on my [Fedora badges](https://badges.fedoraproject.org/userpast/smittix) page.
 
 ## Radio
 

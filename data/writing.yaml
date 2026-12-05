@@ -1,17 +1,21 @@
-# Writing and press. CovertSwarm titles and dates from the CovertSwarm author
-# page. Bridewell titles, dates and URLs from
-# https://www.bridewell.com/authors/james-smith. Where I don't have the
-# article's own URL, the link goes to the CovertSwarm bio, which lists it.
+# Writing and press. CovertSwarm titles and dates from the articles
+# themselves. Bridewell titles, dates and URLs from
+# https://www.bridewell.com/authors/james-smith. Press quotes still
+# link to the CovertSwarm bio, which lists them.
 bio: https://www.covertswarm.com/authors/james-smith
 bridewell_bio: https://www.bridewell.com/authors/james-smith
 covertswarm:
-  - title: "CVE-2026-33145: When 'Just logging in' isn't just logging in. A look at XRDP"
+  - title: "Patching isn't the question anymore."
+    date: 2026-08-27
+    url: https://www.covertswarm.com/post/patching-isnt-the-question-anymore
+  - title: "When \"Just Logging In\" Isn't Just Logging In: A look at xrdp and CVE-2026-33145"
     date: 2026-04-28
     url: https://www.covertswarm.com/post/xrdp-cve-2026-33145-authenticated-command-execution
-  - title: "CVE-2026-33727: When 'Low privilege' isn't low enough: A Pi-Hole Story"
+  - title: "CVE-2026-33727 – When \"Low Privilege\" Isn't Low Enough: A Pi-hole LPE Story"
     date: 2026-04-14
     url: https://www.covertswarm.com/post/cve-2026-33727
-  - title: "iNTERCEPT - How A Small RF Experiment Turned Into A Community SIGINT Platform"
+  - title: "iNTERCEPT – How A Small RF Experiment Turned Into A Community SIGINT Platform"
+    date: 2026-02-16
     url: https://www.covertswarm.com/post/intercept-rf-experiment-community-sigint-platform
   - title: "Podcast S2 E7: The Ghost in the Machine (operational technology)"
     date: 2026-02-02

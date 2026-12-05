@@ -5,6 +5,7 @@ items:
     slug: intercept
     url: https://github.com/smittix/intercept
     site: https://www.intercept-sigint.com/
+    article: https://www.covertswarm.com/post/intercept-rf-experiment-community-sigint-platform
     lang: Python
     licence: Apache-2.0
     stars: "2.5k"

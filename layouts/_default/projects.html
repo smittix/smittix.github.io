@@ -11,7 +11,7 @@
     <h2>{{ .name }}</h2>
     <p class="when">{{ with .lang }}{{ . }} · {{ end }}{{ with .licence }}{{ . }} · {{ end }}★ {{ .stars }}{{ if .fork }} · fork{{ end }}</p>
     <p>{{ .blurb }}</p>
-    <p><a href="{{ .url }}">Code on GitHub</a>{{ with .site }} · <a href="{{ . }}">{{ replaceRE "^https?://(www\\.)?([^/]+)/?$" "$2" . }}</a>{{ end }}</p>
+    <p><a href="{{ .url }}">Code on GitHub</a>{{ with .site }} · <a href="{{ . }}">{{ replaceRE "^https?://(www\\.)?([^/]+)/?$" "$2" . }}</a>{{ end }}{{ with .article }} · <a href="{{ . }}">CovertSwarm write-up</a>{{ end }}</p>
   </section>
   {{- end }}
   <section class="role" id="redacted">

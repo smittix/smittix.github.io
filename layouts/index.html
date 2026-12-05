@@ -52,10 +52,13 @@ more: <a href="{{ "about/" | relURL }}">/about</a></pre></template>
   <template data-cmd="ai"><pre class="block"><span class="k">inference</span>getting models running fast and cheap on real hardware
 <span class="k">tools</span>a handful of ai-powered tools built on top of that
 <span class="k">security</span>how ai systems get attacked, and how to stop it
+<span class="k">classified</span><span class="err">[REDACTED]</span> a couple of tools in the works i can't talk about yet
 more: <a href="{{ "about/#ai" | relURL }}">/about#ai</a></pre></template>
 
   <template data-cmd="projects"><pre class="block">{{ range $proj }}<a href="{{ .url }}">{{ printf "%-11s" (lower .slug) }}</a> {{ printf "%-21s" .short }} ★ {{ .stars }}
-{{ end }}more: <a href="{{ "projects/" | relURL }}">/projects</a></pre></template>
+{{ end }}<span class="err">[REDACTED]</span>  <span class="dim">classified           ★ ?</span>
+<span class="err">[REDACTED]</span>  <span class="dim">classified           ★ ?</span>
+more: <a href="{{ "projects/" | relURL }}">/projects</a></pre></template>
 
   <template data-cmd="posts"><pre class="block">{{ range $posts }}{{ .Date.Format "2006-01-02" }}  <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if lt .Date.Year $s.oldBefore }} <span class="dim">(old)</span>{{ end }}
 {{ end }}all of them: <a href="{{ "posts/" | relURL }}">/posts</a></pre></template>
@@ -106,7 +109,7 @@ SHALL WE PLAY A GAME?
 
     <section id="ai" aria-labelledby="h-ai">
       <h2 id="h-ai">ai</h2>
-      <p>I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. <a href="{{ "about/#ai" | relURL }}">More on that</a>.</p>
+      <p>I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. There's also a couple of tools in the works I can't talk about yet. <a href="{{ "about/#ai" | relURL }}">More on that</a>.</p>
     </section>
 
     <section id="projects" aria-labelledby="h-projects">

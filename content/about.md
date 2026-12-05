@@ -17,7 +17,7 @@ I'm a **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james
 
 ## AI {#ai}
 
-I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. iNTERCEPT itself was built with AI as a coding partner.
+I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. There's also a couple of tools in the works I can't talk about yet. iNTERCEPT itself was built with AI as a coding partner.
 
 ## Linux
 

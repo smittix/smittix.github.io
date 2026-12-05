@@ -17,13 +17,13 @@ aliases:
 
 So, I got sucked into the vortex of social media the other night and noticed these quirky little red thingies a few people were using to boost their WiFi range. After some detective work (thanks, Amazon!), I stumbled upon these tiny travel routers from Gigastone, and guess what? They were a steal, just £18.99 for a pair!
 
-{{< image src="/images/gigastone1.png" alt="" position="center" style="display: block; margin: 0 auto; max-width: 80%; height: auto;" >}}
+{{< image src="/images/gigastone1.jpg" alt="" position="center" style="display: block; margin: 0 auto; max-width: 80%; height: auto;" >}}
 
 Naturally, I couldn't resist snagging a couple. I mean, they practically screamed "hack me" for a tear-down post.
 
 ## Let’s open it up!
 
-{{< image src="/images/gigastone2.png" alt="" position="center" style="display: block; margin: 0 auto; max-width: 80%; height: auto;" >}}
+{{< image src="/images/gigastone2.jpg" alt="" position="center" style="display: block; margin: 0 auto; max-width: 80%; height: auto;" >}}
 
 Upon opening the device which was really simple with a pry tool and took near to no effort I was happy to see a Serial Peripheral Interface (SPI) NOR Flash chip (Red Box) and what looked to be Universal Asynchronous Receiver / Transmitter **(**UART) connectivity (Yellow Box).
 
@@ -37,7 +37,7 @@ I managed to get a console via the UART connection using some dupont wires and a
 
 Let’s move on to the SPI chip and see if we can dump the firmware using my trusty BusPirate 
 
-{{< image src="/images/gigastone4.png" alt="" position="center" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" >}}
+{{< image src="/images/gigastone4.jpg" alt="" position="center" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" >}}
 
 After a little Google-fu I found the datasheet for this particular chip which had the pin-outs which enabled me to hook it up to the BusPirate which dumped the firmware successfully now I could have a rummage through the file-system.
 

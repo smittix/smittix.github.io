@@ -22,4 +22,4 @@ I also wrote [radman](https://github.com/smittix/radman), a macOS app for progra
 
 ## Contact
 
-QSL and logbook details are on [QRZ](https://www.qrz.com/db/M7JZS). Anything else, email [hello@falkensmaze.uk](mailto:hello@falkensmaze.uk).
+QSL and logbook details are on [QRZ](https://www.qrz.com/db/M7JZS). Anything else, email {{< email >}}.

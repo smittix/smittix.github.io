@@ -21,4 +21,4 @@ The site is a static site on GitHub Pages. GitHub sees the usual web server deta
 
 ## Questions
 
-Email [hello@falkensmaze.uk](mailto:hello@falkensmaze.uk).
+Email {{< email >}}.

@@ -11,7 +11,7 @@ description: "How you can reuse the posts and code on smittix.net."
 
 **Screenshots and photos** of other people's products are mine unless stated, and the products belong to their makers.
 
-If you want to use something in a way that isn't covered, email [hello@falkensmaze.uk](mailto:hello@falkensmaze.uk).
+If you want to use something in a way that isn't covered, email {{< email >}}.
 
 ### MIT licence for code snippets
 

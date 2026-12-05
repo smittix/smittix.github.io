@@ -17,7 +17,7 @@
   {{ .Content }}
   {{- if eq .Section "posts" }}
   <footer class="post-foot">
-    <p class="small">Text is <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>, code snippets are <a href="{{ "licence/" | relURL }}">MIT</a>. Questions or corrections: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>.</p>
+    <p class="small">Text is <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>, code snippets are <a href="{{ "licence/" | relURL }}">MIT</a>. Questions or corrections: {{ partial "email.html" . }}.</p>
     <nav class="pager" aria-label="More posts">
       {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
       {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}

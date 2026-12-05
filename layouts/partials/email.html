@@ -1,0 +1,10 @@
+{{- /* Obfuscated email. The plain address is not written into the built HTML. */ -}}
+{{- with site.Params.email -}}
+{{- $parts := split . "@" -}}
+{{- if ge (len $parts) 2 -}}
+{{- $user := index $parts 0 -}}
+{{- $domain := delimit (after 1 $parts) "@" -}}
+{{- $label := printf "%s [at] %s" $user (replace $domain "." " [dot] ") -}}
+<a class="js-email" data-u="{{ $user | base64Encode }}" data-d="{{ $domain | base64Encode }}">{{ $label }}</a>
+{{- end -}}
+{{- end -}}

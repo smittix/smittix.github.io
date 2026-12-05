@@ -33,6 +33,6 @@ I got into computer security as a kid after watching *WarGames* and *Sneakers*. 
 
 ## This site
 
-The older posts are still here because people still find them. Newer research, including my CVEs, is under [research](/research/). If something's broken or you've got a question, email [hello@falkensmaze.uk](mailto:hello@falkensmaze.uk).
+The older posts are still here because people still find them. Newer research, including my CVEs, is under [research](/research/). If something's broken or you've got a question, email {{< email >}}.
 
 Smittix

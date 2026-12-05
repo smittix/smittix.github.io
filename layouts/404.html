@@ -10,6 +10,6 @@
     <li><a href="{{ "posts/" | relURL }}">All posts</a></li>
     <li><a href="{{ "research/" | relURL }}">Research and CVEs</a></li>
   </ul>
-  <p>If a link here is broken, tell me: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>.</p>
+  <p>If a link here is broken, tell me: {{ partial "email.html" . }}.</p>
 </section>
 {{ end }}

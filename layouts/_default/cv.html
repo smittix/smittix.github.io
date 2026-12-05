@@ -9,7 +9,7 @@
         <h1>{{ $cv.name }}</h1>
         <p><strong>{{ $cv.title }}</strong></p>
         <p class="dim">{{ $cv.location }}</p>
-        <p class="small"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> · <a href="https://github.com/smittix">github.com/smittix</a> · <a href="https://www.linkedin.com/in/smittix1/">linkedin.com/in/smittix1</a> · <a href="{{ site.Params.qrz }}">{{ site.Params.callsign }}</a></p>
+        <p class="small">{{- partial "email.html" . }} · <a href="https://github.com/smittix">github.com/smittix</a> · <a href="https://www.linkedin.com/in/smittix1/">linkedin.com/in/smittix1</a> · <a href="{{ site.Params.qrz }}">{{ site.Params.callsign }}</a></p>
       </div>
     </div>
   </header>

@@ -15,6 +15,6 @@ The home page is a terminal now. Type `help` and have a poke around. If that's n
 
 If you're here for iNTERCEPT, that's at [intercept-sigint.com](https://www.intercept-sigint.com/). My callsign is M7JZS, and there's a [radio page](/radio/) and a [QRZ page](https://www.qrz.com/db/M7JZS) if you want it.
 
-If something's broken, or you've got a question, drop me a line at [hello@falkensmaze.uk](mailto:hello@falkensmaze.uk).
+If something's broken, or you've got a question, drop me a line at {{< email >}}.
 
 Smittix

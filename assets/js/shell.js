@@ -54,7 +54,9 @@
   }
 
   function print(name) {
-    out.appendChild(templates[name].content.cloneNode(true));
+    var node = templates[name].content.cloneNode(true);
+    out.appendChild(node);
+    if (window.smittixRevealEmail) window.smittixRevealEmail(out);
   }
 
   function go(arg) {

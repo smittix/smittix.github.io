@@ -81,7 +81,7 @@ mobile    radtel rt-950 pro, radtel rt-4d (digital)
 antennas  vx1000 colinear 6m/2m/70cm, 40m long wire
 more: <a href="{{ "radio/" | relURL }}">/radio</a></pre></template>
 
-  <template data-cmd="contact"><pre class="block"><span class="k">email</span><a href="mailto:{{ $s.email }}">{{ $s.email }}</a>
+  <template data-cmd="contact"><pre class="block"><span class="k">email</span>{{- partial "email.html" . }}
 {{ range $s.social }}<span class="k">{{ lower .name }}</span><a href="{{ .url }}">{{ replaceRE "^https?://(www\\.)?" "" .url | strings.TrimSuffix "/" }}</a>
 {{ end }}<span class="k">qrz</span><a href="{{ $s.qrz }}">qrz.com/db/{{ $s.callsign }}</a>
 <span class="k">coffee</span><a href="{{ $s.coffee }}">buymeacoffee.com/smittix</a></pre></template>
@@ -150,7 +150,7 @@ SHALL WE PLAY A GAME?
 
     <section id="contact" aria-labelledby="h-contact">
       <h2 id="h-contact">contact</h2>
-      <p>Email <a href="mailto:{{ $s.email }}">{{ $s.email }}</a>. I'm also on {{ range $i, $x := $s.social }}{{ if $i }}, {{ end }}<a href="{{ $x.url }}"{{ with $x.rel }} rel="{{ . }}"{{ end }}>{{ $x.name }}</a>{{ end }}.</p>
+      <p>Email {{ partial "email.html" . }}. I'm also on {{ range $i, $x := $s.social }}{{ if $i }}, {{ end }}<a href="{{ $x.url }}"{{ with $x.rel }} rel="{{ . }}"{{ end }}>{{ $x.name }}</a>{{ end }}.</p>
       <p>If iNTERCEPT or a post saved you some time, you can <a href="{{ $s.coffee }}">buy me a coffee</a>.</p>
     </section>
   </div>

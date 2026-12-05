@@ -3,7 +3,7 @@ title: "Contact"
 description: "How to get hold of James Smith (smittix)."
 ---
 
-The best way to reach me is email: **[hello@falkensmaze.uk](mailto:hello@falkensmaze.uk)**.
+The best way to reach me is email: **{{< email >}}**.
 
 If you're reporting a problem with iNTERCEPT, a [GitHub issue](https://github.com/smittix/intercept/issues) is better, because other people can see it and help.
 

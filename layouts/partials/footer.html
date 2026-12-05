@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p class="links">
-      <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+      {{- partial "email.html" . }}
       {{- range .Site.Params.social }} <span aria-hidden="true">·</span> <a href="{{ .url }}"{{ with .rel }} rel="{{ . }}"{{ end }}>{{ .name }}</a>{{ end }}
       <span aria-hidden="true">·</span> <a href="{{ .Site.Params.qrz }}">QRZ</a>
       <span aria-hidden="true">·</span> <a href="{{ "posts/index.xml" | relURL }}">RSS</a>

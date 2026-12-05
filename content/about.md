@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "James Smith (smittix), Red Team Lead at CovertSwarm. I break into things for a living: penetration testing since 2015, previously Head of Offensive Security at Bridewell. CVEs, research, and iNTERCEPT. Off the clock: radio amateur M7JZS."
+description: "James Smith (smittix), hacker, security researcher and Red Team Lead at CovertSwarm. I break into things for a living: penetration testing since 2015, previously Head of Offensive Security at Bridewell. CVEs, research, and iNTERCEPT. Off the clock: radio amateur M7JZS."
 aliases:
   - /about-me/
   - /about-us/
@@ -9,17 +9,17 @@ aliases:
 
 {{< avatar >}}
 
-I'm **James Smith**, or **smittix** online. I break into things for a living: **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**, previously Head of Offensive Security and Head of Penetration Testing at Bridewell. I've been doing this professionally since 2015. The nick isn't anything special, just my surname mashed into Unix. Boring, I know.
+I'm **James Smith**, or **smittix** online. I'm a hacker and security researcher, and I break into things for a living: **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**, previously Head of Offensive Security and Head of Penetration Testing at Bridewell. I've been doing this professionally since 2015. The nick isn't anything special, just my surname mashed into Unix. Boring, I know.
 
-## Day job
+## Security
 
 I'm a **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security function from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I've been breaking into things professionally since 2015, including a year as a CESG CHECK Team Member and two years as a penetration tester at DXC Technology, and before that I did systems admin and IT management.
 
 I publish the bugs I find: [CVE-2026-33145](/research/cve-2026-33145/) in xrdp, [CVE-2026-33727](/research/cve-2026-33727/) in Pi-hole, [CVE-2024-44678](/research/cve-2024-44678/) in Gigastone, and a [Synology Security Bug Bounty](/research/#acknowledgements) acknowledgement in 2020. I've written about the work at CovertSwarm and, earlier, in eleven articles at Bridewell. I also built [iNTERCEPT](https://github.com/smittix/intercept), an open-source SIGINT platform. The long version is on my [CV](/cv/).
 
-## AI {#ai}
+## AI and security {#ai}
 
-I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. There's also a couple of tools in the works I can't talk about yet. iNTERCEPT itself was built with AI as a coding partner.
+For me AI and security go together. I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware, and I've built a handful of tools on top of that. Because I break things for a living, I'm just as interested in how AI systems get attacked, and in how AI can make offensive security work faster and sharper. There's also a couple of tools in the works I can't talk about yet. iNTERCEPT itself was built with AI as a coding partner.
 
 ## Linux
 

@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="links">
+      <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+      {{- range .Site.Params.social }} <span aria-hidden="true">·</span> <a href="{{ .url }}"{{ with .rel }} rel="{{ . }}"{{ end }}>{{ .name }}</a>{{ end }}
+      <span aria-hidden="true">·</span> <a href="{{ .Site.Params.qrz }}">QRZ</a>
+      <span aria-hidden="true">·</span> <a href="{{ "posts/index.xml" | relURL }}">RSS</a>
+      <span aria-hidden="true">·</span> <a href="{{ .Site.Params.coffee }}">Buy me a coffee</a>
+    </p>
+    <p class="small">
+      Posts are <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Code snippets in posts are <a href="{{ "licence/" | relURL }}">MIT</a>.
+      <a href="{{ "licence/" | relURL }}">Licence</a> <span aria-hidden="true">·</span> <a href="{{ "privacy/" | relURL }}">Privacy</a>
+      <span aria-hidden="true">·</span> © {{ now.Year }} {{ .Site.Params.author }}
+    </p>
+  </div>
+</footer>

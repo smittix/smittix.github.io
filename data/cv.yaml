@@ -1,0 +1,108 @@
+# Source of truth for /cv/. Dates and titles from LinkedIn (read 5 Dec 2026),
+# James's old CV and his answers on 5 Dec 2026. No home address or phone here.
+name: James Smith
+title: Red Team Lead, CovertSwarm
+location: Sheffield, England
+profile: >-
+  Red teamer who came up through systems administration and IT management
+  before moving into penetration testing in 2015. I lead red team work at
+  CovertSwarm. Before that I spent seven years at Bridewell, building and
+  running the offensive security team. I'm into operational technology,
+  hardware and RF. I built iNTERCEPT, an open-source SIGINT platform, and I
+  report the bugs I find in the open-source and embedded kit I use.
+ai:
+  summary: I spend a lot of my time on AI inference, getting models running fast and cheap on real hardware, and I've built a handful of tools on top of that. Breaking things is the day job, so I'm just as interested in how AI systems get attacked.
+  skills:
+    - AI inference engineering
+    - Building AI-powered tools
+    - AI security
+focus: Red teaming, network and web application testing, physical security, social engineering and operational technology.
+
+experience:
+  - org: CovertSwarm
+    roles:
+      - title: Red Team Lead
+        when: Nov 2025 to now
+        where: Full-time, remote
+  - org: Bridewell Consulting
+    note: Seven years, three overlapping roles, all to Nov 2025.
+    roles:
+      - title: Head of Offensive Security
+        when: Sep 2021 to Nov 2025
+        where: Reading, England
+        bullets:
+          - Built the offensive security function from scratch, from one tester to more than 20 penetration testers and 4 vulnerability management analysts.
+          - Led the company through NCSC CHECK accreditation.
+          - Launched AI and hardware testing service lines.
+          - Stayed hands-on with complex client work, and worked with sales, delivery and leadership to grow the services.
+      - title: Head of Penetration Testing
+        when: Jul 2019 to Nov 2025
+      - title: Principal Security Consultant and Team Lead
+        when: Sep 2018 to Nov 2025
+        bullets:
+          - Led the penetration testing team. Reviewed, designed and improved the testing methodology.
+          - Looked after the team's workload, development and day-to-day questions, and worked with the leadership team on strategy.
+  - org: DXC Technology
+    roles:
+      - title: Penetration Tester (Ethical Hacker)
+        when: Jan 2016 to Sep 2018
+        bullets:
+          - Part of the Threat and Vulnerability Management team.
+  - org: Employer not disclosed
+    roles:
+      - title: CESG CHECK Team Member (Penetration Tester)
+        when: Mar 2015 to Jan 2016
+        where: Nationwide
+        bullets:
+          - Security reviews for public and private sector customers.
+          - Web application, infrastructure and wireless testing, social engineering and firewall reviews, black, white and grey box.
+          - Wrote up findings and recommendations for each job.
+  - org: The Health Store
+    roles:
+      - title: IT Manager
+        when: Apr 2006 to Mar 2015
+        bullets:
+          - Ran the IT team and infrastructure, the budget and capital spend, and buying new kit.
+          - Installed and configured the servers, physical and virtual, plus HR, time and attendance and payroll systems and the Cisco phone system.
+          - Designed and looked after the company website.
+  - org: CompuSol Ltd
+    roles:
+      - title: Co-founder and Managing Director
+        when: Mar 2009 to May 2012
+        where: Nottinghamshire
+        bullets:
+          - IT and security services for homes and small to medium businesses.
+  - org: Centralised Services
+    roles:
+      - title: Systems Administrator
+        when: 2003 to 2005
+        where: Bulwell, Nottingham
+
+community:
+  - what: Fedora Project, UK Ambassador
+    when: Mar 2012 to now
+    detail: Representing Fedora in the UK, helping new contributors in, and acting as a link between Fedora and other open-source projects.
+  - what: Rosslyn School, Parent Governor (IT)
+    when: 2013 to 2014
+
+certs:
+  - name: CREST Registered Penetration Tester (CRT)
+    status: Held multiple times, currently lapsed
+  - name: CREST Practitioner Security Analyst (CPSA)
+    status: Held multiple times, currently lapsed
+  - name: Cyber Scheme Team Member (CSTM)
+    status: Feb 2015 to Feb 2018, expired
+  - name: Certified Ethical Hacker (CEH)
+  - name: Microsoft Certified Systems Engineer (MCSE)
+  - name: Microsoft Certified Professional (MCP)
+
+training:
+  - name: SANS SEC556, IoT Penetration Testing
+    when: Mar 2024
+  - name: NotSoSecure Advanced Infrastructure Hacking
+    when: Black Hat 2020
+
+education:
+  - name: Djanogly City Academy, A Level IT
+    when: 2000 to 2002
+  - name: Nottingham Bluecoat School, A Level IT

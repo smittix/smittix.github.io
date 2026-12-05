@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $p := site.Data.projects }}
+<section class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ ls ~/projects</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ .Content }}
+  {{- range $p.items }}
+  <section class="role" id="{{ .slug }}">
+    <h2>{{ .name }}</h2>
+    <p class="when">{{ with .lang }}{{ . }} · {{ end }}{{ with .licence }}{{ . }} · {{ end }}★ {{ .stars }}{{ if .fork }} · fork{{ end }}</p>
+    <p>{{ .blurb }}</p>
+    <p><a href="{{ .url }}">Code on GitHub</a>{{ with .site }} · <a href="{{ . }}">{{ replaceRE "^https?://(www\\.)?([^/]+)/?$" "$2" . }}</a>{{ end }}</p>
+  </section>
+  {{- end }}
+  <p class="small">Star counts as of {{ $p.asof }}. Everything else is on <a href="https://github.com/smittix">GitHub</a>.</p>
+</section>
+{{ end }}

@@ -1,0 +1,74 @@
+{{ define "main" }}
+{{- $cv := site.Data.cv }}
+<article class="wrap prose cv">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cat cv.txt</p>
+    <div class="cv-head">
+      {{- partial "avatar.html" (dict "size" 112 "eager" true) }}
+      <div>
+        <h1>{{ $cv.name }}</h1>
+        <p><strong>{{ $cv.title }}</strong></p>
+        <p class="dim">{{ $cv.location }}</p>
+        <p class="small"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> · <a href="https://github.com/smittix">github.com/smittix</a> · <a href="https://www.linkedin.com/in/smittix1/">linkedin.com/in/smittix1</a> · <a href="{{ site.Params.qrz }}">{{ site.Params.callsign }}</a></p>
+      </div>
+    </div>
+  </header>
+  <p class="no-print"><button class="btn" type="button" onclick="window.print()">print / save as PDF</button></p>
+
+  <h2 id="profile">Profile</h2>
+  <p>{{ $cv.profile }}</p>
+  <p><span class="dim">Focus:</span> {{ $cv.focus }}</p>
+
+  <h2 id="ai">AI</h2>
+  <p>{{ $cv.ai.summary }}</p>
+  <ul>{{ range $cv.ai.skills }}<li>{{ . }}</li>{{ end }}</ul>
+
+  <h2 id="experience">Experience</h2>
+  {{- range $cv.experience }}
+  <section class="role">
+    {{- $org := .org }}
+    {{- range $i, $r := .roles }}
+    <h3>{{ $r.title }}{{ if eq $i 0 }}<span class="dim">, </span><span class="org">{{ $org }}</span>{{ end }}</h3>
+    <p class="when">{{ $r.when }}{{ with $r.where }} · {{ . }}{{ end }}</p>
+    {{- with $r.bullets }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{- end }}
+  </section>
+  {{- end }}
+
+  <h2 id="research">Research</h2>
+  <ul>
+    {{- range sort (where site.RegularPages "Section" "research") "Date" "desc" }}
+    <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>, {{ .Params.product }}{{ with .Params.cwe }} ({{ . }}){{ end }}, {{ .Params.cvss }} {{ .Params.severity }}</li>
+    {{- end }}
+    <li>Open source: <a href="{{ "projects/" | relURL }}">iNTERCEPT, fedorable, radman and others</a></li>
+  </ul>
+
+  <h2 id="certs">Certifications</h2>
+  <ul>
+    {{- range $cv.certs }}<li>{{ .name }}{{ with .status }} <span class="dim">({{ . }})</span>{{ end }}</li>{{ end }}
+  </ul>
+  <h3>Training</h3>
+  <ul>
+    {{- range $cv.training }}<li>{{ .name }} <span class="dim">({{ .when }})</span></li>{{ end }}
+  </ul>
+
+  <h2 id="community">Community</h2>
+  {{- range $cv.community }}
+  <section class="role">
+    <h3>{{ .what }}</h3>
+    <p class="when">{{ .when }}</p>
+    {{- with .detail }}<p>{{ . }}</p>{{ end }}
+  </section>
+  {{- end }}
+  <p>Amateur radio: <a href="{{ "radio/" | relURL }}">{{ site.Params.callsign }}</a>, UK Foundation licence since April 2026.</p>
+
+  <h2 id="education">Education</h2>
+  <ul>
+    {{- range $cv.education }}<li>{{ .name }}{{ with .when }} <span class="dim">({{ . }})</span>{{ end }}</li>{{ end }}
+  </ul>
+
+  <h2 id="writing">Writing and press</h2>
+  <p>Recent write-ups are on <a href="{{ "research/" | relURL }}">the research page</a>. Press quotes and older articles are listed on my <a href="{{ site.Data.writing.bio }}">CovertSwarm bio</a>.</p>
+  <p class="print-only">Online version: {{ .Permalink }}</p>
+</article>
+{{ end }}

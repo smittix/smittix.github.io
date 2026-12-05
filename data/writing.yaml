@@ -1,0 +1,42 @@
+# Writing and press. Titles and dates from LinkedIn's publications list and the
+# CovertSwarm author page. Where I don't have the article's own URL, the link
+# goes to the CovertSwarm bio, which lists it.
+bio: https://www.covertswarm.com/authors/james-smith
+covertswarm:
+  - title: "CVE-2026-33145: When 'Just logging in' isn't just logging in. A look at XRDP"
+    date: 2026-04-28
+    url: https://www.covertswarm.com/post/xrdp-cve-2026-33145-authenticated-command-execution
+  - title: "CVE-2026-33727: When 'Low privilege' isn't low enough: A Pi-Hole Story"
+    date: 2026-04-14
+    url: https://www.covertswarm.com/post/cve-2026-33727
+  - title: "iNTERCEPT - How A Small RF Experiment Turned Into A Community SIGINT Platform"
+    url: https://www.covertswarm.com/post/intercept-rf-experiment-community-sigint-platform
+  - title: "Podcast S2 E7: The Ghost in the Machine (operational technology)"
+    date: 2026-02-02
+    url: https://www.covertswarm.com/podcasts/s2-e7-ghost-in-the-machine-operational-technology
+elsewhere:
+  - title: "Why Do Emergency Service Still Use the POCSAG/FLEX Protocol in 2024?"
+    outlet: Bridewell
+    date: 2024-08-30
+  - title: "What is Operational Technology Penetration Testing?"
+    outlet: Bridewell
+    date: 2023-06-12
+press:
+  - title: "Camera tricks: Privacy concerns raised after massive surveillance cam breach"
+    outlet: SC Media
+    date: 2021-03-11
+  - title: "Why your old phone is a thief's paradise"
+    outlet: Daily Mail
+    date: 2021-01-14
+  - title: "Alexa... stalk my wife!"
+    outlet: Daily Mail
+    date: 2020-11-20
+  - title: "Travelex disruption caused by devastating ransomware attack"
+    outlet: IT Pro
+    date: 2020-08-01
+  - title: "Quoted on ransomware and data exfiltration"
+    outlet: BBC News
+    month: Apr 2021
+  - title: "Quoted on webcam security and working from home"
+    outlet: The Independent
+    month: Apr 2020

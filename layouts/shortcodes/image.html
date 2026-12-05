@@ -1,0 +1,8 @@
+{{- /* Kept compatible with the old theme's image shortcode. style and position are ignored on purpose. */ -}}
+{{- $src := .Get "src" }}
+{{- $alt := .Get "alt" }}
+{{- $wide := eq (.Get "size") "wide" }}
+<figure class="fig{{ if $wide }} wide{{ end }}">
+  <a href="{{ $src | relURL }}"><img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"></a>
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

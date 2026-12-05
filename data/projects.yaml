@@ -1,0 +1,35 @@
+# Star counts are a snapshot, taken 5 Dec 2026. Update by hand now and then.
+asof: "Dec 2026"
+items:
+  - name: iNTERCEPT
+    slug: intercept
+    url: https://github.com/smittix/intercept
+    site: https://www.intercept-sigint.com/
+    lang: Python
+    licence: Apache-2.0
+    stars: "2.5k"
+    short: sdr / sigint console
+    blurb: A free, open-source platform that pulls the best signal intelligence tools into one web interface. Pagers, ADS-B, WiFi, Bluetooth, SSTV, satellite passes and plenty more, from cheap SDR hardware. It started as a small RF experiment and turned into a proper community project.
+  - name: fedorable
+    slug: fedorable
+    url: https://github.com/smittix/fedorable
+    lang: Shell
+    licence: GPL-3.0
+    stars: "131"
+    short: fedora post-install
+    blurb: A post-install setup script for Fedora Linux, for getting a fresh install how I like it without doing it all by hand.
+  - name: radman
+    slug: radman
+    url: https://github.com/smittix/radman
+    lang: Swift
+    stars: "3"
+    short: rt-950 pro manager
+    blurb: A native macOS manager for the Radtel RT-950 Pro. CPS import and export, USB programming and backups.
+  - name: btrpa-scan
+    slug: btrpa-scan
+    url: https://github.com/smittix/btrpa-scan
+    licence: Apache-2.0
+    stars: "8"
+    short: ble rpa resolver
+    fork: true
+    blurb: A Bluetooth Low Energy scanner that resolves Resolvable Private Addresses with Identity Resolving Keys. My fork.

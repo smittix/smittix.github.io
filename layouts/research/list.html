@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{- $w := site.Data.writing }}
+<section class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cat cves | sort -r</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ .Content }}
+  <div class="table-wrap">
+    <table>
+      <caption class="sr-only">CVEs I've found and reported</caption>
+      <thead><tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">CVSS</th><th scope="col">Affected</th><th scope="col">Fixed in</th><th scope="col">Published</th></tr></thead>
+      <tbody>
+      {{- range sort .Pages "Date" "desc" }}
+        <tr>
+          <td><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a></td>
+          <td>{{ .Params.product }}</td>
+          <td><span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></td>
+          <td>{{ .Params.affected }}</td>
+          <td>{{ .Params.fixed }}</td>
+          <td><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></td>
+        </tr>
+      {{- end }}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="writing">Write-ups elsewhere</h2>
+  <ul>
+    {{- range $w.covertswarm }}
+    <li><a href="{{ .url }}">{{ .title }}</a> <span class="dim">CovertSwarm{{ with .date }}, {{ (time .).Format "2 Jan 2006" }}{{ end }}</span></li>
+    {{- end }}
+    {{- range $w.elsewhere }}
+    <li>{{ .title }} <span class="dim">{{ .outlet }}, {{ (time .date).Format "2 Jan 2006" }}</span></li>
+    {{- end }}
+  </ul>
+
+  <h2 id="press">Press</h2>
+  <p>Places I've been quoted. The links live on my <a href="{{ $w.bio }}">CovertSwarm bio</a>.</p>
+  <ul>
+    {{- range $w.press }}
+    <li>{{ .title }} <span class="dim">{{ .outlet }}, {{ with .date }}{{ (time .).Format "2 Jan 2006" }}{{ else }}{{ .month }}{{ end }}</span></li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

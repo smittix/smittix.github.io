@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ ls {{ strings.TrimPrefix "/" .RelPermalink }}</p>
+    <h1>{{ .Title | lower }}</h1>
+  </header>
+  <ul class="tags">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Title | lower }}</a> <span class="dim">{{ .Count }}</span></li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

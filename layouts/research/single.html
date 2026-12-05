@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cat research/{{ lower .Params.cve }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ with .Params.tags }} <span aria-hidden="true">·</span> {{ range $i, $t := . }}{{ if $i }} {{ end }}<a class="tag" href="{{ (printf "tags/%s/" ($t | urlize)) | relURL }}">#{{ $t | lower }}</a>{{ end }}{{ end }}</p>
+  </header>
+  <dl class="kv">
+    <dt>cve</dt><dd>{{ .Params.cve }}{{ with .Params.ghsa }} <span class="dim">({{ . }})</span>{{ end }}</dd>
+    <dt>product</dt><dd>{{ .Params.product }}</dd>
+    <dt>severity</dt><dd><span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span>{{ with .Params.cvssNote }} <span class="dim">{{ . }}</span>{{ end }}</dd>
+    {{- with .Params.vector }}<dt>vector</dt><dd><code>{{ . }}</code></dd>{{ end }}
+    {{- with .Params.cwe }}<dt>weakness</dt><dd>{{ . }}</dd>{{ end }}
+    <dt>affected</dt><dd>{{ .Params.affected }}</dd>
+    <dt>fixed in</dt><dd>{{ .Params.fixed }}</dd>
+    {{- with .Params.disclosed }}<dt>published</dt><dd>{{ . }}</dd>{{ end }}
+    {{- with .Params.links }}<dt>links</dt><dd>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</dd>{{ end }}
+  </dl>
+  {{ .Content }}
+  <footer class="post-foot">
+    <p class="small">Text is <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>, code snippets are <a href="{{ "licence/" | relURL }}">MIT</a>. <a href="{{ "research/" | relURL }}">All research</a>.</p>
+  </footer>
+</article>
+{{ end }}

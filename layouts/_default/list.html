@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ ls -lt {{ strings.TrimPrefix "/" .RelPermalink }}</p>
+    <h1>{{ if eq .Kind "term" }}#{{ .Title | lower }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{- with .Content }}{{ . }}{{ end }}
+  </header>
+  {{- range .Pages.GroupByDate "2006" }}
+  <h2 class="year">{{ .Key }}</h2>
+  <ul class="listing">
+    {{- range .Pages }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- if and (eq .Section "posts") (lt .Date.Year $.Site.Params.oldBefore) }} <span class="badge old" title="Old post">old</span>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>
+{{ end }}

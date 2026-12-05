@@ -1,0 +1,158 @@
+{{ define "bodyclass" }}home-page{{ end }}
+{{ define "main" }}
+{{- $s := site.Params }}
+{{- $posts := first 6 (where site.RegularPages "Section" "posts") }}
+{{- $cves := sort (where site.RegularPages "Section" "research") "Date" "desc" }}
+{{- $proj := site.Data.projects.items }}
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("view")==="plain")document.documentElement.classList.add("plain-mode")}catch(e){}</script>
+<div class="wrap home">
+
+  <section class="shell" id="shell" aria-label="Interactive terminal">
+    <div class="term" id="term">
+      <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>{{ $s.handle }}@{{ $s.callsign }}: ~</span></div>
+      <div class="term-body" id="term-body">
+        <div class="out" id="out" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form class="cmdline" id="cmdline" autocomplete="off">
+          <label for="cmd"><span class="p-user">{{ $s.handle }}@{{ $s.callsign }}</span>:<span class="p-path">~</span>$</label>
+          <input id="cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="shell-hint">
+        </form>
+      </div>
+    </div>
+    <ul class="chips" aria-label="Run a command">
+      {{- range slice "help" "whoami" "ai" "projects" "posts" "cves" "cv" "radio" "contact" }}
+      <li><button class="chip" type="button" data-run="{{ . }}">{{ . }}</button></li>
+      {{- end }}
+    </ul>
+    <p class="shell-hint" id="shell-hint">Type <kbd>help</kbd> and press Enter, or tap a command. Tab completes, ↑ and ↓ go through history, Esc leaves the prompt. Not your thing? <button class="linkish" type="button" data-run="plain">Switch to the plain page</button>, or just scroll down.</p>
+  </section>
+
+  {{- /* Output for each command. Templates aren't rendered until the terminal asks for them. */}}
+  <template data-cmd="help"><pre class="block"><span class="hl">commands</span>
+<span class="k">whoami</span>who is this
+<span class="k">projects</span>things i build
+<span class="k">posts</span>the blog
+<span class="k">cves</span>published research
+<span class="k">ai</span>inference, ai tools, ai security
+<span class="k">cv</span>a short cv
+<span class="k">radio</span>{{ $s.callsign }}
+<span class="k">contact</span>how to reach me
+<span class="k">coffee</span>buy me a coffee
+<span class="k">ls</span>list pages
+<span class="k">cd &lt;page&gt;</span>go to a page, e.g. cd posts
+<span class="k">clear</span>clear the screen
+<span class="k">plain</span>switch to the plain page</pre></template>
+
+  <template data-cmd="whoami"><pre class="block"><span class="ok">james smith</span>, aka smittix
+callsign <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, uk foundation
+{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>
+fedora linux uk ambassador since 2012
+into: linux, rf, sdr, sigint, hardware, ai inference
+more: <a href="{{ "about/" | relURL }}">/about</a></pre></template>
+
+  <template data-cmd="ai"><pre class="block"><span class="k">inference</span>getting models running fast and cheap on real hardware
+<span class="k">tools</span>a handful of ai-powered tools built on top of that
+<span class="k">security</span>how ai systems get attacked, and how to stop it
+more: <a href="{{ "about/#ai" | relURL }}">/about#ai</a></pre></template>
+
+  <template data-cmd="projects"><pre class="block">{{ range $proj }}<a href="{{ .url }}">{{ printf "%-11s" (lower .slug) }}</a> {{ printf "%-21s" .short }} ★ {{ .stars }}
+{{ end }}more: <a href="{{ "projects/" | relURL }}">/projects</a></pre></template>
+
+  <template data-cmd="posts"><pre class="block">{{ range $posts }}{{ .Date.Format "2006-01-02" }}  <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if lt .Date.Year $s.oldBefore }} <span class="dim">(old)</span>{{ end }}
+{{ end }}all of them: <a href="{{ "posts/" | relURL }}">/posts</a></pre></template>
+
+  <template data-cmd="cves"><pre class="block">{{ range $cves }}<a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>  {{ printf "%-20s" (lower .Params.product) }} <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ lower .Params.severity }}</span>
+{{ end }}details: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
+
+  <template data-cmd="cv"><pre class="block"><span class="ok">{{ $s.role | lower }}</span>, {{ $s.employer }}           nov 2025 - now
+head of offensive security, bridewell    2021 - 2025
+head of penetration testing, bridewell   2019 - 2025
+penetration tester, dxc technology       2016 - 2018
+check team member                        2015 - 2016
+it manager, the health store             2006 - 2015
+full cv: <a href="{{ "cv/" | relURL }}">/cv</a></pre></template>
+
+  <template data-cmd="radio"><pre class="block">callsign  <a href="{{ $s.qrz }}">{{ $s.callsign }}</a> (uk foundation, licensed apr 2026)
+home      yaesu ft-991a
+mobile    radtel rt-950 pro
+antennas  vx1000 colinear 6m/2m/70cm, 40m long wire
+more: <a href="{{ "radio/" | relURL }}">/radio</a></pre></template>
+
+  <template data-cmd="contact"><pre class="block"><span class="k">email</span><a href="mailto:{{ $s.email }}">{{ $s.email }}</a>
+{{ range $s.social }}<span class="k">{{ lower .name }}</span><a href="{{ .url }}">{{ replaceRE "^https?://(www\\.)?" "" .url | strings.TrimSuffix "/" }}</a>
+{{ end }}<span class="k">qrz</span><a href="{{ $s.qrz }}">qrz.com/db/{{ $s.callsign }}</a>
+<span class="k">coffee</span><a href="{{ $s.coffee }}">buymeacoffee.com/smittix</a></pre></template>
+
+  <template data-cmd="coffee"><pre class="block">☕ cheers. <a href="{{ $s.coffee }}">buymeacoffee.com/smittix</a>
+it keeps intercept going.</pre></template>
+
+  <template data-cmd="ls"><pre class="block">{{ range site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}/</a>  {{ end }}</pre></template>
+
+  <template data-cmd="joshua"><pre class="block"><span class="ok">GREETINGS PROFESSOR FALKEN.</span>
+SHALL WE PLAY A GAME?
+<span class="dim">how about a nice game of chess? (wrong film for that, but you get the idea)</span></pre></template>
+
+  {{- /* The plain page. Real HTML, always in the page, readable without JavaScript. */}}
+  <div class="plain" id="plain">
+    <p><button class="btn back-to-shell" type="button" data-run="shell">back to the terminal</button></p>
+
+    <section id="whoami" class="intro" aria-labelledby="h-whoami">
+      {{- partial "avatar.html" (dict "size" 128 "eager" true) }}
+      <div>
+        <h1 id="h-whoami">James Smith, aka smittix</h1>
+        <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. Fedora UK ambassador. Radio amateur <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>.</p>
+        <p class="dim">I break things for a living and build things for fun: Linux, RF, SDR and SIGINT. <a href="{{ "about/" | relURL }}">More about me</a>.</p>
+      </div>
+    </section>
+
+    <section id="ai" aria-labelledby="h-ai">
+      <h2 id="h-ai">ai</h2>
+      <p>I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. <a href="{{ "about/#ai" | relURL }}">More on that</a>.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects">projects</h2>
+      <ul>
+        {{- range $proj }}
+        <li><a href="{{ .url }}">{{ .name }}</a>: {{ .short }}{{ if .fork }} (fork){{ end }}, ★ {{ .stars }}</li>
+        {{- end }}
+      </ul>
+      <p><a href="{{ "projects/" | relURL }}">All projects</a></p>
+    </section>
+
+    <section id="posts" aria-labelledby="h-posts">
+      <h2 id="h-posts">posts</h2>
+      <ul>
+        {{- range $posts }}
+        <li><time datetime="{{ .Date.Format "2006-01-02" }}" class="dim">{{ .Date.Format "2006-01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if lt .Date.Year $s.oldBefore }} <span class="badge old">old</span>{{ end }}</li>
+        {{- end }}
+      </ul>
+      <p><a href="{{ "posts/" | relURL }}">All posts</a> · <a href="{{ "posts/index.xml" | relURL }}">RSS</a></p>
+    </section>
+
+    <section id="cves" aria-labelledby="h-cves">
+      <h2 id="h-cves">cves</h2>
+      <ul>
+        {{- range $cves }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>: {{ .Params.product }}, <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></li>
+        {{- end }}
+      </ul>
+      <p><a href="{{ "research/" | relURL }}">Research and write-ups</a> · <a href="{{ "cv/" | relURL }}">CV</a></p>
+    </section>
+
+    <section id="radio" aria-labelledby="h-radio">
+      <h2 id="h-radio">radio</h2>
+      <p>{{ $s.callsign }}, UK Foundation licence since April 2026. Yaesu FT-991A at home, Radtel RT-950 Pro when I'm out. <a href="{{ "radio/" | relURL }}">Station details</a> · <a href="{{ $s.qrz }}">QRZ</a></p>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">contact</h2>
+      <p>Email <a href="mailto:{{ $s.email }}">{{ $s.email }}</a>. I'm also on {{ range $i, $x := $s.social }}{{ if $i }}, {{ end }}<a href="{{ $x.url }}"{{ with $x.rel }} rel="{{ . }}"{{ end }}>{{ $x.name }}</a>{{ end }}.</p>
+      <p>If iNTERCEPT or a post saved you some time, you can <a href="{{ $s.coffee }}">buy me a coffee</a>.</p>
+    </section>
+  </div>
+</div>
+{{ end }}
+{{ define "scripts" }}
+{{- $js := resources.Get "js/shell.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

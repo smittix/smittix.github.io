@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cd ./that-page</p>
+    <h1>404: no such file or directory</h1>
+  </header>
+  <p>That page isn't here. It may have moved when the site was rebuilt in December 2026.</p>
+  <ul>
+    <li><a href="{{ "/" | relURL }}">Home</a></li>
+    <li><a href="{{ "posts/" | relURL }}">All posts</a></li>
+    <li><a href="{{ "research/" | relURL }}">Research and CVEs</a></li>
+  </ul>
+  <p>If a link here is broken, tell me: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>.</p>
+</section>
+{{ end }}

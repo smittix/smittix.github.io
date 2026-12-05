@@ -1,0 +1,8 @@
+{{- /* The only photo of James on the site. Pass a dict: size (px), class, eager. */ -}}
+{{- $size := .size | default 160 }}
+{{- if fileExists "static/images/avatar-512.png" }}
+<picture class="{{ .class | default "avatar" }}">
+  <source type="image/webp" srcset="{{ "images/avatar-256.webp" | relURL }} 256w, {{ "images/avatar-512.webp" | relURL }} 512w" sizes="{{ $size }}px">
+  <img src="{{ "images/avatar-256.png" | relURL }}" srcset="{{ "images/avatar-256.png" | relURL }} 256w, {{ "images/avatar-512.png" | relURL }} 512w" sizes="{{ $size }}px" width="{{ $size }}" height="{{ $size }}" alt="Illustrated portrait of James Smith (smittix)"{{ if not .eager }} loading="lazy"{{ end }} decoding="async">
+</picture>
+{{- end }}

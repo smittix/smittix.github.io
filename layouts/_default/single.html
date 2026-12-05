@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cat {{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}{{ if eq .Section "posts" }}.md{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "posts" }}
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      <span aria-hidden="true">·</span> {{ .ReadingTime }} min read
+      {{- with .Params.tags }} <span aria-hidden="true">·</span> {{ range $i, $t := . }}{{ if $i }} {{ end }}<a class="tag" href="{{ (printf "tags/%s/" ($t | urlize)) | relURL }}">#{{ $t | lower }}</a>{{ end }}{{ end }}
+    </p>
+    {{- end }}
+  </header>
+  {{- if and (eq .Section "posts") (lt .Date.Year .Site.Params.oldBefore) }}
+  {{- partial "old-note.html" . }}
+  {{- end }}
+  {{ .Content }}
+  {{- if eq .Section "posts" }}
+  <footer class="post-foot">
+    <p class="small">Text is <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>, code snippets are <a href="{{ "licence/" | relURL }}">MIT</a>. Questions or corrections: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>.</p>
+    <nav class="pager" aria-label="More posts">
+      {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+      {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    </nav>
+  </footer>
+  {{- end }}
+</article>
+{{ end }}

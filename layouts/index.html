@@ -55,7 +55,7 @@ more: <a href="{{ "about/" | relURL }}">/about</a></pre></template>
 <span class="k">classified</span><span class="err">[REDACTED]</span> a couple of tools in the works i can't talk about yet
 more: <a href="{{ "about/#ai" | relURL }}">/about#ai</a></pre></template>
 
-  <template data-cmd="projects"><pre class="block">{{ range $proj }}<a href="{{ .url }}">{{ printf "%-11s" (lower .slug) }}</a> {{ printf "%-21s" .short }} ★ {{ .stars }}
+  <template data-cmd="projects"><pre class="block">{{ range $proj }}<a href="{{ .url }}">{{ lower .slug }}</a>{{ strings.Repeat (sub 12 (len .slug)) " " }}{{ printf "%-21s" .short }} ★ {{ .stars }}
 {{ end }}<span class="err">[REDACTED]</span>  <span class="dim">classified           ★ ?</span>
 <span class="err">[REDACTED]</span>  <span class="dim">classified           ★ ?</span>
 more: <a href="{{ "projects/" | relURL }}">/projects</a></pre></template>

@@ -10,4 +10,4 @@ podcasts:
     url: https://www.covertswarm.com/uk/resources/s2-e7-ghost-in-the-machine-operational-technology
     short: "S2 E7: The Ghost in the Machine"
     blurb: "why ot is everyone's blind spot, and what offensive ot testing looks like"
-    note: "I'm a guest, as a CovertSwarm Hive Leader who attacks OT systems, alongside Amy Brooks, a chartered engineer who defends them. The episode description says it covers why OT is the biggest blind spot in cybersecurity, how attackers pivot from a basic phishing email to controlling a production floor, why you can't patch OT the way you patch IT, and what offensive OT testing looks like (paths, not payloads)."
+    note: "I'm a guest, as a CovertSwarm Hive Leader who attacks OT systems, alongside Amy Brooks, a chartered engineer who defends them. We talk about why OT is the biggest blind spot in cybersecurity, how attackers pivot from a basic phishing email to controlling a production floor, why you can't patch OT the way you patch IT, and what offensive OT testing looks like (paths, not payloads)."

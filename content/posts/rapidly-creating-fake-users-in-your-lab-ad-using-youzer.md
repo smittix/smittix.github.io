@@ -94,7 +94,7 @@ Now the faker library is installed we can move on to grabbing a password list fo
 
 
 
-A good place to start is [Daniel Miessler’s](https://twitter.com/danielmiessler) github which has a great selection of [Common Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords/Common-Credentials). When using Youzer for the first time I grabbed the [Probable Top 12000](https://github.com/danielmiessler/SecLists/blob/master/Passwords/probable-v2-top12000.txt).
+A good place to start is [Daniel Miessler’s](https://twitter.com/danielmiessler) github which has a great selection of [Common Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords/Common-Credentials). When using Youzer for the first time I grabbed the [Probable Top 12000](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Common-Credentials/probable-v2_top-12000.txt).
 
 
 ## Generating Users

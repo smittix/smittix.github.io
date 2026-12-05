@@ -404,7 +404,7 @@ ServerSignature Off
 
 
 
-To protect yourself from [Cross Site Tracing](https://www.owasp.org/index.php/Cross_Site_Tracing) attacks append the following line to the end of your configuration file.
+To protect yourself from [Cross Site Tracing](https://owasp.org/www-community/attacks/Cross_Site_Tracing) attacks append the following line to the end of your configuration file.
 
 
 ```
@@ -416,7 +416,7 @@ TraceEnable off
 
 
 
-To mitigate against most of the common [Cross Site Scripting (XSS)](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)) attacks you can set the following directive, again add the following line at the end of your configuration file.
+To mitigate against most of the common [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) attacks you can set the following directive, again add the following line at the end of your configuration file.
 
 
 ```
@@ -428,7 +428,7 @@ Header edit Set-Cookie ^(.*)$ $1;HttpOnly;Secure
 
 
 
-Adding this option to your configuration file will indicate whether or not a browser should be allowed to open a webpage in a frame or iframe. This will prevent site content embedded into other sites. See – [https://www.owasp.org/index.php/Clickjacking](https://www.owasp.org/index.php/Clickjacking).
+Adding this option to your configuration file will indicate whether or not a browser should be allowed to open a webpage in a frame or iframe. This will prevent site content embedded into other sites. See – [https://owasp.org/www-community/attacks/Clickjacking](https://owasp.org/www-community/attacks/Clickjacking).
 
 
 
@@ -445,7 +445,7 @@ Header always append X-Frame-Options SAMEORIGIN
 
 
 
-To ensure and enforce web browser [Cross Site Scripting](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)) protection append the following to your configuration file.
+To ensure and enforce web browser [Cross Site Scripting](https://owasp.org/www-community/attacks/xss/) protection append the following to your configuration file.
 
 
 ```

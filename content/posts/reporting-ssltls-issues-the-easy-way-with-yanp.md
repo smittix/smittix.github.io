@@ -2,6 +2,7 @@
 title: "Reporting SSL/TLS Issues the Easy Way with YANP"
 date: 2017-10-12
 draft: false
+slug: reporting-ssl-tls-issues-the-easy-way-with-yanp
 toc: false
 images:
   - "/wp-content/uploads/2017/10/programming-code-abstract-technology-background.jpg"
@@ -18,6 +19,7 @@ tags:
   - tls
   - vulnerabilities
 aliases:
+  - "/posts/reporting-ssl/tls-issues-the-easy-way-with-yanp/"
   - "/posts/2017/10/reporting-ssltls-issues-the-easy-way-with-yanp/"
 ---
 

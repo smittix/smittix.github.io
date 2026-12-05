@@ -1,7 +1,8 @@
 ---
-title: "Wardriving with Kismet, GPS and Google Earth."
+title: "Wardriving with Kismet, GPS and Google Earth"
 date: 2019-03-05
 draft: false
+slug: wardriving-with-kismet-gps-and-google-earth
 toc: false
 images:
   - "/wp-content/uploads/2019/03/3d-modern-wifi-router-black-background.jpg"
@@ -19,6 +20,7 @@ tags:
   - wardriving
   - wireless
 aliases:
+  - "/posts/wardriving-with-kismet-gps-and-google-earth./"
   - "/posts/2019/03/wardriving-with-kismet-gps-and-google-earth/"
 ---
 
@@ -38,7 +40,7 @@ This was all setup on a Lenovo thinkpad with the Kali Rolling distribution, I us
 
 I use an **Alfa AWUS036NHA** which has an Atheros AR9271 chipset and is well supported in Linux it also supports packet injection
 
- ![](https://i1.wp.com/stealingthe.network/wp-content/uploads/2019/03/617wm7-itL._SL1500_-1.jpg?fit=750%2C750&ssl=1)
+ ![Alfa AWUS036NHA USB wireless adapter](/wp-content/uploads/2019/03/617wm7-itL._SL1500_-1.jpg)
 
 **Amazon** – [LINK](https://www.amazon.co.uk/Network-AWUS036NHA-Adapter-150-Mbps-802-11b/dp/B004Y6MIXS/ref=sr_1_3?ie=UTF8&qid=1551723601&sr=8-3&keywords=alfa+awus036nh%EF%BB%BF)
 
@@ -51,7 +53,7 @@ I use an **Alfa AWUS036NHA** which has an Atheros AR9271 chipset and is well sup
 
 For the GPS side of things I chose to use the **GlobalSat BU-353-S4 receiver**. Purely because it’s well supported under Linux and Kismet.
 
- ![](https://i1.wp.com/stealingthe.network/wp-content/uploads/2019/03/GlobalSat-BU353-S4_-1.jpg?fit=750%2C784&ssl=1)
+ ![GlobalSat BU-353-S4 USB GPS receiver](/wp-content/uploads/2019/03/GlobalSat-BU353-S4_-1.jpg)
 
 **Amazon **– [Link](https://www.amazon.co.uk/GlobalSat-BU-353-S4-Receiver-SiRF-Black/dp/B008200LHW/ref=sr_1_1?ie=UTF8&qid=1551724582&sr=8-1&keywords=globalsat+bu-353-s4+usb+gps+receiver%EF%BB%BF)
 

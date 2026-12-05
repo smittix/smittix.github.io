@@ -35,7 +35,7 @@ I have had a few people over the last couple of months asking me how to get [Blo
 
 
 
-[su_youtube url=”https://www.youtube.com/watch?v=lxd2rerVsLo”]
+[Watch the video on YouTube](https://www.youtube.com/watch?v=lxd2rerVsLo)
 
 
 

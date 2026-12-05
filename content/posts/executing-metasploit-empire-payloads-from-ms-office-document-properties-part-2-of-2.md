@@ -107,7 +107,9 @@ Invoke-Commentator -OfficeFile .\empire_posh_delivery.xlsx –CommentFile .\empi
 
 
 
-**Note: Given the size of the PowerShell script above, this was placed within the text file: *empire_posh_payload.txt*** After successful execution, a copy of your existing MS Office file will be created with the payload embedded:
+**Note:** given the size of the PowerShell script above, this was placed within the text file *empire_posh_payload.txt*.
+
+After successful execution, a copy of your existing MS Office file will be created with the payload embedded:
 
 
 

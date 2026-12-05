@@ -1,6 +1,6 @@
 ---
 title: "Radio: M7JZS"
-description: "M7JZS, James Smith's amateur radio station in England. UK Foundation licence, Yaesu FT-991A, Radtel RT-950 Pro."
+description: "M7JZS, James Smith's amateur radio station in England. UK Foundation licence, Yaesu FT-991A, Icom IC-745, Radtel and Quansheng handhelds."
 ---
 
 I've been listening for years, mostly with SDRs, and in **April 2026** I got my licence. My callsign is **M7JZS**. M7 plus three letters is the current UK Foundation series, so that's where I am for now.
@@ -9,8 +9,8 @@ I've been listening for years, mostly with SDRs, and in **April 2026** I got my 
 |---|---|
 | callsign | [M7JZS on QRZ](https://www.qrz.com/db/M7JZS) |
 | licence | UK Foundation, April 2026 |
-| home | Yaesu FT-991A |
-| mobile | Radtel RT-950 Pro |
+| home | Yaesu FT-991A, Icom IC-745 |
+| mobile | Radtel RT-950 Pro, Radtel RT-4D (digital), Quansheng UV-K1(8), Quansheng UV-K5(8) |
 | vhf / uhf | VX1000 three-band colinear, 6m / 2m / 70cm |
 | hf | 40 metre multi-band long wire, 160m to 6m |
 

@@ -15,7 +15,7 @@
 {{- $prompt := printf "%s@%s:~$" site.Params.handle site.Params.callsign -}}
 {{- $heading := .Title -}}
 {{- if .IsHome -}}
-  {{- $heading = printf "%s, %s" site.Params.author site.Params.role -}}
+  {{- $heading = printf "%s, %s at %s" site.Params.author site.Params.role site.Params.employer -}}
 {{- end -}}
 {{- $heading = $heading | htmlUnescape | plainify -}}
 

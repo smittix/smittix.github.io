@@ -4,12 +4,19 @@ name: James Smith
 title: Red Team Lead, CovertSwarm
 location: Sheffield, England
 profile: >-
-  Red teamer who came up through systems administration and IT management
-  before moving into penetration testing in 2015. I lead red team work at
-  CovertSwarm. Before that I spent seven years at Bridewell, building and
-  running the offensive security team. I'm into operational technology,
-  hardware and RF. I built iNTERCEPT, an open-source SIGINT platform, and I
-  report the bugs I find in the open-source and embedded kit I use.
+  I break into things for a living. Red Team Lead at CovertSwarm, after
+  seven years at Bridewell as Head of Offensive Security and Head of
+  Penetration Testing, where I built the offensive security function from
+  one tester to more than 20 and led the company through NCSC CHECK
+  accreditation. I've been doing penetration testing since 2015, including
+  a stint as a CESG CHECK Team Member and as a penetration tester at DXC
+  Technology. I came up through systems administration and IT management.
+  I find and publish bugs: CVEs in xrdp, Pi-hole and Gigastone, plus a
+  Synology Security Bug Bounty acknowledgement in 2020. I built iNTERCEPT,
+  an open-source SIGINT platform, and I write about the work at CovertSwarm
+  and previously at Bridewell. I'm into operational technology, hardware
+  and RF, and I report the bugs I find in the open-source and embedded kit
+  I use.
 ai:
   summary: I spend a lot of my time on AI inference, getting models running fast and cheap on real hardware, and I've built a handful of tools on top of that. Breaking things is the day job, so I'm just as interested in how AI systems get attacked. A couple more tools are in the works that I can't talk about yet.
   skills:

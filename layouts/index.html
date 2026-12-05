@@ -5,6 +5,7 @@
 {{- $cves := sort (where site.RegularPages "Section" "research") "Date" "desc" }}
 {{- $proj := site.Data.projects.items }}
 {{- $r := site.Data.reading }}
+{{- $w := site.Data.writing }}
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("view")==="plain")document.documentElement.classList.add("plain-mode")}catch(e){}</script>
 <div class="wrap home">
 
@@ -20,7 +21,7 @@
       </div>
     </div>
     <ul class="chips" aria-label="Run a command">
-      {{- $cmds := slice "help" "whoami" "ai" "projects" "posts" "cves" "cv" "radio" "setup" }}
+      {{- $cmds := slice "help" "whoami" "cves" "cv" "projects" "writing" "ai" "radio" "setup" }}
       {{- with $r.current }}{{ $cmds = $cmds | append "reading" }}{{ end }}
       {{- $cmds = $cmds | append "contact" }}
       {{- range $cmds }}
@@ -33,11 +34,12 @@
   {{- /* Output for each command. Templates aren't rendered until the terminal asks for them. */}}
   <template data-cmd="help"><pre class="block"><span class="hl">commands</span>
 <span class="k">whoami</span>who is this
+<span class="k">cves</span>cves and acknowledgements
+<span class="k">cv</span>roles and experience
 <span class="k">projects</span>things i build
-<span class="k">posts</span>the blog
-<span class="k">cves</span>published research
+<span class="k">writing</span>articles and press
 <span class="k">ai</span>inference, ai tools, ai security
-<span class="k">cv</span>a short cv
+<span class="k">posts</span>the blog
 <span class="k">radio</span>{{ $s.callsign }}
 <span class="k">setup</span>the shack and kit
 {{- with $r.current }}
@@ -51,12 +53,21 @@
 <span class="k">plain</span>switch to the plain page</pre></template>
 
   <template data-cmd="whoami"><pre class="block"><span class="ok">james smith</span>, aka smittix
-callsign <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, uk foundation
-{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>
-fedora linux uk ambassador since 2012
-in 2014 i helped fedora with the bash shellshock bug
-into: linux, rf, sdr, sigint, hardware, ai inference
-more: <a href="{{ "about/" | relURL }}">/about</a> · <a href="https://badges.fedoraproject.org/userpast/smittix">fedora badges</a></pre></template>
+i break into things for a living.
+{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. penetration testing since 2015.
+
+<span class="hl">track record</span>
+<span class="k">roles</span>head of offensive security and head of penetration testing at bridewell, seven years
+      built the team from one tester to more than 20
+      led bridewell through ncsc check accreditation
+      check team member, 2015-2016; penetration tester at dxc, 2016-2018
+<span class="k">cves</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product }}){{ end }}
+      plus a <a href="{{ "research/#acknowledgements" | relURL }}">synology acknowledgement</a>, 2020
+<span class="k">writing</span>{{ len $w.covertswarm }} pieces at covertswarm, {{ len $w.bridewell }} articles at bridewell, plus press
+<span class="k">built</span><a href="https://github.com/smittix/intercept">intercept</a>, an open-source sigint platform
+<span class="k">into</span>red teaming, hardware, ai security
+off the clock: radio <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, sdr, satellites
+more: <a href="{{ "cv/" | relURL }}">/cv</a> · <a href="{{ "research/" | relURL }}">/research</a> · <a href="{{ "about/" | relURL }}">/about</a></pre></template>
 
   <template data-cmd="ai"><pre class="block"><span class="k">inference</span>getting models running fast and cheap on real hardware
 <span class="k">tools</span>a handful of ai-powered tools built on top of that
@@ -76,9 +87,15 @@ more: <a href="{{ "projects/" | relURL }}">/projects</a></pre></template>
 {{ end }}<a href="{{ "research/#acknowledgements" | relURL }}">acknowledgement</a>  {{ printf "%-20s" "synology bounty" }} <span class="dim">2020</span>
 details: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
 
+  <template data-cmd="writing"><pre class="block">{{ len $w.covertswarm }} pieces at covertswarm, {{ len $w.bridewell }} articles at bridewell, plus press
+{{ range $w.covertswarm }}{{ with .date }}{{ (time .).Format "2006-01-02" }}{{ else }}          {{ end }}  <a href="{{ .url }}">{{ .title }}</a>
+{{ end }}all of them: <a href="{{ "research/#writing" | relURL }}">/research#writing</a></pre></template>
+
   <template data-cmd="cv"><pre class="block"><span class="ok">{{ $s.role | lower }}</span>, {{ $s.employer }}           nov 2025 - now
 head of offensive security, bridewell    2021 - 2025
 head of penetration testing, bridewell   2019 - 2025
+  built the team from one tester to more than 20
+  led bridewell through ncsc check accreditation
 penetration tester, dxc technology       2016 - 2018
 check team member                        2015 - 2016
 it manager, the health store             2006 - 2015
@@ -125,14 +142,31 @@ SHALL WE PLAY A GAME?
       {{- partial "avatar.html" (dict "size" 128 "eager" true) }}
       <div>
         <h1 id="h-whoami">James Smith, aka smittix</h1>
-        <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. Fedora UK ambassador. Radio amateur <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>.</p>
-        <p class="dim">I break things for a living and build things for fun: Linux, RF, SDR and SIGINT. In 2014 I helped Fedora with the Bash Shellshock bug. <a href="{{ "about/" | relURL }}">More about me</a> · <a href="https://badges.fedoraproject.org/userpast/smittix">Fedora badges</a>.</p>
+        <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. I break into things for a living, and I publish the bugs I find.</p>
+        <p>Penetration testing since 2015. Previously Head of Offensive Security and Head of Penetration Testing at Bridewell, where I spent seven years, built the offensive security team from one tester to more than 20, and led the company through NCSC CHECK accreditation. Before that I was a CESG CHECK Team Member and a penetration tester at DXC Technology.</p>
+        <ul>
+          <li>CVEs: {{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ $c.Params.product }}){{ end }}, plus a <a href="{{ "research/#acknowledgements" | relURL }}">Synology acknowledgement</a>, 2020</li>
+          <li>Writing: {{ len $w.covertswarm }} pieces at CovertSwarm, {{ len $w.bridewell }} articles at Bridewell, plus press</li>
+          <li>I built <a href="https://github.com/smittix/intercept">iNTERCEPT</a>, an open-source SIGINT platform</li>
+        </ul>
+        <p class="dim">Off the clock I'm a radio amateur, <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>. <a href="{{ "cv/" | relURL }}">CV</a> · <a href="{{ "research/" | relURL }}">Research</a> · <a href="{{ "about/" | relURL }}">More about me</a>.</p>
       </div>
     </section>
 
-    <section id="ai" aria-labelledby="h-ai">
-      <h2 id="h-ai">ai</h2>
-      <p>I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. There's also a couple of tools in the works I can't talk about yet. <a href="{{ "about/#ai" | relURL }}">More on that</a>.</p>
+    <section id="cves" aria-labelledby="h-cves">
+      <h2 id="h-cves">cves</h2>
+      <ul>
+        {{- range $cves }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>: {{ .Params.product }}, <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></li>
+        {{- end }}
+        <li><a href="{{ "research/#acknowledgements" | relURL }}">Synology Security Bug Bounty Programme</a>, acknowledged 2020</li>
+      </ul>
+      <p><a href="{{ "research/" | relURL }}">Research and write-ups</a> · <a href="{{ "cv/" | relURL }}">CV</a></p>
+    </section>
+
+    <section id="cv" aria-labelledby="h-cv">
+      <h2 id="h-cv">cv</h2>
+      <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>, from November 2025. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security team from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I started penetration testing in 2015, including time as a CESG CHECK Team Member and as a penetration tester at DXC Technology. <a href="{{ "cv/" | relURL }}">The long version</a>.</p>
     </section>
 
     <section id="projects" aria-labelledby="h-projects">
@@ -145,6 +179,21 @@ SHALL WE PLAY A GAME?
       <p><a href="{{ "projects/" | relURL }}">All projects</a></p>
     </section>
 
+    <section id="writing" aria-labelledby="h-writing">
+      <h2 id="h-writing">writing</h2>
+      <ul>
+        {{- range first 5 $w.covertswarm }}
+        <li>{{ with .date }}<time datetime="{{ . }}" class="dim">{{ (time .).Format "2006-01-02" }}</time> {{ end }}<a href="{{ .url }}">{{ .title }}</a></li>
+        {{- end }}
+      </ul>
+      <p><a href="{{ "research/#writing" | relURL }}">All write-ups, including Bridewell</a></p>
+    </section>
+
+    <section id="ai" aria-labelledby="h-ai">
+      <h2 id="h-ai">ai</h2>
+      <p>I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. There's also a couple of tools in the works I can't talk about yet. <a href="{{ "about/#ai" | relURL }}">More on that</a>.</p>
+    </section>
+
     <section id="posts" aria-labelledby="h-posts">
       <h2 id="h-posts">posts</h2>
       <ul>
@@ -155,19 +204,9 @@ SHALL WE PLAY A GAME?
       <p><a href="{{ "posts/" | relURL }}">All posts</a> · <a href="{{ "posts/index.xml" | relURL }}">RSS</a></p>
     </section>
 
-    <section id="cves" aria-labelledby="h-cves">
-      <h2 id="h-cves">cves</h2>
-      <ul>
-        {{- range $cves }}
-        <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>: {{ .Params.product }}, <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></li>
-        {{- end }}
-      </ul>
-      <p><a href="{{ "research/" | relURL }}">Research and write-ups</a> · <a href="{{ "cv/" | relURL }}">CV</a></p>
-    </section>
-
     <section id="radio" aria-labelledby="h-radio">
       <h2 id="h-radio">radio</h2>
-      <p>{{ $s.callsign }}, UK Foundation licence since April 2026. Yaesu FT-991A and Icom IC-745 at home, Radtel and Quansheng handhelds when I'm out. <a href="{{ "radio/" | relURL }}">Station details</a> · <a href="{{ $s.qrz }}">QRZ</a></p>
+      <p>Off the clock I'm {{ $s.callsign }}, UK Foundation licence since April 2026. Yaesu FT-991A and Icom IC-745 at home, Radtel and Quansheng handhelds when I'm out. <a href="{{ "radio/" | relURL }}">Station details</a> · <a href="{{ $s.qrz }}">QRZ</a></p>
     </section>
 
     <section id="setup" aria-labelledby="h-setup">

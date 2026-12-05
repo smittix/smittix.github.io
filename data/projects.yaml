@@ -9,7 +9,7 @@ items:
     lang: Python
     licence: Apache-2.0
     stars: "2.5k"
-    short: sdr / sigint console
+    short: open-source sigint
     blurb: A free, open-source platform that pulls the best signal intelligence tools into one web interface. Pagers, ADS-B, WiFi, Bluetooth, SSTV, satellite passes and plenty more, from cheap SDR hardware. It started as a small RF experiment and turned into a proper community project.
   - name: fedorable
     slug: fedorable

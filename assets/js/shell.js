@@ -34,7 +34,7 @@
     pwd: function () { line("/home/smittix"); },
     echo: function (arg) { line(arg || ""); }
   };
-  var aliases = { "?": "help", man: "help", about: "whoami", resume: "cv", research: "cves", blog: "posts", email: "contact", falken: "joshua", "ls -la": "ls", "ls -l": "ls" };
+  var aliases = { "?": "help", man: "help", about: "whoami", resume: "cv", research: "cves", articles: "writing", writeups: "writing", blog: "posts", email: "contact", falken: "joshua", "ls -la": "ls", "ls -l": "ls" };
   var completable = Object.keys(templates).concat(["clear", "plain", "cd"]).filter(function (c) { return c !== "joshua"; }).sort();
 
   function line(text, cls) {
@@ -161,6 +161,6 @@
   line("last login: " + d.toDateString().toLowerCase() + " " + d.toTimeString().slice(0, 5) + " on ttyS0", "dim");
   echo("whoami");
   print("whoami");
-  line("type help to see what else is here.", "dim");
+  line("try cves, cv or help.", "dim");
   if (finePointer && !root.classList.contains("plain-mode") && !location.hash) input.focus({ preventScroll: true });
 })();

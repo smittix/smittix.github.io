@@ -1,0 +1,11 @@
+# Currently reading, and a list for books I've finished and want to keep here.
+# Swap the current book by editing this file.
+current:
+  title: "The Spacecraft Hacker's Handbook"
+  subtitle: "Exploiting Ground Stations, Flight Software, and Satellite Terminals"
+  author: "Andrzej Olchawa and Milenko Starcik"
+  url: "https://nostarch.com/spacecraft-hackers-handbook"
+  image: "images/reading-spacecraft-hackers-handbook"
+  alt: "A paperback copy of The Spacecraft Hacker's Handbook on a desk, next to a keyboard and a coiled cable."
+  started: 2026-12-01
+previous: []

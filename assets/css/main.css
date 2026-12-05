@@ -229,3 +229,6 @@ html.js.plain-mode .plain { margin-top: 1rem; }
 kbd { font: inherit; color: var(--green); border: 1px solid var(--line); border-radius: 3px; padding: 0 .3em; }
 .about-avatar { float: right; margin: 0 0 1rem 1.5rem; }
 @media (max-width: 40rem) { .about-avatar { float: none; display: block; margin: 0 0 1rem; } }
+
+.reading-fig { max-width: 22rem; text-align: left; }
+.reading-fig picture, .reading-fig img { display: block; width: 100%; height: auto; }

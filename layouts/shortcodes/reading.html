@@ -1,0 +1,18 @@
+{{- with site.Data.reading.current }}
+<h2 id="reading">Currently reading</h2>
+<figure class="fig reading-fig">
+  <picture>
+    <source type="image/webp" srcset="{{ printf "%s.webp" .image | relURL }}">
+    <img src="{{ printf "%s.jpg" .image | relURL }}" width="768" height="1024" alt="{{ .alt }}" loading="lazy" decoding="async">
+  </picture>
+</figure>
+<p>This is what I'm reading at the moment: <a href="{{ .url }}">{{ .title }}</a> by {{ .author }}.</p>
+{{- end }}
+{{- with site.Data.reading.previous }}
+<h3>Previously</h3>
+<ul>
+  {{- range . }}
+  <li>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .author }}, {{ . }}{{ end }}</li>
+  {{- end }}
+</ul>
+{{- end }}

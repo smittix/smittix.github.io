@@ -4,6 +4,7 @@
 {{- $posts := first 6 (where site.RegularPages "Section" "posts") }}
 {{- $cves := sort (where site.RegularPages "Section" "research") "Date" "desc" }}
 {{- $proj := site.Data.projects.items }}
+{{- $r := site.Data.reading }}
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("view")==="plain")document.documentElement.classList.add("plain-mode")}catch(e){}</script>
 <div class="wrap home">
 
@@ -19,7 +20,10 @@
       </div>
     </div>
     <ul class="chips" aria-label="Run a command">
-      {{- range slice "help" "whoami" "ai" "projects" "posts" "cves" "cv" "radio" "contact" }}
+      {{- $cmds := slice "help" "whoami" "ai" "projects" "posts" "cves" "cv" "radio" }}
+      {{- with $r.current }}{{ $cmds = $cmds | append "reading" }}{{ end }}
+      {{- $cmds = $cmds | append "contact" }}
+      {{- range $cmds }}
       <li><button class="chip" type="button" data-run="{{ . }}">{{ . }}</button></li>
       {{- end }}
     </ul>
@@ -35,6 +39,9 @@
 <span class="k">ai</span>inference, ai tools, ai security
 <span class="k">cv</span>a short cv
 <span class="k">radio</span>{{ $s.callsign }}
+{{- with $r.current }}
+<span class="k">reading</span>what i'm reading
+{{- end }}
 <span class="k">contact</span>how to reach me
 <span class="k">coffee</span>buy me a coffee
 <span class="k">ls</span>list pages
@@ -82,6 +89,12 @@ mobile    radtel rt-950 pro, radtel rt-4d (digital)
           quansheng uv-k1(8), quansheng uv-k5(8)
 antennas  vx1000 colinear 6m/2m/70cm, 40m long wire
 more: <a href="{{ "radio/" | relURL }}">/radio</a></pre></template>
+
+  {{- with $r.current }}
+  <template data-cmd="reading"><pre class="block"><span class="k">now</span><a href="{{ .url }}">{{ .title | lower }}</a>
+<span class="k">by</span>{{ .author }}
+more: <a href="{{ "about/#reading" | relURL }}">/about#reading</a></pre></template>
+  {{- end }}
 
   <template data-cmd="contact"><pre class="block"><span class="k">email</span>{{- partial "email.html" . }}
 {{ range $s.social }}<span class="k">{{ lower .name }}</span><a href="{{ .url }}">{{ replaceRE "^https?://(www\\.)?" "" .url | strings.TrimSuffix "/" }}</a>
@@ -149,6 +162,13 @@ SHALL WE PLAY A GAME?
       <h2 id="h-radio">radio</h2>
       <p>{{ $s.callsign }}, UK Foundation licence since April 2026. Yaesu FT-991A and Icom IC-745 at home, Radtel and Quansheng handhelds when I'm out. <a href="{{ "radio/" | relURL }}">Station details</a> · <a href="{{ $s.qrz }}">QRZ</a></p>
     </section>
+
+    {{- with $r.current }}
+    <section id="reading" aria-labelledby="h-reading">
+      <h2 id="h-reading">reading</h2>
+      <p>I'm currently reading <a href="{{ .url }}">{{ .title }}</a> by {{ .author }}. <a href="{{ "about/#reading" | relURL }}">More on the about page</a>.</p>
+    </section>
+    {{- end }}
 
     <section id="contact" aria-labelledby="h-contact">
       <h2 id="h-contact">contact</h2>

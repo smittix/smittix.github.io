@@ -27,6 +27,8 @@ I'm a massive Linux fan, with a soft spot for **Fedora**. I've been one of Fedor
 
 I've listened to the airwaves for years, and in April 2026 I finally got my licence. I'm **[M7JZS](/radio/)**. Most of my SDR tinkering ends up in [iNTERCEPT](https://github.com/smittix/intercept), which got a lot bigger than I expected.
 
+{{< reading >}}
+
 ## How it started
 
 I got into computer security as a kid after watching *WarGames* and *Sneakers*. The whole idea fascinated me, and it still does.

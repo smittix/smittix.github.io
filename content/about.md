@@ -1,27 +1,38 @@
-+++
-title = "About Me"
-date = "2014-04-09"
-aliases = ["about-us","about-hugo","contact"]
-[ author ]
-  name = "James Smith"
-+++
+---
+title: "About"
+description: "James Smith, aka smittix. Red Team Lead at CovertSwarm, Fedora UK ambassador, radio amateur M7JZS, and into AI inference and AI security."
+aliases:
+  - /about-me/
+  - /about-us/
+  - /about-hugo/
+---
 
-{{< image src="/images/author.png" alt="Smittix" position="center" style="display: block; margin: 0 auto; width: 160px; height: auto;" >}}
+{{< avatar >}}
 
+I'm **James Smith**, or **smittix** online. The nick isn't anything special, just my surname mashed into Unix. Boring, I know.
 
-Greetings,
+## Day job
 
-I’m **James Smith**, or as my online moniker goes, **“Smittix”**. The nick isn’t anything special—just a mixture of my surname and Unix. Boring, I know.
+I'm a **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**. Before that I spent seven years at Bridewell, where I built and ran the offensive security team. I've been breaking into things professionally since 2015, and before that I did systems admin and IT management. The long version is on my [CV](/cv/).
 
-By day, I’m the **Head of Offensive Security** for an award-winning cyber security firm. I lead all things Offensive Security, and as an ethical hacker myself, I also get to break things from time to time.
+## AI {#ai}
 
-I’m also a massive **Linux fanboy**, with a specific interest in the **Fedora Project**. I’ve been one of Fedora’s **UK ambassadors** for over a decade. I’ve been using Fedora since before its inception, having started out on one of Red Hat’s earlier releases (I think it was **Red Hat Linux 6**).
+I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and because I break things for a living I'm just as interested in how AI systems get attacked. iNTERCEPT itself was built with AI as a coding partner.
 
-I got into computer security as a kid after seeing movies such as _Wargames_ and _Sneakers_. The whole concept fascinated me.
+## Linux
 
-You’ll see that the blog has been neglected for a while due to me writing for the company I work for.
+I'm a massive Linux fan, with a soft spot for **Fedora**. I've been one of Fedora's UK ambassadors since 2012, and I was using Red Hat before Fedora existed (Red Hat Linux 6, I think).
 
-I hope some of these posts help some of you out there.
+## Radio
 
-Enjoy,  
-**Smittix**
+I've listened to the airwaves for years, and in April 2026 I finally got my licence. I'm **[M7JZS](/radio/)**. Most of my SDR tinkering ends up in [iNTERCEPT](https://github.com/smittix/intercept), which got a lot bigger than I expected.
+
+## How it started
+
+I got into computer security as a kid after watching *WarGames* and *Sneakers*. The whole idea fascinated me, and it still does.
+
+## This site
+
+The older posts are still here because people still find them. Newer research, including my CVEs, is under [research](/research/). If something's broken or you've got a question, email [hello@falkensmaze.uk](mailto:hello@falkensmaze.uk).
+
+Smittix

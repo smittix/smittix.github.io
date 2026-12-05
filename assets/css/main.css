@@ -227,3 +227,5 @@ html.js.plain-mode .plain { margin-top: 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .out pre.block, .out pre { background: none !important; border: 0; padding: 0; margin: .2rem 0 .6rem; font: inherit; white-space: pre-wrap; overflow: visible; line-height: inherit; }
 kbd { font: inherit; color: var(--green); border: 1px solid var(--line); border-radius: 3px; padding: 0 .3em; }
+.about-avatar { float: right; margin: 0 0 1rem 1.5rem; }
+@media (max-width: 40rem) { .about-avatar { float: none; display: block; margin: 0 0 1rem; } }

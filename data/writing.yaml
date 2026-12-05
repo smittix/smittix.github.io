@@ -1,7 +1,9 @@
-# Writing and press. Titles and dates from LinkedIn's publications list and the
-# CovertSwarm author page. Where I don't have the article's own URL, the link
-# goes to the CovertSwarm bio, which lists it.
+# Writing and press. CovertSwarm titles and dates from the CovertSwarm author
+# page. Bridewell titles, dates and URLs from
+# https://www.bridewell.com/authors/james-smith. Where I don't have the
+# article's own URL, the link goes to the CovertSwarm bio, which lists it.
 bio: https://www.covertswarm.com/authors/james-smith
+bridewell_bio: https://www.bridewell.com/authors/james-smith
 covertswarm:
   - title: "CVE-2026-33145: When 'Just logging in' isn't just logging in. A look at XRDP"
     date: 2026-04-28
@@ -14,13 +16,40 @@ covertswarm:
   - title: "Podcast S2 E7: The Ghost in the Machine (operational technology)"
     date: 2026-02-02
     url: https://www.covertswarm.com/podcasts/s2-e7-ghost-in-the-machine-operational-technology
-elsewhere:
+bridewell:
+  - title: "CVE-2024-44678: Identified Vulnerability in Gigastone Wi-Fi Range Extenders"
+    date: 2024-09-24
+    url: https://www.bridewell.com/insights/blogs/detail/cve-2024-44678-identified-vulnerability-in-gigastone-wi-fi-range-extenders
   - title: "Why Do Emergency Service Still Use the POCSAG/FLEX Protocol in 2024?"
-    outlet: Bridewell
     date: 2024-08-30
+    url: https://www.bridewell.com/insights/blogs/detail/why-do-emergency-service-still-use-the-pocsag-flex-protocol-in-2024
   - title: "What is Operational Technology Penetration Testing?"
-    outlet: Bridewell
     date: 2023-06-12
+    url: https://www.bridewell.com/insights/blogs/detail/what-is-operational-technology-penetration-testing
+  - title: "Understanding Malware"
+    date: 2022-08-23
+    url: https://www.bridewell.com/insights/blogs/detail/understanding-malware
+  - title: "Lessons From The Travelex Cyber Attack"
+    date: 2022-08-19
+    url: https://www.bridewell.com/insights/blogs/detail/lessons-from-the-travelex-cyber-attack
+  - title: "Social Engineering (And How To Avoid It)"
+    date: 2022-03-01
+    url: https://www.bridewell.com/insights/blogs/detail/social-engineering-and-how-to-avoid-it
+  - title: "Advanced Phishing Detections in Microsoft Threat Protection, Early Steps into KQL"
+    date: 2020-06-11
+    url: https://www.bridewell.com/insights/blogs/detail/advanced-phishing-detections-in-microsoft-threat-protection-early-steps-into-kql
+  - title: "Mitigating The Threat From Social Media Cybercrime"
+    date: 2019-06-10
+    url: https://www.bridewell.com/insights/blogs/detail/mitigating-the-threat-from-social-media-platform-cybercrime
+  - title: "Why Hackers Love Picking Locks"
+    date: 2018-07-30
+    url: https://www.bridewell.com/insights/blogs/detail/why-hackers-love-picking-locks
+  - title: "The Lowdown On Wi-Fi Weaknesses"
+    date: 2017-10-31
+    url: https://www.bridewell.com/insights/blogs/detail/the-lowdown-on-wi-fi-weaknesses
+  - title: "How Physical Security Impacts Your Cyber Security – And Why"
+    date: 2017-03-07
+    url: https://www.bridewell.com/insights/blogs/detail/how-physical-security-impacts-your-cyber-security-and-why
 press:
   - title: "Camera tricks: Privacy concerns raised after massive surveillance cam breach"
     outlet: SC Media

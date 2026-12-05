@@ -1,0 +1,17 @@
+{{- $w := site.Data.writing -}}
+{{- with $w.covertswarm }}
+<h3 id="writing-covertswarm">CovertSwarm</h3>
+<ul>
+  {{- range . }}
+  <li>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .date }} <span class="dim">{{ (time .).Format "2 Jan 2006" }}</span>{{ end }}</li>
+  {{- end }}
+</ul>
+{{- end }}
+{{- with $w.bridewell }}
+<h3 id="writing-bridewell">Bridewell</h3>
+<ul>
+  {{- range . }}
+  <li>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .date }} <span class="dim">{{ (time .).Format "2 Jan 2006" }}</span>{{ end }}</li>
+  {{- end }}
+</ul>
+{{- end }}

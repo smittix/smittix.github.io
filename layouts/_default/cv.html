@@ -68,7 +68,8 @@
   </ul>
 
   <h2 id="writing">Writing and press</h2>
-  <p>Recent write-ups are on <a href="{{ "research/" | relURL }}">the research page</a>. Press quotes and older articles are listed on my <a href="{{ site.Data.writing.bio }}">CovertSwarm bio</a>.</p>
+  {{- partial "writing-list.html" . }}
+  <p>Places I've been quoted. The links live on my <a href="{{ site.Data.writing.bio }}">CovertSwarm bio</a>.</p>
   <p class="print-only">Online version: {{ .Permalink }}</p>
 </article>
 {{ end }}

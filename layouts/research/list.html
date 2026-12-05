@@ -26,14 +26,7 @@
   </div>
 
   <h2 id="writing">Write-ups elsewhere</h2>
-  <ul>
-    {{- range $w.covertswarm }}
-    <li><a href="{{ .url }}">{{ .title }}</a> <span class="dim">CovertSwarm{{ with .date }}, {{ (time .).Format "2 Jan 2006" }}{{ end }}</span></li>
-    {{- end }}
-    {{- range $w.elsewhere }}
-    <li>{{ .title }} <span class="dim">{{ .outlet }}, {{ (time .date).Format "2 Jan 2006" }}</span></li>
-    {{- end }}
-  </ul>
+  {{- partial "writing-list.html" . }}
 
   <h2 id="press">Press</h2>
   <p>Places I've been quoted. The links live on my <a href="{{ $w.bio }}">CovertSwarm bio</a>.</p>

@@ -1,4 +1,8 @@
-# Ignore duplicate files created by Finder/merges (e.g., "index 2.html")
-public/**/*\ 2*
-resources/**/*\ 2*
-static/**/*\ 2*
+# Hugo build output. GitHub Actions builds the site from source on every push.
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Finder and merge duplicates (e.g. "index 2.html")
+**/*\ 2.*
+.DS_Store

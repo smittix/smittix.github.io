@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cat {{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{- with .Params.header }}
+  <figure class="fig setup-hero">
+    <picture>
+      <source type="image/webp" srcset="{{ printf "%s.webp" .src | relURL }}">
+      <img src="{{ printf "%s.jpg" .src | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" decoding="async">
+    </picture>
+  </figure>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}

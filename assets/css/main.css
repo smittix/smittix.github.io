@@ -232,3 +232,8 @@ kbd { font: inherit; color: var(--green); border: 1px solid var(--line); border-
 
 .reading-fig { max-width: 22rem; text-align: left; }
 .reading-fig picture, .reading-fig img { display: block; width: 100%; height: auto; }
+
+.setup-hero { margin: 0 0 1.5rem; text-align: left; }
+.setup-hero picture, .setup-hero img { display: block; width: 100%; height: auto; max-height: none; }
+.fig picture { display: block; }
+.fig img { width: 100%; height: auto; }

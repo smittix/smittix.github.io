@@ -20,7 +20,7 @@
       </div>
     </div>
     <ul class="chips" aria-label="Run a command">
-      {{- $cmds := slice "help" "whoami" "ai" "projects" "posts" "cves" "cv" "radio" }}
+      {{- $cmds := slice "help" "whoami" "ai" "projects" "posts" "cves" "cv" "radio" "setup" }}
       {{- with $r.current }}{{ $cmds = $cmds | append "reading" }}{{ end }}
       {{- $cmds = $cmds | append "contact" }}
       {{- range $cmds }}
@@ -39,6 +39,7 @@
 <span class="k">ai</span>inference, ai tools, ai security
 <span class="k">cv</span>a short cv
 <span class="k">radio</span>{{ $s.callsign }}
+<span class="k">setup</span>the shack and kit
 {{- with $r.current }}
 <span class="k">reading</span>what i'm reading
 {{- end }}
@@ -89,6 +90,12 @@ mobile    radtel rt-950 pro, radtel rt-4d (digital)
           quansheng uv-k1(8), quansheng uv-k5(8)
 antennas  vx1000 colinear 6m/2m/70cm, 40m long wire
 more: <a href="{{ "radio/" | relURL }}">/radio</a></pre></template>
+
+  <template data-cmd="setup"><pre class="block">the shack
+<span class="k">dish</span>krakenrf discovery (goes, elektro-l, inmarsat)
+<span class="k">station</span>yaesu ft-991a, icom ic-745
+<span class="k">alert</span>esp32 lightning display, tempest weather station
+more: <a href="{{ "setup/" | relURL }}">/setup</a></pre></template>
 
   {{- with $r.current }}
   <template data-cmd="reading"><pre class="block"><span class="k">now</span><a href="{{ .url }}">{{ .title | lower }}</a>
@@ -161,6 +168,11 @@ SHALL WE PLAY A GAME?
     <section id="radio" aria-labelledby="h-radio">
       <h2 id="h-radio">radio</h2>
       <p>{{ $s.callsign }}, UK Foundation licence since April 2026. Yaesu FT-991A and Icom IC-745 at home, Radtel and Quansheng handhelds when I'm out. <a href="{{ "radio/" | relURL }}">Station details</a> · <a href="{{ $s.qrz }}">QRZ</a></p>
+    </section>
+
+    <section id="setup" aria-labelledby="h-setup">
+      <h2 id="h-setup">setup</h2>
+      <p>Photos of the shack and kit, including the KrakenRF Discovery dish and the 3D-printed enclosure for the FT-991A, are on the <a href="{{ "setup/" | relURL }}">setup page</a>.</p>
     </section>
 
     {{- with $r.current }}

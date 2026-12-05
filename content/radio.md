@@ -14,6 +14,8 @@ I've been listening for years, mostly with SDRs, and in **April 2026** I got my 
 | vhf / uhf | VX1000 three-band colinear, 6m / 2m / 70cm |
 | hf | 40 metre multi-band long wire, 160m to 6m |
 
+Photos of the shack and kit are on the [setup](/setup/) page.
+
 ## SDR
 
 The receive side lives in [iNTERCEPT](https://github.com/smittix/intercept), the SIGINT platform I started as a small experiment. It runs on cheap SDR hardware and covers pagers, ADS-B, satellites and a lot more. There's more on it at [intercept-sigint.com](https://www.intercept-sigint.com/).

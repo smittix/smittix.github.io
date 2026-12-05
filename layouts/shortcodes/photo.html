@@ -1,0 +1,14 @@
+{{- /* WebP + JPEG <picture>. Use src without extension, plus width, height, alt. Optional caption, eager, class. */ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" -}}
+{{- $w := .Get "width" -}}
+{{- $h := .Get "height" -}}
+{{- $class := .Get "class" -}}
+{{- $eager := eq (.Get "eager") "true" -}}
+<figure class="fig{{ with $class }} {{ . }}{{ end }}">
+  <picture>
+    <source type="image/webp" srcset="{{ printf "%s.webp" $src | relURL }}">
+    <img src="{{ printf "%s.jpg" $src | relURL }}" width="{{ $w }}" height="{{ $h }}" alt="{{ $alt }}"{{ if not $eager }} loading="lazy"{{ end }} decoding="async">
+  </picture>
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

@@ -82,6 +82,10 @@ enableEmoji = true
     url = "/radio/"
     weight = 50
   [[menu.main]]
+    name = "setup"
+    url = "/setup/"
+    weight = 55
+  [[menu.main]]
     name = "cv"
     url = "/cv/"
     weight = 60

@@ -1,0 +1,50 @@
+{{- /*
+  Build a 1200x630 terminal-style social card for this page.
+
+  The background (assets/images/og-base.png) already has the window chrome
+  and the smittix.net footer. Offsets below match that padding:
+  text starts at x=88, y=138, and must stay above the footer (~y 530).
+*/ -}}
+{{- $base := resources.Get "images/og-base.png" -}}
+{{- $fontReg := resources.Get "fonts/JetBrainsMono-Regular.ttf" -}}
+{{- $fontBold := resources.Get "fonts/JetBrainsMono-Bold.ttf" -}}
+{{- if not (and $base $fontReg $fontBold) -}}
+  {{- errorf "og-image: missing assets/images/og-base.png or JetBrains Mono TTF in assets/fonts" -}}
+{{- end -}}
+
+{{- $prompt := printf "%s@%s:~$" site.Params.handle site.Params.callsign -}}
+{{- $heading := .Title -}}
+{{- if .IsHome -}}
+  {{- $heading = printf "%s, %s" site.Params.author site.Params.role -}}
+{{- end -}}
+{{- $heading = $heading | htmlUnescape | plainify -}}
+
+{{- $size := 52 -}}
+{{- $width := 32 -}}
+{{- $wrapped := partial "og-wrap.html" (dict "text" $heading "width" $width) -}}
+{{- $nlines := len (split $wrapped "\n") -}}
+{{- if gt $nlines 3 -}}
+  {{- $size = 42 -}}
+  {{- $width = 40 -}}
+  {{- $wrapped = partial "og-wrap.html" (dict "text" $heading "width" $width) -}}
+{{- end -}}
+
+{{- $x := 88 -}}
+{{- $promptY := 138 -}}
+{{- $titleY := 210 -}}
+{{- $lineSpacing := 12 -}}
+{{- if eq $size 42 -}}
+  {{- $lineSpacing = 10 -}}
+{{- end -}}
+
+{{- $filters := slice
+  (images.Text $prompt (dict "font" $fontReg "color" "#7ee787" "size" 32 "x" $x "y" $promptY))
+  (images.Text $wrapped (dict "font" $fontBold "color" "#d6dadc" "size" $size "linespacing" $lineSpacing "x" $x "y" $titleY))
+-}}
+{{- $img := $base.Filter $filters -}}
+
+{{- $slug := strings.Trim .RelPermalink "/" | default "index" -}}
+{{- $slug = $slug | strings.TrimSuffix ".html" -}}
+{{- $dest := printf "images/og/%s.png" $slug -}}
+{{- $img = $img | resources.Copy $dest -}}
+{{- return $img -}}

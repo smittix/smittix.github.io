@@ -1,0 +1,22 @@
+{{- /*
+  Word-wrap a string to a maximum line length (in characters).
+  Returns the wrapped text with newline separators.
+*/ -}}
+{{- $width := .width -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- range split .text " " -}}
+  {{- $word := . -}}
+  {{- if not $line -}}
+    {{- $line = $word -}}
+  {{- else if le (add (len $line) (add 1 (len $word))) $width -}}
+    {{- $line = printf "%s %s" $line $word -}}
+  {{- else -}}
+    {{- $lines = $lines | append $line -}}
+    {{- $line = $word -}}
+  {{- end -}}
+{{- end -}}
+{{- if $line -}}
+  {{- $lines = $lines | append $line -}}
+{{- end -}}
+{{- return (delimit $lines "\n") -}}

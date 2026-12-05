@@ -40,6 +40,7 @@
     {{- range sort (where site.RegularPages "Section" "research") "Date" "desc" }}
     <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>, {{ .Params.product }}{{ with .Params.cwe }} ({{ . }}){{ end }}, {{ .Params.cvss }} {{ .Params.severity }}</li>
     {{- end }}
+    <li><a href="{{ "research/#acknowledgements" | relURL }}">Synology Security Bug Bounty Programme</a>, acknowledged 2020 (while at Bridewell Consulting)</li>
     <li>Open source: <a href="{{ "projects/" | relURL }}">iNTERCEPT, fedorable, radman and others</a></li>
   </ul>
 

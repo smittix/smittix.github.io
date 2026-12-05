@@ -65,7 +65,8 @@ more: <a href="{{ "projects/" | relURL }}">/projects</a></pre></template>
 {{ end }}all of them: <a href="{{ "posts/" | relURL }}">/posts</a></pre></template>
 
   <template data-cmd="cves"><pre class="block">{{ range $cves }}<a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>  {{ printf "%-20s" (lower .Params.product) }} <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ lower .Params.severity }}</span>
-{{ end }}details: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
+{{ end }}<a href="{{ "research/#acknowledgements" | relURL }}">acknowledgement</a>  {{ printf "%-20s" "synology bounty" }} <span class="dim">2020</span>
+details: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
 
   <template data-cmd="cv"><pre class="block"><span class="ok">{{ $s.role | lower }}</span>, {{ $s.employer }}           nov 2025 - now
 head of offensive security, bridewell    2021 - 2025

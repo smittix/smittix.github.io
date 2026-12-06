@@ -237,3 +237,9 @@ kbd { font: inherit; color: var(--green); border: 1px solid var(--line); border-
 .setup-hero picture, .setup-hero img { display: block; width: 100%; height: auto; max-height: none; }
 .fig picture { display: block; }
 .fig img { width: 100%; height: auto; }
+
+/* Terminal label/value rows: wrapped values keep a hanging indent */
+.out pre.block .ln { display: block; }
+.out pre.block .row { display: grid; grid-template-columns: minmax(11ch, max-content) minmax(0, 1fr); }
+.out pre.block .row .k { min-width: 0; }
+.out pre.block .row .v { overflow-wrap: anywhere; }

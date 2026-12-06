@@ -53,8 +53,32 @@
     out.appendChild(div);
   }
 
+  // Turn "label value" lines into rows, so a long value wraps under its own
+  // column on narrow screens instead of running back under the label.
+  function rows(node) {
+    Array.prototype.forEach.call(node.querySelectorAll("pre.block"), function (pre) {
+      var html = [], row = null;
+      function close() { if (row !== null) { html.push('<span class="row">' + row + "</span></span>"); row = null; } }
+      pre.innerHTML.split("\n").forEach(function (l) {
+        if (l.indexOf('<span class="k">') === 0) {
+          close();
+          var i = l.indexOf("</span>") + 7;
+          row = l.slice(0, i) + '<span class="v">' + l.slice(i);
+        } else if (row !== null && /^ {6,}\S/.test(l)) {
+          row += "\n" + l.replace(/^ +/, "");
+        } else {
+          close();
+          html.push('<span class="ln">' + (l || "\u200b") + "</span>");
+        }
+      });
+      close();
+      pre.innerHTML = html.join("");
+    });
+  }
+
   function print(name) {
     var node = templates[name].content.cloneNode(true);
+    rows(node);
     out.appendChild(node);
     if (window.smittixRevealEmail) window.smittixRevealEmail(out);
   }

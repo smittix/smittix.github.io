@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "James Smith (smittix), hacker, security researcher and Red Team Lead at CovertSwarm. I break into things for a living: offensive security since 2015, previously Head of Offensive Security at Bridewell. CVEs, research, and iNTERCEPT. Off the clock: radio amateur M7JZS."
+description: "James Smith (smittix), hacker, security researcher and Red Team Lead at CovertSwarm. I break into things for a living: over two decades in IT and security, previously Head of Offensive Security at Bridewell. CVEs, research, and iNTERCEPT. Off the clock: radio amateur M7JZS."
 aliases:
   - /about-me/
   - /about-us/
@@ -9,11 +9,11 @@ aliases:
 
 {{< avatar >}}
 
-I'm **James Smith**, or **smittix** online. I'm a hacker and security researcher, and I break into things for a living: **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**, previously Head of Offensive Security and Head of Penetration Testing at Bridewell. I come from a background in offensive security and IT management, and I've been doing this professionally since 2015. The nick isn't anything special, just my surname mashed into Unix. Boring, I know.
+I'm **James Smith**, or **smittix** online. I'm a hacker and security researcher, and I break into things for a living: **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**, previously Head of Offensive Security and Head of Penetration Testing at Bridewell. I've spent over two decades in IT and security. The nick isn't anything special, just my surname mashed into Unix. Boring, I know.
 
 ## Security
 
-I'm a **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security function from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I've worked in offensive security since 2015, including a year as a CESG CHECK Team Member and two years at DXC Technology, and before that I did systems admin and IT management.
+I'm a **Red Team Lead at [CovertSwarm](https://www.covertswarm.com/authors/james-smith)**. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security function from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I've also been a CESG CHECK Team Member for a year and a penetration tester at DXC Technology for two years, after starting out in systems admin and IT management.
 
 Along the way I've worked across critical national infrastructure, central government and operational technology. Some of it was government work under strict rules that I can't say much about, the kind of jobs that don't end up on a website.
 

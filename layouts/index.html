@@ -55,13 +55,13 @@
 
   <template data-cmd="whoami"><pre class="block"><span class="ok">james smith</span>, aka smittix
 i break into things for a living.
-{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. offensive security since 2015.
+{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. over two decades in it and security.
 
 <span class="hl">track record</span>
 <span class="k">roles</span>head of offensive security and head of penetration testing at bridewell, seven years
            built the team from one tester to more than 20
            led bridewell through ncsc check accreditation
-           check team member, 2015-2016; penetration tester at dxc, 2016-2018
+           check team member; penetration tester at dxc; it manager; systems administrator
 <span class="k">worked in</span>cni, central government, ot
            and government work i can't talk about
 <span class="k">cves</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product }}){{ end }}
@@ -103,9 +103,10 @@ head of offensive security, bridewell    2021 - 2025
 head of penetration testing, bridewell   2019 - 2025
   built the team from one tester to more than 20
   led bridewell through ncsc check accreditation
-penetration tester, dxc technology       2016 - 2018
-check team member                        2015 - 2016
-it manager, the health store             2006 - 2015
+penetration tester, dxc technology
+check team member
+it manager, the health store
+systems administrator, centralised services
 full cv: <a href="{{ "cv/" | relURL }}">/cv</a></pre></template>
 
   <template data-cmd="radio"><pre class="block">callsign  <a href="{{ $s.qrz }}">{{ $s.callsign }}</a> (uk foundation, licensed apr 2026)
@@ -150,7 +151,7 @@ SHALL WE PLAY A GAME?
       <div>
         <h1 id="h-whoami">James Smith, aka smittix</h1>
         <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. I break into things for a living, and I publish the bugs I find.</p>
-        <p>Offensive security since 2015, from a background in IT management. Previously Head of Offensive Security and Head of Penetration Testing at Bridewell, where I spent seven years, built the offensive security team from one tester to more than 20, and led the company through NCSC CHECK accreditation. Before that I was a CESG CHECK Team Member at DXC Technology. I've worked across critical national infrastructure, central government and operational technology, including government work I can't say much about.</p>
+        <p>Over two decades in IT and security. Previously Head of Offensive Security and Head of Penetration Testing at Bridewell, where I spent seven years, built the offensive security team from one tester to more than 20, and led the company through NCSC CHECK accreditation. Before that I was a CESG CHECK Team Member at DXC Technology. I've worked across critical national infrastructure, central government and operational technology, including government work I can't say much about.</p>
         <ul>
           <li>CVEs: {{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ $c.Params.product }}){{ end }}, plus a <a href="{{ "research/#acknowledgements" | relURL }}">Synology acknowledgement</a>, 2020</li>
           <li>I built <a href="https://github.com/smittix/intercept">iNTERCEPT</a>, an open-source SIGINT platform</li>
@@ -172,7 +173,7 @@ SHALL WE PLAY A GAME?
 
     <section id="cv" aria-labelledby="h-cv">
       <h2 id="h-cv">cv</h2>
-      <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>, from November 2025. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security team from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I've worked in offensive security since 2015, from a background in IT management, including time as a CESG CHECK Team Member and at DXC Technology. I've worked across critical national infrastructure, central government and operational technology, some of it government work under strict rules that I can't say much about. <a href="{{ "cv/" | relURL }}">The long version</a>.</p>
+      <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>, from November 2025. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security team from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I've spent over two decades in IT and security, from systems administration and IT management through to CESG CHECK Team Member and DXC Technology. I've worked across critical national infrastructure, central government and operational technology, some of it government work under strict rules that I can't say much about. <a href="{{ "cv/" | relURL }}">The long version</a>.</p>
     </section>
 
     <section id="projects" aria-labelledby="h-projects">

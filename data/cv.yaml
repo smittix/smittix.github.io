@@ -8,9 +8,10 @@ profile: >-
   seven years at Bridewell as Head of Offensive Security and Head of
   Penetration Testing, where I built the offensive security function from
   one tester to more than 20 and led the company through NCSC CHECK
-  accreditation. I've been doing penetration testing since 2015, including
-  a stint as a CESG CHECK Team Member and as a penetration tester at DXC
-  Technology. I came up through systems administration and IT management.
+  accreditation. I've spent over two decades in IT and security, from
+  systems administration and IT management through to a stint as a CESG
+  CHECK Team Member and as a penetration tester at DXC
+  Technology.
   I find and publish bugs: CVEs in xrdp, Pi-hole and Gigastone, plus a
   Synology Security Bug Bounty acknowledgement in 2020. I built iNTERCEPT,
   an open-source SIGINT platform, and I write about the work at CovertSwarm
@@ -52,13 +53,11 @@ experience:
   - org: DXC Technology
     roles:
       - title: Penetration Tester (Ethical Hacker)
-        when: Jan 2016 to Sep 2018
         bullets:
           - Part of the Threat and Vulnerability Management team.
   - org: Employer not disclosed
     roles:
       - title: CESG CHECK Team Member (Penetration Tester)
-        when: Mar 2015 to Jan 2016
         where: Nationwide
         bullets:
           - Security reviews for public and private sector customers.
@@ -67,7 +66,6 @@ experience:
   - org: The Health Store
     roles:
       - title: IT Manager
-        when: Apr 2006 to Mar 2015
         bullets:
           - Ran the IT team and infrastructure, the budget and capital spend, and buying new kit.
           - Installed and configured the servers, physical and virtual, plus HR, time and attendance and payroll systems and the Cisco phone system.
@@ -104,7 +102,7 @@ certs:
   - name: CREST Practitioner Security Analyst (CPSA)
     status: Held multiple times, currently lapsed
   - name: Cyber Scheme Team Member (CSTM)
-    status: Feb 2015 to Feb 2018, expired
+    status: Expired
   - name: Certified Ethical Hacker (CEH)
   - name: Microsoft Certified Systems Engineer (MCSE)
   - name: Microsoft Certified Professional (MCP)

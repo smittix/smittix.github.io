@@ -29,7 +29,9 @@
     {{- $org := .org }}
     {{- range $i, $r := .roles }}
     <h3>{{ $r.title }}{{ if eq $i 0 }}<span class="dim">, </span><span class="org">{{ $org }}</span>{{ end }}</h3>
-    <p class="when">{{ $r.when }}{{ with $r.where }} · {{ . }}{{ end }}</p>
+    {{- if or $r.when $r.where }}
+    <p class="when">{{ $r.when }}{{ if and $r.when $r.where }} · {{ end }}{{ with $r.where }}{{ . }}{{ end }}</p>
+    {{- end }}
     {{- with $r.bullets }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     {{- end }}
   </section>

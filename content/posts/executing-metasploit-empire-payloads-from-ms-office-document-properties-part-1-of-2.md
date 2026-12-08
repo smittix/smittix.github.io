@@ -16,11 +16,11 @@ aliases:
   - "/posts/2017/12/executing-metasploit-empire-payloads-from-ms-office-document-properties-part-1-of-2/"
 ---
 
-As a penetration tester I’m always excited to see new and creative methods on creating weaponized MS Office documents. This blog post builds on the following findings published by Black Hills InfoSec: [https://www.blackhillsinfosec.com/hide-payload-ms-office-document-properties/](https://www.blackhillsinfosec.com/hide-payload-ms-office-document-properties/)
+As a penetration tester I’m always excited to see new and creative ways of making weaponised MS Office documents. This blog post builds on the following findings published by Black Hills InfoSec: [https://www.blackhillsinfosec.com/hide-payload-ms-office-document-properties/](https://www.blackhillsinfosec.com/hide-payload-ms-office-document-properties/)
 
 
 
-There are numerous ways on how MS Office documents can be abused and weaponised to deliver a variety of cyber-related attacks. This blog post will demonstrate how quickly and easy it is to hide a Metasploit and Empire payload within a MS Office document and execute it from an embedded Macro.
+There are numerous ways on how MS Office documents can be abused and weaponised to deliver a variety of cyber-related attacks. This blog post will demonstrate how quick and easy it is to hide a Metasploit and Empire payload within a MS Office document and execute it from an embedded Macro.
 
 
 

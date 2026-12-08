@@ -31,7 +31,7 @@ aliases:
   - "/posts/2016/02/centos-7-server-hardening-guide/"
 ---
 
-So… you’ve just setup a shiny new server and you want to take measures to keep the bad guys out? Well, here I will give you a few tips on how to do just that.
+So… you’ve just set up a shiny new server and you want to take measures to keep the bad guys out? Well, here I will give you a few tips on how to do just that.
 
 
 
@@ -42,7 +42,7 @@ This guide was written with [CentOS 7.1](https://www.centos.org/) in mind but ot
 
  [![OpenSSH](/wp-content/uploads/2016/02/OpenSSH-150x150.png)](/wp-content/uploads/2016/02/OpenSSH.png)
 
-Most of you will be using this protocol as a means to remotely administrate your Linux server and your right to. Using SSH is by far the best method to administer your server due to its use of encrypted communications unlike it’s older cousins rlogin and telnet which provide no secure methods of communication.
+Most of you will be using this protocol as a means to remotely administrate your Linux server and you’re right to. Using SSH is by far the best method to administer your server due to its use of encrypted communications unlike it’s older cousins rlogin and telnet which provide no secure methods of communication.
 
 
 ## Create a standard user

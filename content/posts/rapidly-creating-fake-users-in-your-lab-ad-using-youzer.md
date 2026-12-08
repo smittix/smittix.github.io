@@ -26,7 +26,7 @@ aliases:
 
 
 
-Whether you have a fully virtual organisation consisting of several different machines or the odd virtualised box you’re using to explore or freshen up on certain skills. They’re great fun and an asset to any security tester.
+Whether you have a fully virtual organisation of several machines or just the odd virtualised box for practising skills, lab environments are great fun and an asset to any security tester.
 
  ![](/wp-content/uploads/2019/06/IMG_2874-1024x767.jpg)
 

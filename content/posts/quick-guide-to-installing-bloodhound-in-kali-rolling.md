@@ -1,5 +1,6 @@
 ---
-title: "Quick Guide to Installing Bloodhound in Kali-Rolling"
+title: "Quick Guide to Installing BloodHound in Kali Rolling"
+slug: quick-guide-to-installing-bloodhound-in-kali-rolling
 date: 2017-10-11
 draft: false
 toc: false
@@ -31,7 +32,7 @@ aliases:
 
 
 
-I have had a few people over the last couple of months asking me how to get [Bloodhound](https://github.com/BloodHoundAD/Bloodhound/wiki) up and running after I had sung its praise since seeing the “Six Degrees to Domain Admin” video from BSIDES Las Vegas. If you still haven’t seen the video I am referring to I suggest you take a peek before proceeding.
+I have had a few people over the last couple of months asking me how to get [Bloodhound](https://github.com/BloodHoundAD/Bloodhound/wiki) up and running after I had sung its praises since seeing the “Six Degrees to Domain Admin” video from BSIDES Las Vegas. If you still haven’t seen the video I am referring to I suggest you take a peek before proceeding.
 
 
 
@@ -43,7 +44,7 @@ It really is such an awesome tool and I highly recommend it to not only info-sec
 
 
 
-The awesome news is that [Bloodhound](https://github.com/BloodHoundAD/Bloodhound/wiki) is now in the Kali Linux repository’s and is super easy to install and get up and running and I will show you how.
+The awesome news is that [Bloodhound](https://github.com/BloodHoundAD/Bloodhound/wiki) is now in the Kali Linux repositories and is super easy to install and get up and running and I will show you how.
 
 
 ## Ensure an up-to-date system.

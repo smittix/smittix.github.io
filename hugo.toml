@@ -27,7 +27,7 @@ enableEmoji = true
   limit = 40
 
 [params]
-  description = "James Smith (smittix), Red Team Lead at CovertSwarm. I break into things for a living: over two decades in IT and security, previously Head of Offensive Security at Bridewell. CVEs in xrdp, Pi-hole and Gigastone, a Synology acknowledgement, research write-ups, and iNTERCEPT, an open-source SIGINT platform. Off the clock: radio amateur M7JZS."
+  description = "James Smith (smittix), Red Team Lead at CovertSwarm. I get paid to break into things, and I publish what I find so it gets fixed. Over two decades in IT and security."
   author = "James Smith"
   handle = "smittix"
   callsign = "M7JZS"

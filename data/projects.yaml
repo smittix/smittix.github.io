@@ -10,7 +10,7 @@ items:
     licence: Apache-2.0
     stars: "2.5k"
     short: open-source SIGINT
-    blurb: A free, open-source platform that pulls the best signal intelligence tools into one web interface. Pagers, ADS-B, WiFi, Bluetooth, SSTV, satellite passes and plenty more, from cheap SDR hardware. It started as a small RF experiment and turned into a proper community project.
+    blurb: A free, open-source platform that brings popular signal intelligence tools together in one web interface. Pagers, ADS-B, WiFi, Bluetooth, SSTV, satellite passes and plenty more, from cheap SDR hardware. It started as a small RF experiment and turned into a proper community project.
   - name: fedorable
     slug: fedorable
     url: https://github.com/smittix/fedorable
@@ -33,4 +33,4 @@ items:
     stars: "8"
     short: BLE RPA resolver
     fork: true
-    blurb: A Bluetooth Low Energy scanner that resolves Resolvable Private Addresses with Identity Resolving Keys. My fork.
+    blurb: A Bluetooth Low Energy scanner that uses Identity Resolving Keys to work out which device a private address belongs to. My fork.

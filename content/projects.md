@@ -4,4 +4,4 @@ layout: projects
 description: "Open-source projects by smittix: iNTERCEPT, fedorable, radman and more."
 ---
 
-Things I build in the evenings. iNTERCEPT is the big one.
+Open-source projects I build in my own time. iNTERCEPT is the big one.

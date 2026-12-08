@@ -4,21 +4,21 @@ name: James Smith
 title: Red Team Lead, CovertSwarm
 location: Derbyshire, England
 profile: >-
-  I break into things for a living. Red Team Lead at CovertSwarm, after
-  seven years at Bridewell as Head of Offensive Security and Head of
+  I get paid to break into things, and I publish what I find so it gets
+  fixed. I'm Red Team Lead at CovertSwarm, after seven years at Bridewell as Head of Offensive Security and Head of
   Penetration Testing, where I built the offensive security function from
   one tester to more than 20 and led the company through NCSC CHECK
   accreditation. I've spent over two decades in IT and security, from
   systems administration and IT management through to being part of the
-  CESG CHECK team at DXC Technology.
-  I find and publish bugs: CVEs in xrdp, Pi-hole and Gigastone, plus a
+  CHECK team at DXC Technology.
+  I publish the bugs I find: CVEs in xrdp, Pi-hole and Gigastone, plus a
   Synology Security Bug Bounty acknowledgement in 2020. I built iNTERCEPT,
   an open-source SIGINT platform, and I write about the work at CovertSwarm
-  and previously at Bridewell. I'm into operational technology, hardware
-  and RF, and I report the bugs I find in the open-source and embedded kit
-  I use.
+  and previously at Bridewell. My interests include operational technology,
+  hardware and RF. I report the bugs I find in the open-source and embedded
+  kit I use.
 ai:
-  summary: I spend a lot of my time on AI inference, getting models running fast and cheap on real hardware, and I've built a handful of tools on top of that. Breaking things is the day job, so I'm just as interested in how AI systems get attacked. A couple more tools are in the works that I can't talk about yet.
+  summary: I spend a lot of my time on AI inference, getting models running fast and cheap on real hardware, and I've built a handful of tools on top of that. Since attacking things is the day job, I'm just as interested in how AI systems get attacked. There are also a couple of tools in the works that I can't talk about yet.
   skills:
     - AI inference engineering
     - Building AI-powered tools
@@ -38,7 +38,7 @@ experience:
         when: Sep 2021 to Nov 2025
         where: Reading, England
         bullets:
-          - Built the offensive security function from scratch, from one tester to more than 20 penetration testers and 4 vulnerability management analysts.
+          - Built the offensive security function from one tester to more than 20 penetration testers and 4 vulnerability management analysts.
           - Led the company through NCSC CHECK accreditation.
           - Launched AI and hardware testing service lines.
           - Stayed hands-on with complex client work, and worked with sales, delivery and leadership to grow the services.
@@ -54,7 +54,7 @@ experience:
       - title: Penetration Tester (Ethical Hacker)
         bullets:
           - Part of the Threat and Vulnerability Management team.
-      - title: CESG CHECK Team Member (Penetration Tester)
+      - title: CHECK Team Member (Penetration Tester)
         showOrg: true
         where: Nationwide
         bullets:
@@ -96,11 +96,11 @@ community:
 
 certs:
   - name: CREST Registered Penetration Tester (CRT)
-    status: Held multiple times, currently lapsed
+    status: Held multiple times, now lapsed
   - name: CREST Practitioner Security Analyst (CPSA)
-    status: Held multiple times, currently lapsed
+    status: Held multiple times, now lapsed
   - name: Cyber Scheme Team Member (CSTM)
-    status: Expired
+    status: Held previously, now lapsed
   - name: Certified Ethical Hacker (CEH)
   - name: Microsoft Certified Systems Engineer (MCSE)
   - name: Microsoft Certified Professional (MCP)

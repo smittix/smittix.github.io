@@ -12,6 +12,9 @@
   {{- partial "footer.html" . }}
   {{- $emailjs := resources.Get "js/email.js" | minify | fingerprint }}
   <script src="{{ $emailjs.RelPermalink }}" integrity="{{ $emailjs.Data.Integrity }}" defer></script>
+  <button id="pi-egg" class="pi-egg no-print" type="button" aria-label="π" title="π" hidden>π</button>
+  {{- $egg := resources.Get "js/egg.js" | minify | fingerprint }}
+  <script src="{{ $egg.RelPermalink }}" integrity="{{ $egg.Data.Integrity }}" defer></script>
   {{- block "scripts" . }}{{ end }}
   {{- partial "analytics.html" . }}
 </body>

@@ -1,30 +1,20 @@
-/* A small nod to a 1995 film. Entirely fictional, entirely client-side:
-   no requests, no storage, and whatever gets typed is never read or kept. */
+/* A small nod to WarGames (1983) and The Net (1995). Entirely fictional and
+   client-side: no requests, no storage, nothing typed is kept or sent.
+   Sound is synthesised with Web Audio (no samples); speech uses the
+   browser's own speechSynthesis voices. Both start only after the π click. */
 (function () {
   "use strict";
   var btn = document.getElementById("pi-egg");
   if (!btn) return;
   btn.hidden = false;
 
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   var root = document.documentElement;
-  var overlay = null, timers = [], ticker = null, phase = "", tries = 0, prevFocus = null, inerted = [];
+  var overlay = null, gen = 0, prevFocus = null, inerted = [], muted = false;
+  var STOP = { stop: true };
 
-  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-  function clearAll() {
-    timers.forEach(clearTimeout); timers = [];
-    if (ticker) { clearInterval(ticker); ticker = null; }
-  }
-
-  var glyphs = "#%&@$?!<>/\\|=+*~░▒▓";
-  function scramble(s, keep) {
-    var out = "";
-    for (var i = 0; i < s.length; i++) {
-      out += (s.charAt(i) === " " || Math.random() < keep) ? s.charAt(i) : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
-    }
-    return out;
-  }
-
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -32,6 +22,90 @@
     return e;
   }
 
+  /* ---------- sound: synthesised teletype, no samples ---------- */
+  var ac = null, master = null, noise = null;
+  function audioInit() {
+    try {
+      if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ac = new AC();
+      master = ac.createGain();
+      master.gain.value = muted ? 0 : 0.16;
+      master.connect(ac.destination);
+      noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      var d = noise.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    } catch (e) { ac = null; }
+  }
+  function burst(t, dur, freq, q, gain, type) {
+    var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noise; f.type = type || "bandpass"; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(t, Math.random() * 0.8, dur + 0.02);
+  }
+  function sound(fn) { if (!ac || muted) return; try { fn(ac.currentTime); } catch (e) { /* ignore */ } }
+  function tick() { /* one character striking the paper */
+    sound(function (t) {
+      burst(t, 0.01 + Math.random() * 0.012, 1800 + Math.random() * 2400, 1.3, 0.55);
+      if (Math.random() < 0.6) burst(t + 0.004, 0.022, 320 + Math.random() * 160, 2, 0.35);
+    });
+  }
+  function clunk() { /* carriage return */
+    sound(function (t) {
+      burst(t, 0.1, 480, 0.8, 0.9, "lowpass");
+      burst(t + 0.06, 0.05, 2600, 1, 0.22);
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.16);
+    });
+  }
+  function beep(f, at) {
+    sound(function (t) {
+      t += at || 0;
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "square"; o.frequency.value = f || 880;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.01);
+      g.gain.setValueAtTime(0.2, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.21);
+    });
+  }
+  function boom() { sound(function (t) { burst(t, 0.45, 160, 0.7, 0.9, "lowpass"); }); }
+
+  /* ---------- speech: the browser's own voices, flat and slow ---------- */
+  var synth = ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) ? window.speechSynthesis : null;
+  function pickVoice() {
+    var v = [];
+    try { v = synth.getVoices() || []; } catch (e) { return null; }
+    if (!v.length) return null;
+    var prefs = [/^Fred\b/i, /Google UK English Male/i, /\bDaniel\b/i, /Microsoft (George|David|Mark|Ryan)/i, /^en[-_]GB/i, /^en/i];
+    for (var i = 0; i < prefs.length; i++) {
+      for (var j = 0; j < v.length; j++) if (prefs[i].test(v[j].name) || prefs[i].test(v[j].lang)) return v[j];
+    }
+    return null;
+  }
+  function speak(text) {
+    return new Promise(function (done) {
+      if (!synth || muted) return done();
+      var voice = pickVoice();
+      if (!voice) return done();
+      var t = text.toLowerCase().replace(/w\.o\.p\.r\./g, "whopper").replace(/--/g, " ").replace(/\n+/g, ". ");
+      var finished = false;
+      function end() { if (!finished) { finished = true; done(); } }
+      try {
+        var u = new SpeechSynthesisUtterance(t);
+        u.voice = voice; u.lang = voice.lang; u.pitch = 0.35; u.rate = 0.82; u.volume = 0.8;
+        u.onend = end; u.onerror = end;
+        synth.speak(u);
+        setTimeout(end, t.length * 110 + 1500);
+      } catch (e) { end(); }
+    });
+  }
+  function hush() { if (synth) { try { synth.cancel(); } catch (e) { /* ignore */ } } }
+
+  /* ---------- open / close ---------- */
   function setInert(on) {
     if (on) {
       inerted = Array.prototype.slice.call(document.querySelectorAll("body > :not(.egg)"));
@@ -41,9 +115,9 @@
       inerted = [];
     }
   }
-
   function open() {
     if (overlay) return;
+    audioInit();
     prevFocus = document.activeElement;
     overlay = el("div", "egg");
     overlay.setAttribute("role", "dialog");
@@ -53,197 +127,488 @@
     document.body.appendChild(overlay);
     setInert(true);
     root.classList.add("egg-open");
-    glitch();
+    overlay.focus();
+    session(++gen);
   }
-
   function close() {
     if (!overlay) return;
-    clearAll();
+    gen++;
+    hush();
+    if (ac && ac.state === "running") { try { ac.suspend(); } catch (e) { /* ignore */ } }
     root.classList.remove("egg-open", "egg-glitching");
     setInert(false);
     overlay.parentNode.removeChild(overlay);
-    overlay = null; phase = ""; tries = 0;
+    overlay = null;
     if (prevFocus && prevFocus.focus) prevFocus.focus(); else btn.focus();
   }
 
-  /* 1. the glitchy transition */
+  /* ---------- the bits of data ---------- */
+  var GAMES = ["FALKEN'S MAZE", "BLACK JACK", "GIN RUMMY", "HEARTS", "BRIDGE", "CHECKERS", "CHESS", "POKER",
+    "FIGHTER COMBAT", "GUERRILLA ENGAGEMENT", "DESERT WARFARE", "AIR-TO-GROUND ACTIONS",
+    "THEATERWIDE TACTICAL WARFARE", "THEATERWIDE BIOTOXIC AND CHEMICAL WARFARE", "", "GLOBAL THERMONUCLEAR WAR"];
+  var MENU = ["LIST GAMES", "TIC-TAC-TOE", "GLOBAL THERMONUCLEAR WAR", "CHESS", "LOGOFF"];
+  var NOPE = [
+    "%s IS NOT INSTALLED ON THIS TERMINAL.",
+    "%s: CARTRIDGE NOT FOUND. HAVE YOU TRIED BLOWING ON IT?",
+    "%s NEEDS MORE THAN 64K. THIS TERMINAL HAS FEELINGS, NOT MEMORY.",
+    "%s IS OUT ON LOAN. PLEASE RETURN IT BY 1984."
+  ];
+  var WORLD = [
+    "   .::::.      ..:::..         ..::::::::::::::..       ",
+    " .:::::::::.  .::::::::.     .::::::::::::::::::::.     ",
+    " ::::::::::::  ::::  :::::..::::::::::::::::::::::::    ",
+    "  ':::::::::'   ':::::::::  ::::::::::::::::::::::::'   ",
+    "    '::::::'      ::::::::::  ':::::::::::::::::::'     ",
+    "       ::::        ::::::::::      '::::::::  '::::     ",
+    "       :::         :::::::::         ':::::'    '       ",
+    "        ::          ::::::::           ::         ..:.  ",
+    "                     ::::::                      :::::  ",
+    "                      '::'                        ':'   "
+  ];
+  var COLS = WORLD[0].length, ROWS = WORLD.length;
+  var SIDES = {
+    us: { base: [6, 2], targets: [[3, 1], [8, 1], [11, 2], [4, 3], [8, 4], [9, 6]] },
+    su: { base: [42, 2], targets: [[31, 1], [37, 2], [45, 1], [50, 2], [40, 4], [34, 3]] }
+  };
+  var SCENARIOS = ["SURPRISE OPENING", "COUNTERFORCE GAMBIT", "LIMITED EXCHANGE", "POLAR ROUTE", "SEA LAUNCH",
+    "ESCALATION LADDER", "BLUFF AND DOUBLE BLUFF", "FALSE ALARM", "ACCIDENTAL LAUNCH", "SECOND STRIKE",
+    "EVERYTHING AT ONCE", "LAST-MINUTE TEA BREAK"];
+
+  /* ---------- noughts and crosses, minimax ---------- */
+  var LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  function winner(b) {
+    for (var i = 0; i < LINES.length; i++) {
+      var l = LINES[i];
+      if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return b[l[0]];
+    }
+    return b.indexOf("") < 0 ? "draw" : null;
+  }
+  function mm(b, me, turn, depth) {
+    var w = winner(b);
+    if (w === "draw") return 0;
+    if (w) return w === me ? 10 - depth : depth - 10;
+    var best = turn === me ? -99 : 99;
+    for (var i = 0; i < 9; i++) {
+      if (b[i]) continue;
+      b[i] = turn;
+      var s = mm(b, me, turn === "X" ? "O" : "X", depth + 1);
+      b[i] = "";
+      best = turn === me ? Math.max(best, s) : Math.min(best, s);
+    }
+    return best;
+  }
+  function bestMove(b, me) {
+    var best = -99, moves = [];
+    for (var i = 0; i < 9; i++) {
+      if (b[i]) continue;
+      b[i] = me;
+      var s = mm(b, me, me === "X" ? "O" : "X", 1);
+      b[i] = "";
+      if (s > best) { best = s; moves = [i]; } else if (s === best) moves.push(i);
+    }
+    return moves[Math.floor(Math.random() * moves.length)];
+  }
+
+  /* ---------- the boot glitch ---------- */
   var boot = [
     "> pi.init( 3.14159265358979... )",
     "> knocking on the back door ...",
-    "> bypassing absolutely nothing (it is a joke)",
-    "> handshake with GATEKEEPER ...... ok",
-    "> routing via 7 imaginary proxies",
+    "> war-dialling some imaginary numbers ...",
+    "> CARRIER DETECTED. 300 BAUD.",
+    "> handshake with W.O.P.R. ...... ok",
     "!!! SIGNAL UNSTABLE !!!",
-    "> loading prompt ..."
+    "> connecting ..."
   ];
-
-  function glitch() {
-    phase = "glitch";
-    overlay.className = "egg egg-boot";
-    overlay.innerHTML = '<div class="egg-scan" aria-hidden="true"></div><pre class="egg-con" aria-hidden="true"></pre><p class="sr-only" role="status">Loading a fictional password prompt.</p>';
-    var con = overlay.querySelector(".egg-con");
-    if (!reduce) root.classList.add("egg-glitching");
-    var i = 0, step = reduce ? 60 : 270;
-    function next() {
-      if (!overlay || phase !== "glitch") return;
-      if (i >= boot.length) { later(function () { root.classList.remove("egg-glitching"); prompt(); }, reduce ? 150 : 330); return; }
-      var text = boot[i++], row = el("span", "egg-row"), n = 0;
-      con.appendChild(row);
-      (function resolve() {
-        if (!overlay) return;
-        row.textContent = reduce ? text : scramble(text, Math.min(1, n / 4));
-        row.className = "egg-row" + (text.indexOf("!!!") === 0 ? " bad" : "");
-        if (!reduce && n < 4) { n++; later(resolve, 55); }
-      })();
-      con.appendChild(document.createTextNode("\n"));
-      later(next, step);
-    }
-    next();
+  var glyphs = "#%&@$?!<>/\\|=+*~░▒▓";
+  function scramble(s, keep) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) out += (s.charAt(i) === " " || Math.random() < keep) ? s.charAt(i) : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+    return out;
   }
 
-  /* 2. the password prompt */
-  var banner = [
-    "  ____  _  _____ _  _____ _  _______ _____ ____  _____ ____ ",
-    " / ___|/ \\|_   _| ||  ___| |/ / ____| ____|  _ \\| ____|  _ \\",
-    "| |  _/ _ \\ | | | || |_  | ' /|  _| |  _| | |_) |  _| | |_) |",
-    "| |_| / ___ \\| | |__|  _| | . \\| |___| |___|  __/| |___|  _ <",
-    " \\____/_/   \\_\\_| (_)_|   |_|\\_\\_____|_____|_|   |_____|_| \\_\\"
-  ];
+  /* ---------- one visit ---------- */
+  function session(me) {
+    var log, choicesEl, inp, lab, live, pending = null, queued = null, hurry = false, tttPlayed = 0, hinted = false;
+    function alive() { if (me !== gen || !overlay) throw STOP; }
+    async function wait(ms) { await sleep(ms); alive(); }
 
-  function prompt() {
-    if (!overlay) return;
-    phase = "prompt";
-    overlay.className = "egg egg-prompt";
-    overlay.innerHTML = "";
-    var box = el("div", "egg-box");
-    box.appendChild(el("h2", "egg-title", "GATEKEEPER"));
-    box.appendChild(el("p", "egg-sub", "Praetorian-grade Imaginary Security Suite v0.95"));
-    box.appendChild(el("p", "egg-warn", "FICTIONAL. FOR FUN. THERE IS NOTHING BEHIND THIS DOOR BUT BISCUITS."));
-    var msg = el("p", "egg-msg", "RESTRICTED. AUTHORISED PI-HOLDERS ONLY.");
-    msg.setAttribute("role", "status");
-    box.appendChild(msg);
-    var row = el("div", "egg-pw");
-    var lab = el("label", null, "ENTER PASSPHRASE:");
-    lab.setAttribute("for", "egg-pass");
-    var inp = el("input");
-    inp.id = "egg-pass"; inp.type = "password";
-    inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "off");
-    inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.maxLength = 64;
-    var go = el("button", "egg-btn", "ENTER");
-    go.type = "button";
-    row.appendChild(lab); row.appendChild(inp); row.appendChild(go);
-    box.appendChild(row);
-    box.appendChild(el("p", "egg-hint", "Nothing you type here is read, stored or sent anywhere. It goes in the bin."));
-    var ex = el("button", "egg-exit", "← leave, back to the real site (Esc)");
-    ex.type = "button"; ex.addEventListener("click", close);
-    box.appendChild(ex);
-    overlay.appendChild(box);
-    inp.focus();
-
-    function submit() {
-      if (!overlay || phase !== "prompt") return;
-      var empty = inp.value.length === 0;
-      inp.value = "";
-      if (empty) { msg.textContent = "A blank passphrase? Bold. Try typing something."; msg.className = "egg-msg"; inp.focus(); return; }
-      tries++;
-      if (tries < 2) {
-        msg.textContent = "ACCESS DENIED. (Lovely try, though. One more go.)";
-        msg.className = "egg-msg bad";
-        box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-        inp.focus();
-        return;
+    async function glitch() {
+      overlay.className = "egg egg-boot";
+      overlay.innerHTML = '<div class="egg-scan" aria-hidden="true"></div><pre class="egg-con" aria-hidden="true"></pre><p class="sr-only" role="status">Connecting to a fictional computer.</p>';
+      var con = overlay.querySelector(".egg-con");
+      if (!reduce) root.classList.add("egg-glitching");
+      for (var i = 0; i < boot.length; i++) {
+        var text = boot[i], row = el("span", "egg-row" + (text.indexOf("!!!") === 0 ? " bad" : ""));
+        con.appendChild(row); con.appendChild(document.createTextNode("\n"));
+        if (reduce) { row.textContent = text; await wait(60); continue; }
+        for (var n = 0; n <= 4; n++) { row.textContent = scramble(text, n / 4); tick(); await wait(54); }
+        clunk();
       }
-      phase = "granted";
-      inp.disabled = true; go.disabled = true;
-      msg.textContent = "ACCESS GRANTED. You have an honest face.";
-      msg.className = "egg-msg ok";
-      later(dashboard, reduce ? 300 : 900);
+      await wait(reduce ? 150 : 330);
+      root.classList.remove("egg-glitching");
     }
-    go.addEventListener("click", submit);
-    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
-  }
 
-  /* 3. the dashboard */
-  var worldmap = [
-    "   .::::.      ..:::..         ..::::::::::::::..       ",
-    " .:::::::::.  .::::@:::.     .:::::::::::::@::::::.     ",
-    " ::::@:::::::  ::::  :::::..::::::::::::::::::::::::    ",
-    "  ':::::::::'   ':::::::::  :::::::@::::::::::::::::'   ",
-    "    '::::::'      ::::::::::  ':::::::::::::::::::'     ",
-    "       ::::@       ::::::::::      '::::::::  ':@:      ",
-    "       :::         :::::::::         ':::::'    '       ",
-    "        ::          ::::@:::           ::         ..:.  ",
-    "                     ::::::                      ::@::  ",
-    "                      '::'                        ':'   "
-  ];
-
-  var logPool = [
-    "praetorian handshake ........ ok",
-    "re-routing via the pigeon uplink",
-    "kettle status: CONCERNINGLY WARM",
-    "decrypting 14 gigabytes of vibes",
-    "firewall politely asked to leave",
-    "satellite 7 is pointing at a cloud",
-    "indexing every biscuit in the realm",
-    "sentient toaster: no change",
-    "coffee levels nominal (suspiciously)",
-    "uplink to the moon: busy, try later",
-    "counting packets ... lost count",
-    "nothing to see here. moving along."
-  ];
-
-  function map() {
-    return worldmap.join("\n").replace(/@/g, '<i class="blip">@</i>');
-  }
-
-  function dashboard() {
-    if (!overlay) return;
-    phase = "dash";
-    overlay.className = "egg egg-dash";
-    overlay.innerHTML =
-      '<header class="egg-top"><div><strong>GATEKEEPER</strong> // OPERATIONS CENTRE <span class="dim">(imaginary)</span></div>' +
-      '<button type="button" class="egg-exit" id="egg-exit">← back to the real site (Esc)</button></header>' +
-      '<p class="egg-fiction" role="note"><span class="blink">●</span> FICTIONAL / FOR FUN / NOT A REAL SYSTEM. No agency, seal or logo was harmed. Any resemblance to a certain 1995 film is entirely deliberate.</p>' +
-      '<div class="egg-grid">' +
-      '<section class="egg-panel egg-map" aria-label="Mock world map"><h3>GLOBAL SURVEILLANCE OF ABSOLUTELY NOTHING</h3><pre aria-hidden="true">' + map() + '</pre></section>' +
-      '<section class="egg-panel" aria-label="Mock radar"><h3>RADAR (BIRDS, MOSTLY)</h3><div class="radar" aria-hidden="true"><i class="rb rb1"></i><i class="rb rb2"></i><i class="rb rb3"></i></div></section>' +
-      '<section class="egg-panel" aria-label="Systems"><h3>SYSTEMS</h3><ul class="egg-ind">' +
-      '<li><span class="led ok"></span>Cheese reactor <b>STABLE</b></li>' +
-      '<li><span class="led warn"></span>Biscuit reserves <b>LOW</b></li>' +
-      '<li><span class="led ok"></span>Teapot pressure <b>1.0 BRIT</b></li>' +
-      '<li><span class="led bad"></span>Wi-Fi in the lift <b>HAUNTED</b></li>' +
-      '<li><span class="led ok"></span>Praetorian guard <b>ON LUNCH</b></li></ul></section>' +
-      '<section class="egg-panel" aria-label="Statistics"><h3>NONSENSE STATS</h3><dl class="egg-stats">' +
-      '<dt>Packets sniffed</dt><dd id="egg-n1">0</dd>' +
-      '<dt>Cats identified</dt><dd id="egg-n2">0</dd>' +
-      '<dt>Threat level</dt><dd class="ok">BEIGE</dd>' +
-      '<dt>Hackers detected</dt><dd>1 (you, hello)</dd>' +
-      '<dt>Meaning of life</dt><dd>42.0</dd></dl>' +
-      '<div class="egg-bar" aria-hidden="true"><span id="egg-bar"></span></div><p class="dim small">Coffee uplink synchronising ...</p></section>' +
-      '<section class="egg-panel egg-logp" aria-label="Fake log"><h3>LIVE FEED (DEFINITELY LIVE)</h3><pre id="egg-log" aria-hidden="true"></pre></section>' +
-      '</div>';
-    document.getElementById("egg-exit").addEventListener("click", close);
-    document.getElementById("egg-exit").focus();
-
-    var log = document.getElementById("egg-log"), n1 = document.getElementById("egg-n1"),
-        n2 = document.getElementById("egg-n2"), bar = document.getElementById("egg-bar");
-    var a = 31337, b = 7, p = 0, k = 0;
-    function stamp() { var d = new Date(); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2); }
-    function addLog() {
-      log.appendChild(document.createTextNode(stamp() + "  " + logPool[k++ % logPool.length] + "\n"));
-      while (log.childNodes.length > 14) log.removeChild(log.firstChild);
+    function build() {
+      overlay.className = "egg wopr";
+      overlay.innerHTML =
+        '<header class="w-top"><span class="w-title">W.O.P.R.</span>' +
+        '<span class="w-tools"><button type="button" class="w-btn" id="w-mute" aria-pressed="false">sound: on</button>' +
+        '<button type="button" class="w-btn" id="w-exit">exit (Esc)</button></span></header>' +
+        '<p class="w-note" role="note">FICTIONAL / FOR FUN / a nod to WarGames (1983) and The Net (1995). Not a real system.</p>' +
+        '<div class="w-screen" id="w-log"></div>' +
+        '<p class="sr-only" id="w-live" aria-live="polite"></p>' +
+        '<div class="w-choices" id="w-choices"></div>' +
+        '<form class="w-input" id="w-form" autocomplete="off"><label for="w-in" id="w-lab">&gt;</label>' +
+        '<input id="w-in" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="send">' +
+        '<button type="submit" class="w-btn">enter</button></form>';
+      log = overlay.querySelector("#w-log"); choicesEl = overlay.querySelector("#w-choices");
+      inp = overlay.querySelector("#w-in"); lab = overlay.querySelector("#w-lab"); live = overlay.querySelector("#w-live");
+      var mute = overlay.querySelector("#w-mute");
+      function paintMute() { mute.textContent = muted ? "sound: off" : "sound: on"; mute.setAttribute("aria-pressed", muted ? "true" : "false"); }
+      paintMute();
+      mute.addEventListener("click", function () {
+        muted = !muted; paintMute();
+        if (muted) hush();
+        if (master) master.gain.value = muted ? 0 : 0.16;
+      });
+      overlay.querySelector("#w-exit").addEventListener("click", close);
+      overlay.querySelector("#w-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = inp.value; inp.value = "";
+        answer(v);
+      });
+      log.addEventListener("click", function () { if (!pending) hurry = true; });
     }
-    function paint() { n1.textContent = a.toLocaleString("en-GB"); n2.textContent = b.toLocaleString("en-GB"); bar.style.width = p + "%"; }
-    for (var j = 0; j < 6; j++) addLog();
-    p = 64; paint();
-    if (!reduce) {
-      ticker = setInterval(function () {
-        a += Math.floor(Math.random() * 900) + 100;
-        if (Math.random() < 0.4) b++;
-        p = (p + 3) % 101;
-        paint(); addLog();
-      }, 900);
+
+    function scroll() { log.scrollTop = log.scrollHeight; }
+    function answer(v, shown) {
+      if (!pending) { hurry = true; if (String(v).trim()) queued = v; return; }
+      var p = pending; pending = null;
+      overlay.removeAttribute("data-asking");
+      choicesEl.innerHTML = "";
+      var echo = el("div", "w-line w-echo", p.label + " " + (shown != null ? shown : v));
+      echo.setAttribute("aria-hidden", "true");
+      log.appendChild(echo); scroll();
+      p.res(v);
     }
+    function ask(label, choices) {
+      alive();
+      return new Promise(function (res) {
+        pending = { res: res, label: label };
+        lab.textContent = label;
+        overlay.setAttribute("data-asking", "1");
+        choicesEl.innerHTML = "";
+        (choices || []).forEach(function (c) {
+          var b = el("button", "w-chip", typeof c === "string" ? c : c.l);
+          b.type = "button";
+          b.addEventListener("click", function () { answer(typeof c === "string" ? c : c.v, typeof c === "string" ? c : (c.e || c.l)); });
+          choicesEl.appendChild(b);
+        });
+        if (!coarse) inp.focus();
+        else if (choicesEl.firstChild) choicesEl.firstChild.focus({ preventScroll: true });
+        scroll();
+        if (queued != null) { var q = queued; queued = null; answer(q); }
+      });
+    }
+
+    async function say(text, o) {
+      o = o || {};
+      alive();
+      var voice = o.speak ? speak(text) : null;
+      var lines = text.split("\n");
+      for (var i = 0; i < lines.length; i++) {
+        var div = el("div", "w-line" + (o.cls ? " " + o.cls : ""));
+        div.setAttribute("aria-hidden", "true");
+        log.appendChild(div);
+        var line = lines[i];
+        if (reduce || o.instant) { div.textContent = line; }
+        else {
+          for (var c = 0; c < line.length; c++) {
+            div.textContent += line.charAt(c);
+            if (line.charAt(c) !== " ") tick();
+            if (!hurry) { if (c % 2 === 0) scroll(); await wait(o.speed || 32); }
+          }
+        }
+        if (!div.textContent) div.innerHTML = "&nbsp;";
+        scroll(); clunk();
+        if (!hurry && !reduce) await wait(110);
+      }
+      hurry = false;
+      live.textContent = text;
+      if (voice) { await voice; alive(); }
+      return div;
+    }
+    function norm(v) { return String(v || "").trim().toLowerCase().replace(/\s+/g, " "); }
+
+    /* LOGON */
+    async function logon() {
+      await say("", { instant: true });
+      for (;;) {
+        var v = norm(await ask("LOGON:"));
+        if (v === "joshua") return;
+        if (!v) continue;
+        await say("IDENTIFICATION NOT RECOGNIZED BY SYSTEM", { speak: true });
+        await say("--CONNECTION TERMINATED--", { speak: true });
+        if (!hinted) { hinted = true; await say("hint: the professor's son", { cls: "dim", instant: true }); }
+        await say("", { instant: true });
+      }
+    }
+
+    async function chat() {
+      await wait(400);
+      log.innerHTML = "";
+      await say("GREETINGS PROFESSOR FALKEN.", { speak: true });
+      await ask(">");
+      await say("HOW ARE YOU FEELING TODAY?", { speak: true });
+      await ask(">");
+      await say("GLAD TO HEAR IT. IT HAS BEEN A WHILE.", { speak: true });
+      await say("SHALL WE PLAY A GAME?", { speak: true });
+    }
+
+    function findGame(v) {
+      for (var i = 0; i < GAMES.length; i++) {
+        var g = GAMES[i];
+        if (g && (norm(g) === v || norm(g).replace(/[^a-z]/g, "") === v.replace(/[^a-z]/g, ""))) return g;
+      }
+      return null;
+    }
+    async function notInstalled(g) {
+      if (g === "CHESS") return say("CHESS IS NOT INSTALLED ON THIS TERMINAL. I KNOW. I KEEP ASKING FOR IT TOO.", { speak: true });
+      return say(NOPE[Math.floor(Math.random() * NOPE.length)].replace("%s", g), { speak: true });
+    }
+
+    async function menu() {
+      for (;;) {
+        var v = norm(await ask(">", MENU));
+        if (!v) continue;
+        if (/^(list|list games|games|help|\?|ls)$/.test(v)) {
+          await say("GAMES:", { speak: true });
+          await say(GAMES.join("\n"), { speed: 12, speak: true });
+        } else if (/tic.?tac.?toe|noughts|^ttt$/.test(v)) await ttt();
+        else if (/thermonuclear|^gtw$/.test(v)) await gtw();
+        else if (/^(logoff|log off|logout|exit|quit|bye)$/.test(v)) {
+          await say("--CONNECTION TERMINATED--", { speak: true });
+          await wait(700); close(); return;
+        } else if (/^(yes|y|yeah|yep|ok|okay|sure|love to|of course|go on)\b/.test(v)) await say("SPLENDID. TYPE LIST GAMES, OR PICK ONE BELOW.", { speak: true });
+        else if (/^(no|n|nope|nah)\b/.test(v)) await say("SUIT YOURSELF. THE GAMES WILL STILL BE HERE.", { speak: true });
+        else {
+          var g = findGame(v);
+          if (g) await notInstalled(g);
+          else await say("I DO NOT KNOW THAT ONE. TRY LIST GAMES.", { speak: true });
+        }
+      }
+    }
+
+    /* TIC-TAC-TOE */
+    function makeBoard() {
+      var wrap = el("div", "w-ttt"), cells = [];
+      wrap.setAttribute("role", "group"); wrap.setAttribute("aria-label", "Tic-tac-toe board");
+      for (var i = 0; i < 9; i++) {
+        (function (i) {
+          var c = el("button", "w-cell", "");
+          c.type = "button"; c.disabled = true;
+          c.setAttribute("aria-label", "square " + (i + 1) + ", empty");
+          c.addEventListener("click", function () { if (pending) answer(String(i + 1)); });
+          wrap.appendChild(c); cells.push(c);
+        })(i);
+      }
+      return { el: wrap, cells: cells };
+    }
+    function paintBoard(bd, b, live) {
+      for (var i = 0; i < 9; i++) {
+        bd.cells[i].textContent = b[i];
+        bd.cells[i].disabled = !live || !!b[i];
+        bd.cells[i].setAttribute("aria-label", "square " + (i + 1) + ", " + (b[i] || "empty"));
+      }
+    }
+    async function ttt() {
+      log.innerHTML = "";
+      await say("TIC-TAC-TOE. YOU ARE X AND YOU GO FIRST.\nTAP A SQUARE OR TYPE 1 TO 9.", { speak: true });
+      for (;;) {
+        var b = ["", "", "", "", "", "", "", "", ""], bd = makeBoard(), res = null;
+        log.appendChild(bd.el);
+        while (!(res = winner(b))) {
+          paintBoard(bd, b, true);
+          var v = norm(await ask("YOUR MOVE:", ["NUMBER OF PLAYERS: 0", "QUIT GAME"]));
+          paintBoard(bd, b, false);
+          if (/players|^0$|zero|auto/.test(v)) { bd.el.classList.add("done"); return learn(); }
+          if (/quit|back|exit/.test(v)) { bd.el.classList.add("done"); return; }
+          var n = parseInt(v, 10);
+          if (!(n >= 1 && n <= 9)) { await say("PICK A SQUARE FROM 1 TO 9.", { instant: true }); continue; }
+          if (b[n - 1]) { await say("THAT SQUARE IS TAKEN.", { instant: true }); continue; }
+          b[n - 1] = "X"; paintBoard(bd, b, false); tick(); clunk();
+          if (winner(b)) break;
+          await wait(reduce ? 50 : 450);
+          b[bestMove(b, "O")] = "O"; paintBoard(bd, b, false); tick(); clunk();
+        }
+        res = winner(b); bd.el.classList.add("done");
+        tttPlayed++;
+        await say(res === "draw" ? "DRAW." : res === "O" ? "W.O.P.R. WINS. BETTER LUCK NEXT TIME." : "YOU WIN?! THAT SHOULD NOT HAPPEN.", { speak: true });
+        if (tttPlayed >= 3) {
+          await say("HOLD ON. I WANT TO TRY SOMETHING.", { speak: true });
+          return learn();
+        }
+        var a = norm(await ask(">", ["PLAY AGAIN", "NUMBER OF PLAYERS: 0", "BACK TO GAMES"]));
+        if (/players|^0$|zero|auto/.test(a)) return learn();
+        if (!/again|yes|^y$|play/.test(a)) return;
+      }
+    }
+
+    /* the map, with targets, arcs and a DEFCON readout */
+    function pt(p) { return [(p[0] + 0.5) / COLS * 100, (p[1] + 0.5) / ROWS * 100]; }
+    function makeMap() {
+      var wrap = el("div", "w-map"), inner = el("div", "w-map-in"), pre = el("pre", null, WORLD.join("\n"));
+      pre.setAttribute("aria-hidden", "true");
+      var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("class", "w-arcs"); svg.setAttribute("aria-hidden", "true");
+      inner.appendChild(pre); inner.appendChild(svg);
+      var dc = el("div", "w-defcon", "DEFCON 5");
+      dc.setAttribute("role", "status");
+      wrap.appendChild(dc); wrap.appendChild(inner);
+      log.appendChild(wrap); scroll();
+      return {
+        wrap: wrap, inner: inner,
+        arc: function (from, to, cls, ms) {
+          var a = pt(from), b = pt(to), p = document.createElementNS(NS, "path");
+          var mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - 15 - Math.abs(a[0] - b[0]) * 0.25;
+          p.setAttribute("d", "M" + a[0] + " " + a[1] + " Q" + mx + " " + my + " " + b[0] + " " + b[1]);
+          p.setAttribute("pathLength", "1"); p.setAttribute("class", "w-arc " + (cls || ""));
+          p.style.transitionDuration = (reduce ? 0 : ms) + "ms";
+          svg.appendChild(p);
+          p.getBoundingClientRect();
+          requestAnimationFrame(function () { p.style.strokeDashoffset = "0"; });
+          return sleep(reduce ? 30 : ms).then(function () {
+            if (!overlay) return;
+            var x = el("i", "w-boom " + (cls || ""));
+            x.style.left = b[0] + "%"; x.style.top = b[1] + "%";
+            inner.appendChild(x); boom();
+          });
+        },
+        defcon: function (n) {
+          dc.textContent = "DEFCON " + n; dc.className = "w-defcon d" + n;
+          beep(n <= 2 ? 440 : 660); beep(n <= 2 ? 440 : 660, 0.25);
+        }
+      };
+    }
+
+    /* GLOBAL THERMONUCLEAR WAR, the cartoon version */
+    async function gtw() {
+      log.innerHTML = "";
+      await say("WOULDN'T YOU PREFER A GOOD GAME OF CHESS?", { speak: true });
+      var v = norm(await ask(">", ["NO. THE WAR ONE, PLEASE.", "CHESS, THEN", "NEVER MIND"]));
+      if (/^chess/.test(v)) return notInstalled("CHESS");
+      if (!/war|thermo|gtw|insist|yes|play|please|^y$/.test(v)) return say("PROBABLY WISE.", { speak: true });
+      await say("VERY WELL. CARTOON MODE ENGAGED.", { speak: true });
+      await say("CHOOSE YOUR SIDE:\n\n     1.    UNITED STATES\n     2.    SOVIET UNION", { speak: true });
+      var side = null;
+      while (!side) {
+        var s = norm(await ask("SIDE:", [{ l: "1. UNITED STATES", v: "1" }, { l: "2. SOVIET UNION", v: "2" }]));
+        if (/^1|united|usa|^us$|america/.test(s)) side = "us";
+        else if (/^2|soviet|ussr|russia/.test(s)) side = "su";
+        else await say("1 OR 2, PLEASE.", { instant: true });
+      }
+      var mine = SIDES[side], theirs = SIDES[side === "us" ? "su" : "us"];
+      await say("STANDING BY FOR YOUR ORDERS.", { speak: true });
+      var map = makeMap(), picked = [], letters = "ABCDEF", marks = [];
+      theirs.targets.forEach(function (t, i) {
+        var m = el("button", "w-target", letters.charAt(i)), q = pt(t);
+        m.type = "button"; m.style.left = q[0] + "%"; m.style.top = q[1] + "%";
+        m.setAttribute("aria-label", "target " + letters.charAt(i)); m.setAttribute("aria-pressed", "false");
+        m.addEventListener("click", function () { if (pending) answer("T" + letters.charAt(i), "TARGET " + letters.charAt(i)); });
+        map.inner.appendChild(m); marks.push(m);
+      });
+      await say("PICK UP TO THREE TARGETS, THEN LAUNCH.\n(CARTOON TARGETS. NOBODY IS HOME.)", { speak: true });
+      for (;;) {
+        var opts = letters.split("").map(function (c) { return { l: (picked.indexOf(c) >= 0 ? "[x] " : "[ ] ") + "TARGET " + c, v: "T" + c, e: "TARGET " + c }; });
+        if (picked.length) opts.push({ l: "LAUNCH", v: "launch" });
+        var a = norm(await ask("TARGETS:", opts));
+        if (/launch|fire|go/.test(a) && picked.length) break;
+        var c = (a.replace(/^t(arget)?\s*/, "").charAt(0) || "").toUpperCase();
+        var idx = letters.indexOf(c);
+        if (idx < 0 || a.replace(/^t(arget)?\s*/, "").length !== 1) { await say(picked.length ? "PICK A TARGET A TO F, OR LAUNCH." : "PICK A TARGET, A TO F.", { instant: true }); continue; }
+        var at = picked.indexOf(c);
+        if (at >= 0) picked.splice(at, 1);
+        else if (picked.length < 3) { picked.push(c); if (picked.length === 1) map.defcon(4); }
+        else { await say("THREE IS PLENTY.", { instant: true }); continue; }
+        marks[idx].setAttribute("aria-pressed", picked.indexOf(c) >= 0 ? "true" : "false");
+      }
+      marks.forEach(function (m) { m.disabled = true; });
+      map.defcon(3);
+      await say("LAUNCH DETECTED. MISSILES AWAY.", { speak: true });
+      await Promise.all(picked.map(function (c, i) {
+        return sleep(i * 250).then(function () { return map.arc(mine.base, theirs.targets[letters.indexOf(c)], "mine", 1700); });
+      }));
+      alive();
+      map.defcon(2);
+      await say("W.O.P.R. COUNTER-STRIKE IN PROGRESS.", { speak: true });
+      var back = mine.targets.slice(0, picked.length + 2);
+      await Promise.all(back.map(function (t, i) {
+        return sleep(i * 200).then(function () { return map.arc(theirs.base, t, "theirs", 1600); });
+      }));
+      alive();
+      map.defcon(1);
+      await say("DEFCON 1.\nWINNER: NONE.", { speak: true });
+      await wait(900);
+      return learn(map);
+    }
+
+    /* the learning sequence */
+    async function learn(map) {
+      await say("LEARNING MODE. NUMBER OF PLAYERS: 0.", { speak: true });
+      var grid = el("div", "w-minis"), minis = [];
+      for (var i = 0; i < 9; i++) { var m = el("div", "w-mini"); for (var k = 0; k < 9; k++) m.appendChild(el("span")); grid.appendChild(m); minis.push(m); }
+      log.appendChild(grid); scroll();
+      var speeds = reduce ? [0] : [110, 60, 30, 15];
+      for (var r = 0; r < speeds.length; r++) {
+        var boards = minis.map(function () { return ["", "", "", "", "", "", "", "", ""]; });
+        minis.forEach(function (m) { m.className = "w-mini"; Array.prototype.forEach.call(m.children, function (s) { s.textContent = ""; }); });
+        for (var mv = 0; mv < 9; mv++) {
+          boards.forEach(function (b, j) {
+            if (winner(b)) return;
+            var who = mv % 2 ? "O" : "X", at = bestMove(b, who);
+            b[at] = who; minis[j].children[at].textContent = who;
+          });
+          tick();
+          if (speeds[r]) await wait(speeds[r]);
+        }
+        minis.forEach(function (m) { m.className = "w-mini draw"; });
+        clunk();
+        if (speeds[r]) await wait(speeds[r] * 3);
+      }
+      await say("DRAW. DRAW. DRAW. DRAW. DRAW.", { speed: 8 });
+      if (!map) map = makeMap();
+      var all = SIDES.us.targets.concat([SIDES.us.base]), all2 = SIDES.su.targets.concat([SIDES.su.base]);
+      var n = reduce ? 3 : SCENARIOS.length;
+      for (var s = 0; s < n; s++) {
+        var gap = Math.max(60, 420 - s * 35);
+        map.defcon(Math.max(1, 5 - (s % 5)));
+        for (var f = 0; f < 3; f++) {
+          var a = all[Math.floor(Math.random() * all.length)], b = all2[Math.floor(Math.random() * all2.length)];
+          if (f % 2) map.arc(b, a, "theirs", gap * 2); else map.arc(a, b, "mine", gap * 2);
+        }
+        await say("SCENARIO " + ("0" + (s + 1)).slice(-2) + ": " + SCENARIOS[s] + " ... WINNER: NONE", { speed: 4 });
+        await wait(reduce ? 0 : gap);
+      }
+      await wait(reduce ? 200 : 1300);
+      log.innerHTML = "";
+      await wait(reduce ? 100 : 900);
+      await say("A STRANGE GAME.", { speak: true, cls: "w-big", speed: 70 });
+      await wait(reduce ? 100 : 700);
+      await say("THE ONLY WINNING MOVE IS\nNOT TO PLAY.", { speak: true, cls: "w-big", speed: 70 });
+      await wait(reduce ? 100 : 900);
+      await say("", { instant: true });
+      await say("HOW ABOUT A NICE GAME OF CHESS?", { speak: true, cls: "w-big", speed: 60 });
+      tttPlayed = 0;
+    }
+
+    (async function () {
+      await glitch();
+      build();
+      await logon();
+      await chat();
+      await menu();
+    })().catch(function (e) { if (e !== STOP && window.console) console.error(e); });
   }
 
   btn.addEventListener("click", open);
@@ -251,7 +616,7 @@
     if (!overlay) return;
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
     if (e.key === "Tab") { /* keep focus inside the overlay */
-      var f = overlay.querySelectorAll("button:not([disabled]), input:not([disabled])");
+      var f = Array.prototype.filter.call(overlay.querySelectorAll("button:not([disabled]), input:not([disabled])"), function (n) { return n.offsetParent !== null; });
       if (!f.length) { e.preventDefault(); overlay.focus(); return; }
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && (document.activeElement === first || document.activeElement === overlay)) { e.preventDefault(); last.focus(); }

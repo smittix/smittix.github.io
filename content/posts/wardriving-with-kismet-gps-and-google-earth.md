@@ -148,7 +148,7 @@ After the above steps you should now start seeing Kismet being populated with an
 
 
 
-GISKismet is a wireless recon visualisation tool to represent the data gathered using Kismet, we can use this tool to import our captured data and then export into a format which is usable with GoogleEarth so we can visualise our Wardrive. Let’s go ahead and issue our command.
+GISKismet is a wireless recon visualisation tool to represent the data gathered using Kismet, we can use this tool to import our captured data and then export into a format which is usable with Google Earth so we can visualise our Wardrive. Let’s go ahead and issue our command.
 
 
 ```

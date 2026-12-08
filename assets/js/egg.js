@@ -1,7 +1,9 @@
 /* A small nod to WarGames (1983) and The Net (1995). Entirely fictional and
-   client-side: no requests, no storage, nothing typed is kept or sent.
-   Sound is synthesised with Web Audio (no samples); speech uses the
-   browser's own speechSynthesis voices. Both start only after the π click. */
+   client-side: no storage, nothing typed is kept or sent. The only request is
+   for the printer sound sprite (/sfx/printer.mp3), fetched after the π click.
+   Printer sounds are real Creative Commons 0 recordings (see below); the
+   DEFCON beeps are synthesised with Web Audio; speech uses the browser's own
+   speechSynthesis voices. Sound starts only after the π click. */
 (function () {
   "use strict";
   var btn = document.getElementById("pi-egg");
@@ -22,39 +24,53 @@
     return e;
   }
 
-  /* ---------- sound: synthesised teletype, no samples ---------- */
-  var ac = null, master = null, printer = null, noise = null;
+  /* ---------- sound ----------
+     Printer: real recordings, played back as samples.
+       Strikes (8 variants): "daisy_wheel_word_processor.wav" by joedeshon,
+         https://freesound.org/people/joedeshon/sounds/466474/ , Creative Commons 0.
+       Carriage return: "Foley_Object_Typewriter_Keys_&_Return_Mono_NTG4.wav" by Nox_Sound,
+         https://freesound.org/people/Nox_Sound/sounds/550340/ , Creative Commons 0.
+     Both are sliced, gently low-passed and levelled into one sprite, /sfx/printer.mp3.
+     The sprite is fetched only after the pi click. If it fails to load the printer stays silent.
+     DEFCON beeps and the boom are still synthesised. */
+  var ac = null, master = null, noise = null;
+  var sprite = null, spriteState = "idle";
+  var STRIKES = [[0, 0.066], [0.106, 0.066], [0.212, 0.066], [0.318, 0.066],
+    [0.4239, 0.066], [0.5299, 0.066], [0.6359, 0.066], [0.7419, 0.066]];
+  var CR = [0.8479, 0.9];
   function audioInit() {
     try {
-      if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+      if (ac) { if (ac.state === "suspended") ac.resume(); loadSprite(); return; }
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ac = new AC();
       master = ac.createGain();
       master.gain.value = muted ? 0 : 0.16;
       master.connect(ac.destination);
-      printer = printerOut(ac, master); /* nothing from the printer above ~2.8 kHz */
       noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
       var d = noise.getChannelData(0);
       for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      loadSprite();
     } catch (e) { ac = null; }
   }
-  /* The printer chain, shaped after the reference clip: a ~35 Hz sub-bass
-     thump, a mechanical band around 1.0-1.2 kHz and 2.2 kHz, and a steep cut
-     above about 2.8 kHz (the reference's bright 6 kHz / 12.5 kHz peaks are
-     left out on purpose, since the old sound was already too high-pitched). */
-  function printerOut(ctx, dest) {
-    var hp = ctx.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 22; hp.Q.value = 0.7;
-    var body = ctx.createBiquadFilter();
-    body.type = "peaking"; body.frequency.value = 1100; body.Q.value = 2.2; body.gain.value = 5;
-    var click = ctx.createBiquadFilter();
-    click.type = "peaking"; click.frequency.value = 2200; click.Q.value = 3; click.gain.value = 4;
-    var lp1 = ctx.createBiquadFilter(), lp2 = ctx.createBiquadFilter();
-    lp1.type = "lowpass"; lp1.frequency.value = 2800; lp1.Q.value = 0.7;
-    lp2.type = "lowpass"; lp2.frequency.value = 2800; lp2.Q.value = 0.7;
-    hp.connect(body); body.connect(click); click.connect(lp1); lp1.connect(lp2); lp2.connect(dest);
-    return hp;
+  function loadSprite() {
+    if (!ac || spriteState !== "idle" || !window.fetch) return;
+    spriteState = "loading";
+    try {
+      fetch("/sfx/printer.mp3").then(function (r) {
+        if (!r.ok) throw new Error("sfx " + r.status);
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        return new Promise(function (res, rej) {
+          var settled = false;
+          function ok(v) { if (!settled) { settled = true; res(v); } }
+          function bad(e) { if (!settled) { settled = true; rej(e); } }
+          var p = ac.decodeAudioData(buf, ok, bad); /* callback form for older Safari */
+          if (p && p.then) p.then(ok, bad);
+        });
+      }).then(function (decoded) { sprite = decoded; spriteState = "ready"; })
+        .catch(function () { sprite = null; spriteState = "failed"; });
+    } catch (e) { spriteState = "failed"; }
   }
   function burst(ctx, buf, dest, t, dur, freq, q, gain, type, sweepTo, attack) {
     var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
@@ -69,24 +85,31 @@
   }
   function sound(fn) { if (!ac || muted) return; try { fn(ac.currentTime); } catch (e) { /* ignore */ } }
 
-  /* One strike: a broadband mechanical clack (the chain gives it the 1.1 kHz
-     and 2.2 kHz colour) plus a short sub-bass knock around 35 Hz. Noise only,
-     no tones. Timing, pitch and level wobble a little from strike to strike. */
-  function strike(ctx, buf, dest, t) {
-    t += Math.random() * 0.009;
-    var g = 0.75 + Math.random() * 0.5;
-    burst(ctx, buf, dest, t, 0.007, 1500, 0.4, 0.9 * g);
-    burst(ctx, buf, dest, t, 0.07 + Math.random() * 0.03, 36 + Math.random() * 6, 1.4, 7 * g, "bandpass", null, 0.006);
-    if (Math.random() < 0.3) burst(ctx, buf, dest, t + 0.014 + Math.random() * 0.01, 0.006, 1500, 0.4, 0.2); /* bounce */
+  /* Play one slice of the sprite, with a little random detune and level. */
+  function playSlice(slice, t, gain, rate) {
+    var s = ac.createBufferSource(), g = ac.createGain();
+    s.buffer = sprite;
+    s.playbackRate.value = rate;
+    g.gain.value = gain;
+    s.connect(g); g.connect(master);
+    s.start(t, slice[0], slice[1]);
   }
-  /* Carriage return: a heavier, longer sub-bass thump that falls in pitch,
-     then a short ratchet of mechanical clicks. */
-  function carriage(ctx, buf, dest, t) {
-    burst(ctx, buf, dest, t, 0.2, 45, 1.1, 3.2, "lowpass", 26, 0.006);
-    for (var i = 0; i < 4; i++) burst(ctx, buf, dest, t + 0.06 + i * (0.018 + Math.random() * 0.006), 0.007, 1500, 0.4, 0.35 - i * 0.06);
+  var lastStrike = -1;
+  function tick() { /* one recorded strike per printed glyph */
+    sound(function (t) {
+      if (!sprite) return;
+      var i = Math.floor(Math.random() * STRIKES.length);
+      if (i === lastStrike) i = (i + 1 + Math.floor(Math.random() * (STRIKES.length - 1))) % STRIKES.length;
+      lastStrike = i;
+      playSlice(STRIKES[i], t, 0.82 + Math.random() * 0.18, 0.97 + Math.random() * 0.06);
+    });
   }
-  function tick() { sound(function (t) { strike(ac, noise, printer, t); }); }
-  function clunk() { sound(function (t) { carriage(ac, noise, printer, t); }); }
+  function clunk() { /* recorded carriage return at the end of a line */
+    sound(function (t) {
+      if (!sprite) return;
+      playSlice(CR, t, 0.85 + Math.random() * 0.15, 0.98 + Math.random() * 0.04);
+    });
+  }
   function beep(f, at) {
     sound(function (t) {
       t += at || 0;
@@ -352,7 +375,7 @@
           for (var c = 0; c < line.length; c++) {
             div.textContent += line.charAt(c);
             if (line.charAt(c) !== " ") tick();
-            if (!hurry) { if (c % 2 === 0) scroll(); await wait(o.speed || 56); }
+            if (!hurry) { if (c % 2 === 0) scroll(); await wait(o.speed || 80); }
           }
         }
         if (!div.textContent) div.innerHTML = "&nbsp;";

@@ -23,7 +23,7 @@
   }
 
   /* ---------- sound: synthesised teletype, no samples ---------- */
-  var ac = null, master = null, noise = null;
+  var ac = null, master = null, printer = null, noise = null;
   function audioInit() {
     try {
       if (ac) { if (ac.state === "suspended") ac.resume(); return; }
@@ -33,35 +33,60 @@
       master = ac.createGain();
       master.gain.value = muted ? 0 : 0.16;
       master.connect(ac.destination);
+      printer = printerOut(ac, master); /* nothing from the printer above ~2.8 kHz */
       noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
       var d = noise.getChannelData(0);
       for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     } catch (e) { ac = null; }
   }
-  function burst(t, dur, freq, q, gain, type) {
-    var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = noise; f.type = type || "bandpass"; f.frequency.value = freq; f.Q.value = q;
-    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(master);
-    s.start(t, Math.random() * 0.8, dur + 0.02);
+  /* The printer chain, shaped after the reference clip: a ~35 Hz sub-bass
+     thump, a mechanical band around 1.0-1.2 kHz and 2.2 kHz, and a steep cut
+     above about 2.8 kHz (the reference's bright 6 kHz / 12.5 kHz peaks are
+     left out on purpose, since the old sound was already too high-pitched). */
+  function printerOut(ctx, dest) {
+    var hp = ctx.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 22; hp.Q.value = 0.7;
+    var body = ctx.createBiquadFilter();
+    body.type = "peaking"; body.frequency.value = 1100; body.Q.value = 2.2; body.gain.value = 5;
+    var click = ctx.createBiquadFilter();
+    click.type = "peaking"; click.frequency.value = 2200; click.Q.value = 3; click.gain.value = 4;
+    var lp1 = ctx.createBiquadFilter(), lp2 = ctx.createBiquadFilter();
+    lp1.type = "lowpass"; lp1.frequency.value = 2800; lp1.Q.value = 0.7;
+    lp2.type = "lowpass"; lp2.frequency.value = 2800; lp2.Q.value = 0.7;
+    hp.connect(body); body.connect(click); click.connect(lp1); lp1.connect(lp2); lp2.connect(dest);
+    return hp;
+  }
+  function burst(ctx, buf, dest, t, dur, freq, q, gain, type, sweepTo, attack) {
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = buf; f.type = type || "bandpass"; f.frequency.setValueAtTime(freq, t);
+    if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+    f.Q.value = q;
+    attack = attack || 0.0015;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + dur);
+    s.connect(f); f.connect(g); g.connect(dest);
+    s.start(t, Math.random() * 0.8, attack + dur + 0.02);
   }
   function sound(fn) { if (!ac || muted) return; try { fn(ac.currentTime); } catch (e) { /* ignore */ } }
-  function tick() { /* one character striking the paper */
-    sound(function (t) {
-      burst(t, 0.01 + Math.random() * 0.012, 1800 + Math.random() * 2400, 1.3, 0.55);
-      if (Math.random() < 0.6) burst(t + 0.004, 0.022, 320 + Math.random() * 160, 2, 0.35);
-    });
+
+  /* One strike: a broadband mechanical clack (the chain gives it the 1.1 kHz
+     and 2.2 kHz colour) plus a short sub-bass knock around 35 Hz. Noise only,
+     no tones. Timing, pitch and level wobble a little from strike to strike. */
+  function strike(ctx, buf, dest, t) {
+    t += Math.random() * 0.009;
+    var g = 0.75 + Math.random() * 0.5;
+    burst(ctx, buf, dest, t, 0.007, 1500, 0.4, 0.9 * g);
+    burst(ctx, buf, dest, t, 0.07 + Math.random() * 0.03, 36 + Math.random() * 6, 1.4, 7 * g, "bandpass", null, 0.006);
+    if (Math.random() < 0.3) burst(ctx, buf, dest, t + 0.014 + Math.random() * 0.01, 0.006, 1500, 0.4, 0.2); /* bounce */
   }
-  function clunk() { /* carriage return */
-    sound(function (t) {
-      burst(t, 0.1, 480, 0.8, 0.9, "lowpass");
-      burst(t + 0.06, 0.05, 2600, 1, 0.22);
-      var o = ac.createOscillator(), g = ac.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-      g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.16);
-    });
+  /* Carriage return: a heavier, longer sub-bass thump that falls in pitch,
+     then a short ratchet of mechanical clicks. */
+  function carriage(ctx, buf, dest, t) {
+    burst(ctx, buf, dest, t, 0.2, 45, 1.1, 3.2, "lowpass", 26, 0.006);
+    for (var i = 0; i < 4; i++) burst(ctx, buf, dest, t + 0.06 + i * (0.018 + Math.random() * 0.006), 0.007, 1500, 0.4, 0.35 - i * 0.06);
   }
+  function tick() { sound(function (t) { strike(ac, noise, printer, t); }); }
+  function clunk() { sound(function (t) { carriage(ac, noise, printer, t); }); }
   function beep(f, at) {
     sound(function (t) {
       t += at || 0;
@@ -72,7 +97,7 @@
       o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.21);
     });
   }
-  function boom() { sound(function (t) { burst(t, 0.45, 160, 0.7, 0.9, "lowpass"); }); }
+  function boom() { sound(function (t) { burst(ac, noise, master, t, 0.45, 160, 0.7, 0.9, "lowpass"); }); }
 
   /* ---------- speech: the browser's own voices, flat and slow ---------- */
   var synth = ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) ? window.speechSynthesis : null;
@@ -134,7 +159,7 @@
     if (!overlay) return;
     gen++;
     hush();
-    if (ac && ac.state === "running") { try { ac.suspend(); } catch (e) { /* ignore */ } }
+        if (ac && ac.state === "running") { try { ac.suspend(); } catch (e) { /* ignore */ } }
     root.classList.remove("egg-open", "egg-glitching");
     setInert(false);
     overlay.parentNode.removeChild(overlay);
@@ -241,10 +266,11 @@
         var text = boot[i], row = el("span", "egg-row" + (text.indexOf("!!!") === 0 ? " bad" : ""));
         con.appendChild(row); con.appendChild(document.createTextNode("\n"));
         if (reduce) { row.textContent = text; await wait(60); continue; }
-        for (var n = 0; n <= 4; n++) { row.textContent = scramble(text, n / 4); tick(); await wait(54); }
+        for (var n = 0; n <= 4; n++) { row.textContent = scramble(text, n / 4); tick(); await wait(108); }
         clunk();
+        if (i < boot.length - 1) await wait(450);
       }
-      await wait(reduce ? 150 : 330);
+      await wait(reduce ? 150 : 700);
       root.classList.remove("egg-glitching");
     }
 
@@ -326,7 +352,7 @@
           for (var c = 0; c < line.length; c++) {
             div.textContent += line.charAt(c);
             if (line.charAt(c) !== " ") tick();
-            if (!hurry) { if (c % 2 === 0) scroll(); await wait(o.speed || 32); }
+            if (!hurry) { if (c % 2 === 0) scroll(); await wait(o.speed || 56); }
           }
         }
         if (!div.textContent) div.innerHTML = "&nbsp;";
@@ -496,10 +522,16 @@
     async function gtw() {
       log.innerHTML = "";
       await say("WOULDN'T YOU PREFER A GOOD GAME OF CHESS?", { speak: true });
-      var v = norm(await ask(">", ["NO. THE WAR ONE, PLEASE.", "CHESS, THEN", "NEVER MIND"]));
-      if (/^chess/.test(v)) return notInstalled("CHESS");
-      if (!/war|thermo|gtw|insist|yes|play|please|^y$/.test(v)) return say("PROBABLY WISE.", { speak: true });
-      await say("VERY WELL. CARTOON MODE ENGAGED.", { speak: true });
+      for (;;) {
+        var v = norm(await ask(">", ["NO", "YES, CHESS", "NEVER MIND"]));
+        if (!v) continue;
+        if (/\b(war|thermo|thermonuclear|gtw)\b/.test(v) && !/\b(yes|chess)\b/.test(v)) break;
+        if (/^(n|no|nope|nah|no thanks|no way|negative)\b/.test(v) && !/chess/.test(v)) break;
+        if (/chess|^(y|yes|yeah|yep|sure|ok|okay)\b/.test(v)) { await notInstalled("CHESS"); return; }
+        if (/never ?mind|back|menu|quit/.test(v)) return;
+        await say("YES OR NO?", { instant: true });
+      }
+      await say("FINE.", { speak: true });
       await say("CHOOSE YOUR SIDE:\n\n     1.    UNITED STATES\n     2.    SOVIET UNION", { speak: true });
       var side = null;
       while (!side) {

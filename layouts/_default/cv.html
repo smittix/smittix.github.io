@@ -28,7 +28,7 @@
   <section class="role">
     {{- $org := .org }}
     {{- range $i, $r := .roles }}
-    <h3>{{ $r.title }}{{ if eq $i 0 }}<span class="dim">, </span><span class="org">{{ $org }}</span>{{ end }}</h3>
+    <h3>{{ $r.title }}{{ if or (eq $i 0) $r.showOrg }}<span class="dim">, </span><span class="org">{{ $org }}</span>{{ end }}</h3>
     {{- if or $r.when $r.where }}
     <p class="when">{{ $r.when }}{{ if and $r.when $r.where }} · {{ end }}{{ with $r.where }}{{ . }}{{ end }}</p>
     {{- end }}

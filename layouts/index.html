@@ -61,7 +61,7 @@ i break into things for a living.
 <span class="k">roles</span>head of offensive security and head of penetration testing at bridewell, seven years
            built the team from one tester to more than 20
            led bridewell through ncsc check accreditation
-           check team member; penetration tester at dxc; it manager; systems administrator
+           check team member and penetration tester at dxc; it manager; systems administrator
 <span class="k">worked in</span>cni, central government, ot
            and government work i can't talk about
 <span class="k">cves</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product }}){{ end }}
@@ -104,7 +104,7 @@ head of penetration testing, bridewell   2019 - 2025
   built the team from one tester to more than 20
   led bridewell through ncsc check accreditation
 penetration tester, dxc technology
-check team member
+check team member, dxc technology
 it manager, the health store
 systems administrator, centralised services
 full cv: <a href="{{ "cv/" | relURL }}">/cv</a></pre></template>
@@ -150,7 +150,7 @@ SHALL WE PLAY A GAME?
       {{- partial "avatar.html" (dict "size" 128 "eager" true) }}
       <div>
         <h1 id="h-whoami">James Smith, aka smittix</h1>
-        <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. I break into things for a living, and I publish the bugs I find.</p>
+        <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. I get paid to break into things, and I publish what I find so it gets fixed.</p>
         <p>Over two decades in IT and security. Previously Head of Offensive Security and Head of Penetration Testing at Bridewell, where I spent seven years, built the offensive security team from one tester to more than 20, and led the company through NCSC CHECK accreditation. Before that I was a CESG CHECK Team Member at DXC Technology. I've worked across critical national infrastructure, central government and operational technology, including government work I can't say much about.</p>
         <ul>
           <li>CVEs: {{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ $c.Params.product }}){{ end }}, plus a <a href="{{ "research/#acknowledgements" | relURL }}">Synology acknowledgement</a>, 2020</li>
@@ -173,7 +173,7 @@ SHALL WE PLAY A GAME?
 
     <section id="cv" aria-labelledby="h-cv">
       <h2 id="h-cv">cv</h2>
-      <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>, from November 2025. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security team from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I've spent over two decades in IT and security, from systems administration and IT management through to CESG CHECK Team Member and DXC Technology. I've worked across critical national infrastructure, central government and operational technology, some of it government work under strict rules that I can't say much about. <a href="{{ "cv/" | relURL }}">The long version</a>.</p>
+      <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>, from November 2025. Before that I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing: I built the offensive security team from one tester to more than 20, and I led the company through NCSC CHECK accreditation. I've spent over two decades in IT and security, from systems administration and IT management through to being part of the CESG CHECK team at DXC Technology. I've worked across critical national infrastructure, central government and operational technology, some of it government work under strict rules that I can't say much about. <a href="{{ "cv/" | relURL }}">The long version</a>.</p>
     </section>
 
     <section id="projects" aria-labelledby="h-projects">

@@ -9,9 +9,8 @@ profile: >-
   Penetration Testing, where I built the offensive security function from
   one tester to more than 20 and led the company through NCSC CHECK
   accreditation. I've spent over two decades in IT and security, from
-  systems administration and IT management through to a stint as a CESG
-  CHECK Team Member and as a penetration tester at DXC
-  Technology.
+  systems administration and IT management through to being part of the
+  CESG CHECK team at DXC Technology.
   I find and publish bugs: CVEs in xrdp, Pi-hole and Gigastone, plus a
   Synology Security Bug Bounty acknowledgement in 2020. I built iNTERCEPT,
   an open-source SIGINT platform, and I write about the work at CovertSwarm
@@ -55,9 +54,8 @@ experience:
       - title: Penetration Tester (Ethical Hacker)
         bullets:
           - Part of the Threat and Vulnerability Management team.
-  - org: Employer not disclosed
-    roles:
       - title: CESG CHECK Team Member (Penetration Tester)
+        showOrg: true
         where: Nationwide
         bullets:
           - Security reviews for public and private sector customers.

@@ -57,7 +57,7 @@ Here I will show you my flow of getting the SSL/TLS issues pulled out of Nessus 
 Any tools I get from GitHub I stick in my /home/james/tools directory. Let’s git clone YANP to our local system please change the path to a directory of your choosing.
 
 
-###### These steps were taken on a kali-linux virtual machine and assumes you have both git and python installed.
+###### These steps were taken on a Kali Linux virtual machine and assumes you have both git and Python installed.
 
 
 ```

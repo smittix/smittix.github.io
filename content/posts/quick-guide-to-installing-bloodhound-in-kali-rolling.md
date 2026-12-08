@@ -71,7 +71,7 @@ apt-get dist-upgrade
 
 
 
-You guessed it, simply run the following. Bloodhound depends on neo4j so that will be installed as well.
+You guessed it, simply run the following. Bloodhound depends on Neo4j so that will be installed as well.
 
 
 ```

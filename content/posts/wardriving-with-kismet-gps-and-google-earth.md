@@ -118,11 +118,11 @@ root@hunter~# kismet
 
 
 
-You will be asked a few questions when launching kismet which are pretty straight forward.
+You will be asked a few questions when launching Kismet which are pretty straight forward.
 
  ![](/wp-content/uploads/2019/03/GPS-KISMET-5.png)
 
-I was running my kali instance as root so if you are too you can ignore this and hit OK.
+I was running my Kali instance as root so if you are too you can ignore this and hit OK.
 
  ![](/wp-content/uploads/2019/03/GPS-KISMET-6.png)
 
@@ -162,7 +162,7 @@ We use the **-x** switch to tell the tool we’re importing an XML file, ensure 
 
  ![](/wp-content/uploads/2019/03/GPS-KISMET-11.png)
 
-Now we’ve imported our captured data into GISKismet’s SQLite database we can now grab that data by performing a simple SQL query and exporting it into a kml file which is usable by GoogleEarth. Obviously name your ouput file anything you like.
+Now we’ve imported our captured data into GISKismet’s SQLite database we can now grab that data by performing a simple SQL query and exporting it into a KML file which is usable by Google Earth. Obviously name your ouput file anything you like.
 
 
 ```
@@ -175,7 +175,7 @@ root@hunter~# giskismet -q "SELECT * FROM wireless" -o YOURNEWFILE.kml
 
 
 
-So we now have our newly created .kml file which you can open using GoogleEarth and you should have similar results to the below screenshot.
+So we now have our newly created .kml file which you can open using Google Earth and you should have similar results to the below screenshot.
 
  ![](/wp-content/uploads/2019/03/Wireless-Map-1024x822.png)
 

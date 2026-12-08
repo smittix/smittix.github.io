@@ -9,7 +9,7 @@ items:
     lang: Python
     licence: Apache-2.0
     stars: "2.5k"
-    short: open-source sigint
+    short: open-source SIGINT
     blurb: A free, open-source platform that pulls the best signal intelligence tools into one web interface. Pagers, ADS-B, WiFi, Bluetooth, SSTV, satellite passes and plenty more, from cheap SDR hardware. It started as a small RF experiment and turned into a proper community project.
   - name: fedorable
     slug: fedorable
@@ -17,20 +17,20 @@ items:
     lang: Shell
     licence: GPL-3.0
     stars: "131"
-    short: fedora post-install
+    short: Fedora post-install
     blurb: A post-install setup script for Fedora Linux, for getting a fresh install how I like it without doing it all by hand.
   - name: radman
     slug: radman
     url: https://github.com/smittix/radman
     lang: Swift
     stars: "3"
-    short: rt-950 pro manager
+    short: RT-950 Pro manager
     blurb: A native macOS manager for the Radtel RT-950 Pro. CPS import and export, USB programming and backups.
   - name: btrpa-scan
     slug: btrpa-scan
     url: https://github.com/smittix/btrpa-scan
     licence: Apache-2.0
     stars: "8"
-    short: ble rpa resolver
+    short: BLE RPA resolver
     fork: true
     blurb: A Bluetooth Low Energy scanner that resolves Resolvable Private Addresses with Identity Resolving Keys. My fork.

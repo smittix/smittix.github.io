@@ -57,7 +57,7 @@ Youzer was written by [Matt Lorentzen](https://www.twitter.com/lorentzenman) an 
 
 >
 
- The goal of Youzer is to create information-rich Active Directory environments. This uses the python3 library ‘faker’ to generate random accounts.
+ The goal of Youzer is to create information-rich Active Directory environments. This uses the Python3 library ‘faker’ to generate random accounts.
 
  You can either supply a wordlist or have the passwords generated. The generated option is great for testing things like hashcat rule masks. Wordlist option is useful when wanting to supply a specific password list seeded into an environment, or to practice dictionary attacks.
  The output is a CSV and a PowerShell script where both can be copied to the target. When executed, the PowerShell script binds over LDAP so doesn’t rely on the newer Active Directory modules and creates each user object. Currently the OU’s need to exist, but this tool is a sub-project of ‘Labseed’ where the Active Directory structure will be created.
@@ -81,7 +81,7 @@ The first being Python 3 – [https://www.python.org/ftp/python/3.7.3/python-3.7
 
  ![](/wp-content/uploads/2019/06/python3-variables.png) Figure 1: When installing Python ensure you tick the box which says “Add Python to environment variables” 
 
-Once Python3 has been successfully installed we need to install the “faker” python library by issuing the following command from a command shell/powershell instance.
+Once Python3 has been successfully installed we need to install the “faker” Python library by issuing the following command from a command shell/PowerShell instance.
 
 
 ```
@@ -94,7 +94,7 @@ Now the faker library is installed we can move on to grabbing a password list fo
 
 
 
-A good place to start is [Daniel Miessler’s](https://twitter.com/danielmiessler) github which has a great selection of [Common Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords/Common-Credentials). When using Youzer for the first time I grabbed the [Probable Top 12000](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Common-Credentials/probable-v2_top-12000.txt).
+A good place to start is [Daniel Miessler’s](https://twitter.com/danielmiessler) GitHub which has a great selection of [Common Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords/Common-Credentials). When using Youzer for the first time I grabbed the [Probable Top 12000](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Common-Credentials/probable-v2_top-12000.txt).
 
 
 ## Generating Users

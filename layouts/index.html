@@ -34,12 +34,12 @@
   {{- /* Output for each command. Templates aren't rendered until the terminal asks for them. */}}
   <template data-cmd="help"><pre class="block"><span class="hl">commands</span>
 <span class="k">whoami</span>who is this
-<span class="k">cves</span>cves and acknowledgements
+<span class="k">cves</span>CVEs and acknowledgements
 <span class="k">cv</span>roles and experience
 <span class="k">projects</span>things i build
 <span class="k">writing</span>articles and press
 <span class="k">talks</span>podcasts and talks
-<span class="k">ai</span>inference, ai tools, ai security
+<span class="k">ai</span>inference, AI tools, AI security
 <span class="k">posts</span>the blog
 <span class="k">radio</span>{{ $s.callsign }}
 <span class="k">setup</span>the shack and kit
@@ -55,25 +55,25 @@
 
   <template data-cmd="whoami"><pre class="block"><span class="ok">james smith</span>, aka smittix
 i break into things for a living.
-{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. over two decades in it and security.
+{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. over two decades in IT and security.
 
 <span class="hl">track record</span>
 <span class="k">roles</span>head of offensive security and head of penetration testing at bridewell, seven years
            built the team from one tester to more than 20
-           led bridewell through ncsc check accreditation
-           check team member and penetration tester at dxc; it manager; systems administrator
-<span class="k">worked in</span>cni, central government, ot
+           led bridewell through NCSC CHECK accreditation
+           CHECK team member and penetration tester at DXC; IT manager; systems administrator
+<span class="k">worked in</span>CNI, central government, OT
            and government work i can't talk about
 <span class="k">cves</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product }}){{ end }}
            plus a <a href="{{ "research/#acknowledgements" | relURL }}">synology acknowledgement</a>, 2020
-<span class="k">built</span><a href="https://github.com/smittix/intercept">intercept</a>, an open-source sigint platform
-<span class="k">into</span>red teaming, hardware, ai security
-<span class="k">off duty</span>radio <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, sdr, satellites
+<span class="k">built</span><a href="https://github.com/smittix/intercept">intercept</a>, an open-source SIGINT platform
+<span class="k">into</span>red teaming, hardware, AI security
+<span class="k">off duty</span>radio <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, SDR, satellites
 <span class="k">more</span><a href="{{ "cv/" | relURL }}">/cv</a> · <a href="{{ "research/" | relURL }}">/research</a> · <a href="{{ "about/" | relURL }}">/about</a></pre></template>
 
   <template data-cmd="ai"><pre class="block"><span class="k">inference</span>getting models running fast and cheap on real hardware
-<span class="k">tools</span>a handful of ai-powered tools built on top of that
-<span class="k">security</span>how ai systems get attacked, and how to stop it
+<span class="k">tools</span>a handful of AI-powered tools built on top of that
+<span class="k">security</span>how AI systems get attacked, and how to stop it
 <span class="k">classified</span><span class="err">[REDACTED]</span> a couple of tools in the works i can't talk about yet
 more: <a href="{{ "about/#ai" | relURL }}">/about#ai</a></pre></template>
 
@@ -102,14 +102,14 @@ details: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
 head of offensive security, bridewell    2021 - 2025
 head of penetration testing, bridewell   2019 - 2025
   built the team from one tester to more than 20
-  led bridewell through ncsc check accreditation
-penetration tester, dxc technology
-check team member, dxc technology
-it manager, the health store
+  led bridewell through NCSC CHECK accreditation
+penetration tester, DXC Technology
+CHECK team member, DXC Technology
+IT manager, the health store
 systems administrator, centralised services
 full cv: <a href="{{ "cv/" | relURL }}">/cv</a></pre></template>
 
-  <template data-cmd="radio"><pre class="block">callsign  <a href="{{ $s.qrz }}">{{ $s.callsign }}</a> (uk foundation, licensed apr 2026)
+  <template data-cmd="radio"><pre class="block">callsign  <a href="{{ $s.qrz }}">{{ $s.callsign }}</a> (UK Foundation, licensed apr 2026)
 home      yaesu ft-991a, icom ic-745
 mobile    radtel rt-950 pro, radtel rt-4d (digital)
           quansheng uv-k1(8), quansheng uv-k5(8)
@@ -117,9 +117,9 @@ antennas  vx1000 colinear 6m/2m/70cm, 40m long wire
 more: <a href="{{ "radio/" | relURL }}">/radio</a></pre></template>
 
   <template data-cmd="setup"><pre class="block">the shack
-<span class="k">dish</span>krakenrf discovery (goes, elektro-l, inmarsat)
+<span class="k">dish</span>krakenrf discovery (GOES, Elektro-L, Inmarsat)
 <span class="k">station</span>yaesu ft-991a, icom ic-745
-<span class="k">alert</span>esp32 lightning display, tempest weather station
+<span class="k">alert</span>ESP32 lightning display, tempest weather station
 more: <a href="{{ "setup/" | relURL }}">/setup</a></pre></template>
 
   {{- with $r.current }}

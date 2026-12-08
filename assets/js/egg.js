@@ -31,13 +31,17 @@
        Carriage return: "Foley_Object_Typewriter_Keys_&_Return_Mono_NTG4.wav" by Nox_Sound,
          https://freesound.org/people/Nox_Sound/sounds/550340/ , Creative Commons 0.
      Both are sliced, gently low-passed and levelled into one sprite, /sfx/printer.mp3.
+     The strikes are pitched down by 0.55 (resampled, so slower and lower), low-passed at
+     1100 Hz (two-pole, twice) to take the bright edge off the attack, faded to 78 ms and
+     brought up 4.5 dB to keep their level, for a lower, heavier mechanical clack closer to
+     a teleprinter.
      The sprite is fetched only after the pi click. If it fails to load the printer stays silent.
      DEFCON beeps and the boom are still synthesised. */
   var ac = null, master = null, noise = null;
   var sprite = null, spriteState = "idle";
-  var STRIKES = [[0, 0.066], [0.106, 0.066], [0.212, 0.066], [0.318, 0.066],
-    [0.4239, 0.066], [0.5299, 0.066], [0.6359, 0.066], [0.7419, 0.066]];
-  var CR = [0.8479, 0.9];
+  var STRIKES = [[0, 0.078], [0.118, 0.078], [0.236, 0.078], [0.354, 0.078],
+    [0.472, 0.078], [0.59, 0.078], [0.708, 0.078], [0.826, 0.078]];
+  var CR = [0.944, 0.9];
   function audioInit() {
     try {
       if (ac) { if (ac.state === "suspended") ac.resume(); loadSprite(); return; }

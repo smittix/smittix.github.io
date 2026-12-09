@@ -3,20 +3,18 @@
 name: James Smith
 title: Red Team Lead, CovertSwarm
 location: Derbyshire, England
-profile: >-
-  I get paid to break into things, and I publish what I find so it gets
-  fixed. I'm Red Team Lead at CovertSwarm, after seven years at Bridewell as Head of Offensive Security and Head of
-  Penetration Testing, where I built the offensive security function from
-  one tester to more than 20 and led the company through NCSC CHECK
-  accreditation. I've spent over two decades in IT and security, from
-  systems administration and IT management through to being part of the
-  CHECK team at DXC Technology.
-  I publish the bugs I find: CVEs in xrdp, Pi-hole and Gigastone, plus a
-  Synology Security Bug Bounty acknowledgement in 2020. I built iNTERCEPT,
-  an open-source SIGINT platform, and I write about the work at CovertSwarm
-  and previously at Bridewell. My interests include operational technology,
-  hardware and RF. I report the bugs I find in the open-source and embedded
-  kit I use.
+profile: |
+  I get paid to break into things. When I find something broken, I want to understand why, how far it can be pushed, and ultimately, how it can be fixed.
+
+  I'm currently Red Team Lead at CovertSwarm, with over two decades of experience across technology, security and offensive research. Before joining CovertSwarm, I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing, building its offensive security capability from a single tester to a team of more than 20 and leading the company through NCSC CHECK accreditation.
+
+  My background spans everything from systems administration and IT management to working within the CHECK team at DXC Technology, giving me a perspective on security that extends well beyond the offensive side.
+
+  Outside of leading teams and breaking into organisations, I'm an active vulnerability researcher. My research has resulted in published CVEs across xrdp, Pi-hole and Gigastone, alongside recognition through Synology's Security Bug Bounty programme.
+
+  I'm also the creator of iNTERCEPT, an open-source signals intelligence (SIGINT) platform, and regularly explore the intersection of offensive security, operational technology, hardware and radio frequency (RF) research.
+
+  For me, security isn't just a profession. It's an obsession with understanding how things work, challenging assumptions and finding weaknesses that others haven't considered.
 ai:
   summary: I spend a lot of my time on AI inference, getting models running fast and cheap on real hardware, and I've built a handful of tools on top of that. Since attacking things is the day job, I'm just as interested in how AI systems get attacked. There are also a couple of tools in the works that I can't talk about yet.
   skills:

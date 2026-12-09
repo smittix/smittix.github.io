@@ -16,7 +16,9 @@
   <p class="no-print"><button class="btn" type="button" onclick="window.print()">print / save as PDF</button></p>
 
   <h2 id="profile">Profile</h2>
-  <p>{{ $cv.profile }}</p>
+  {{- range split $cv.profile "\n\n" }}{{- with strings.TrimSpace . }}
+  <p>{{ . }}</p>
+  {{- end }}{{- end }}
   <p><span class="dim">Focus:</span> {{ $cv.focus }}</p>
 
   <h2 id="ai">AI</h2>

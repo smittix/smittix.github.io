@@ -6,3 +6,10 @@
 # Finder and merge duplicates (e.g. "index 2.html")
 **/*\ 2.*
 .DS_Store
+
+# Temporary review screenshots (PR reviews, Lighthouse runs). Never commit
+# these; real site images live in static/images/ and content/.
+/docs/pr-screenshots/
+/refine-shots/
+*-review-shots/
+/lighthouse/

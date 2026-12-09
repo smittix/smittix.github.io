@@ -1,27 +1,20 @@
 ---
 title: "Radio: M7JZS"
-description: "M7JZS, James Smith's amateur radio station in England. UK Foundation licence, Yaesu FT-991A, Icom IC-745, Radtel and Quansheng handhelds."
+description: "M7JZS, James Smith's amateur radio station in England. UK Foundation licence, Yaesu FT-991A, Icom IC-745, Radtel and Quansheng handhelds, RTL-SDR Blog V3 and V4 receivers and a KrakenRF Discovery dish."
 ---
 
-I've been listening for years, mostly with SDRs, and in **April 2026** I got my licence. My callsign is **M7JZS**. M7 plus three letters is the current UK Foundation series, so that's where I am for now.
+I'd been listening for years, mostly with SDRs, before I got my licence in **April 2026**. My callsign is **M7JZS**. M7 plus three letters is the current UK Foundation series, so that's where I am for now.
 
-| what | detail |
-|---|---|
-| callsign | [M7JZS on QRZ](https://www.qrz.com/db/M7JZS) |
-| licence | UK Foundation, April 2026 |
-| home | Yaesu FT-991A, Icom IC-745 |
-| mobile | Radtel RT-950 Pro, Radtel RT-4D (digital), Quansheng UV-K1(8), Quansheng UV-K5(8) |
-| vhf / uhf | VX1000 three-band colinear, 6m / 2m / 70cm |
-| hf | 40 metre multi-band long wire, 160m to 6m |
+{{< station >}}
 
-Photos of the shack and kit are on the [setup](/setup/) page.
+Photos of the shack and kit are on the [lab](/lab/) page.
 
 ## SDR
 
-The receive side lives in [iNTERCEPT](https://github.com/smittix/intercept), the SIGINT platform I started as a small experiment. It runs on cheap SDR hardware and covers pagers, ADS-B, satellites and a lot more. There's more on it at [intercept-sigint.com](https://www.intercept-sigint.com/).
+My receivers are RTL-SDR Blog V3s and V4s. Most of the receive side runs through [iNTERCEPT](/projects/#intercept), my open-source SIGINT platform, which handles pagers, ADS-B, AIS, weather satellites, APRS and a lot more.
 
-I also wrote [radman](https://github.com/smittix/radman), a macOS app for programming and backing up the RT-950 Pro, because I didn't fancy doing it by hand.
+There are two smaller radio projects too. [radman](/projects/#radman) is a macOS app for programming and backing up the RT-950 Pro. [HamHelp](/projects/#hamhelp) is an early SwiftUI app for UK operators, with solar weather for HF, the band plan and Q codes in one place.
 
 ## Contact
 
-QSL and logbook details are on [QRZ](https://www.qrz.com/db/M7JZS). Anything else, email {{< email >}}.
+QSL and logbook details are on [QRZ](https://www.qrz.com/db/M7JZS). Anything else, email {{< email >}}. 73.

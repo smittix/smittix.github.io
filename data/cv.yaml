@@ -1,5 +1,6 @@
-# Source of truth for /cv/. Dates and titles from LinkedIn (read 5 Dec 2026),
-# James's old CV and his answers on 5 Dec 2026. No home address or phone here.
+# Source of truth for /cv/ and the terminal's cv command. Dates and titles
+# from James's old CV and his confirmed answers (5 and 9 Dec 2026).
+# No home address or phone here. There is deliberately no PDF version.
 name: James Smith
 title: Red Team Lead, CovertSwarm
 location: Derbyshire, England
@@ -8,29 +9,37 @@ profile: |
 
   I'm currently Red Team Lead at CovertSwarm, with over two decades of experience across technology, security and offensive research. Before joining CovertSwarm, I spent seven years at Bridewell as Head of Offensive Security and Head of Penetration Testing, building its offensive security capability from a single tester to a team of more than 20 and leading the company through NCSC CHECK accreditation.
 
-  My background spans everything from systems administration and IT management to working within the CHECK team at DXC Technology, giving me a perspective on security that extends well beyond the offensive side.
+  My background spans everything from systems administration and IT management to being part of the CHECK team at DXC Technology, giving me a perspective on security that extends well beyond the offensive side.
 
   Outside of leading teams and breaking into organisations, I'm an active vulnerability researcher. My research has resulted in published CVEs across xrdp, Pi-hole and Gigastone, alongside recognition through Synology's Security Bug Bounty programme.
 
-  I'm also the creator of iNTERCEPT, an open-source signals intelligence (SIGINT) platform, and regularly explore the intersection of offensive security, operational technology, hardware and radio frequency (RF) research.
+  I'm also the creator of iNTERCEPT, an open-source signals intelligence (SIGINT) platform, and I spend a lot of my own time on operational technology, hardware and radio frequency (RF) research.
 
-  For me, security isn't just a profession. It's an obsession with understanding how things work, challenging assumptions and finding weaknesses that others haven't considered.
+  I like understanding how things really work, questioning the assumptions around them and finding the weaknesses other people haven't considered.
 ai:
-  summary: I spend a lot of my time on AI inference, getting models running fast and cheap on real hardware, and I've built a handful of tools on top of that. Since attacking things is the day job, I'm just as interested in how AI systems get attacked. There are also a couple of tools in the works that I can't talk about yet.
+  summary: I'm interested in what AI can reliably do for security work, and in how AI systems get attacked. At Bridewell I launched an AI testing service line. In my own time I run models locally and test agents on real vulnerability research, and I built iNTERCEPT with AI as a coding partner.
   skills:
-    - AI inference engineering
-    - Building AI-powered tools
-    - AI security
+    - Running and optimising LLMs on local hardware
+    - AI-assisted vulnerability research and tooling
+    - Security testing of AI systems
 focus: Red teaming, network and web application testing, physical security, social engineering and operational technology.
 
 experience:
   - org: CovertSwarm
+    span: 2025 to now  # used by the terminal's cv command
     roles:
       - title: Red Team Lead
         when: Nov 2025 to now
         where: Full-time, remote
+        bullets:
+          - Red team engagements and offensive testing, with a focus on network and web application testing, physical security, social engineering and operational technology.
+          - Vulnerability research published through CovertSwarm, including CVE-2026-33727 in Pi-hole and CVE-2026-33145 in xrdp.
   - org: Bridewell Consulting
-    note: Seven years, three overlapping roles, all to Nov 2025.
+    span: 2018 to 2025  # used by the terminal's cv command
+    note: Seven years, Sep 2018 to Nov 2025. Each role added to the one before.
+    highlights:
+      - Kept up hands-on research throughout, including CVE-2024-44678 in the Gigastone TR1 (2024) and a Synology Security Bug Bounty acknowledgement (2020).
+      - Represented the team publicly through articles, an offensive security webinar and press commentary for outlets including BBC News, The Independent and the Daily Mail.
     roles:
       - title: Head of Offensive Security
         when: Sep 2021 to Nov 2025
@@ -42,31 +51,34 @@ experience:
           - Stayed hands-on with complex client work, and worked with sales, delivery and leadership to grow the services.
       - title: Head of Penetration Testing
         when: Jul 2019 to Nov 2025
+        bullets:
+          - Ran the penetration testing practice, shaped its methodology and new services, and was responsible for the quality of its technical delivery.
       - title: Principal Security Consultant and Team Lead
         when: Sep 2018 to Nov 2025
         bullets:
           - Led the penetration testing team. Reviewed, designed and improved the testing methodology.
           - Looked after the team's workload, development and day-to-day questions, and worked with the leadership team on strategy.
   - org: DXC Technology
+    span: 2016 to 2018  # used by the terminal's cv command
     roles:
-      - title: Penetration Tester (Ethical Hacker)
-        bullets:
-          - Part of the Threat and Vulnerability Management team.
-      - title: CHECK Team Member (Penetration Tester)
-        showOrg: true
+      - title: CHECK Team Member
+        when: Jan 2016 to Sep 2018
         where: Nationwide
         bullets:
-          - Security reviews for public and private sector customers.
+          - Part of the CHECK team, carrying out security reviews for public and private sector customers.
           - Web application, infrastructure and wireless testing, social engineering and firewall reviews, black, white and grey box.
           - Wrote up findings and recommendations for each job.
   - org: The Health Store
+    span: 2006 to 2015  # used by the terminal's cv command
     roles:
       - title: IT Manager
+        when: 2006 to 2015
         bullets:
           - Ran the IT team and infrastructure, the budget and capital spend, and buying new kit.
           - Installed and configured the servers, physical and virtual, plus HR, time and attendance and payroll systems and the Cisco phone system.
           - Designed and looked after the company website.
   - org: CompuSol Ltd
+    span: 2009 to 2012  # used by the terminal's cv command
     roles:
       - title: Co-founder and Managing Director
         when: Mar 2009 to May 2012
@@ -74,6 +86,7 @@ experience:
         bullets:
           - IT and security services for homes and small to medium businesses.
   - org: Centralised Services
+    span: 2003 to 2005  # used by the terminal's cv command
     roles:
       - title: Systems Administrator
         when: 2003 to 2005
@@ -92,24 +105,24 @@ community:
   - what: Rosslyn School, Parent Governor (IT)
     when: 2013 to 2014
 
+# All lapsed (confirmed 9 Dec 2026). Shown together as "Previously held
+# certifications"; none is presented as current. "short" is for the terminal.
 certs:
   - name: CREST Registered Penetration Tester (CRT)
-    status: Held multiple times, now lapsed
+    short: CRT
   - name: CREST Practitioner Security Analyst (CPSA)
-    status: Held multiple times, now lapsed
+    short: CPSA
   - name: Cyber Scheme Team Member (CSTM)
-    status: Held previously, now lapsed
+    short: CSTM
   - name: Certified Ethical Hacker (CEH)
+    short: CEH
   - name: Microsoft Certified Systems Engineer (MCSE)
+    short: MCSE
   - name: Microsoft Certified Professional (MCP)
+    short: MCP
 
 training:
   - name: SANS SEC556, IoT Penetration Testing
     when: Mar 2024
   - name: NotSoSecure Advanced Infrastructure Hacking
     when: Black Hat 2020
-
-education:
-  - name: Djanogly City Academy, A Level IT
-    when: 2000 to 2002
-  - name: Nottingham Bluecoat School, A Level IT

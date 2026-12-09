@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cat now.txt</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.updated }}<p class="meta">Last updated: {{ . }}</p>{{ end }}
+  </header>
+  {{ .Content }}
+  <p class="small dim">This is a <a href="https://nownownow.com/about">/now page</a>. The longer version of me is on the <a href="{{ "about/" | relURL }}">about</a> page.</p>
+</article>
+{{ end }}

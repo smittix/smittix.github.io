@@ -1,36 +1,83 @@
-# Star counts are a snapshot, taken 5 Dec 2026. Update by hand now and then.
-asof: "Dec 2026"
+# Projects. Star counts come from the GitHub API at build time (with a cached
+# fallback in data/github/), so there's nothing to update by hand. "repo" is
+# the GitHub repository name used to look the stats up.
+#
+# iNTERCEPT has its own section on /projects/ and in data/intercept.yaml.
+categories:
+  - id: radio
+    name: Radio and SIGINT
+  - id: linux
+    name: Linux and utilities
+  - id: security
+    name: Security tooling
+  - id: hardware
+    name: Hardware and electronics
+  - id: ai
+    name: AI
 items:
   - name: iNTERCEPT
     slug: intercept
+    repo: intercept
+    cat: radio
+    featured: true
     url: https://github.com/smittix/intercept
     site: https://www.intercept-sigint.com/
-    article: https://www.covertswarm.com/post/intercept-rf-experiment-community-sigint-platform
     lang: Python
     licence: Apache-2.0
-    stars: "2.5k"
-    short: open-source SIGINT
-    blurb: A free, open-source platform that brings popular signal intelligence tools together in one web interface. Pagers, ADS-B, WiFi, Bluetooth, SSTV, satellite passes and plenty more, from cheap SDR hardware. It started as a small RF experiment and turned into a proper community project.
+    short: open-source SIGINT platform
+    blurb: One web interface for the SDR and RF tools I'd otherwise be juggling in a dozen terminal windows.
+  - name: radman
+    slug: radman
+    repo: radman
+    cat: radio
+    url: https://github.com/smittix/radman
+    lang: Swift
+    short: RT-950 Pro manager
+    blurb: A native macOS app for the Radtel RT-950 Pro. CPS import and export, USB programming and backups, because I didn't fancy doing it by hand.
+  - name: HamHelp
+    slug: hamhelp
+    repo: HamHelp
+    cat: radio
+    url: https://github.com/smittix/HamHelp
+    lang: Swift
+    short: ham radio helper app
+    blurb: A SwiftUI app for UK amateur radio operators, started around the time I got my licence. Solar weather for HF propagation, a UK band-plan reference, Q codes and some on-air etiquette. It's an early cut.
   - name: fedorable
     slug: fedorable
+    repo: fedorable
+    cat: linux
     url: https://github.com/smittix/fedorable
     lang: Shell
     licence: GPL-3.0
-    stars: "131"
     short: Fedora post-install
-    blurb: A post-install setup script for Fedora Linux, for getting a fresh install how I like it without doing it all by hand.
-  - name: radman
-    slug: radman
-    url: https://github.com/smittix/radman
-    lang: Swift
-    stars: "3"
-    short: RT-950 Pro manager
-    blurb: A native macOS manager for the Radtel RT-950 Pro. CPS import and export, USB programming and backups.
+    blurb: A post-install script for Fedora Linux. It gets a fresh install set up the way I like it without doing it all by hand, and it turns out plenty of other people like it that way too.
+  - name: kali-setup
+    slug: kali-setup
+    repo: kali-setup
+    cat: linux
+    url: https://github.com/smittix/kali-setup
+    lang: Shell
+    short: Kali post-install
+    old: true
+    blurb: The same idea for Kali. A dialog-driven script to update a new Kali build, set up the Metasploit database and get it usable quickly. Last touched in 2021.
   - name: btrpa-scan
     slug: btrpa-scan
+    repo: btrpa-scan
+    cat: security
     url: https://github.com/smittix/btrpa-scan
     licence: Apache-2.0
-    stars: "8"
     short: BLE RPA resolver
     fork: true
-    blurb: A Bluetooth Low Energy scanner that uses Identity Resolving Keys to work out which device a private address belongs to. My fork.
+    blurb: My fork of a Bluetooth Low Energy scanner that uses Identity Resolving Keys to work out which device a private random address belongs to.
+  - name: ESP32 lightning alert
+    slug: lightning-alert
+    cat: hardware
+    url: /lab/#lightning-alert
+    short: ESP32 lightning display
+    blurb: A round ESP32 display in a 3D-printed stand, with firmware I wrote. It reads my Tempest weather station and warns me when lightning is close, so the antennas come down in time. Not on GitHub.
+  - name: FT-991A enclosure
+    slug: ft991a-enclosure
+    cat: hardware
+    url: /lab/#the-main-station
+    short: 3D-printed radio enclosure
+    blurb: A 3D-printed enclosure that goes round the Yaesu FT-991A and gives the station a ground-station look. Photos on the lab page.

@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{- $m := site.Data.media }}
+{{- $w := site.Data.writing }}
+<section class="wrap prose media">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ cat media.log</p>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+
+  <nav class="toc small" aria-label="On this page">
+    <a href="#written">articles I've written</a> · <a href="#research">research</a> · <a href="#press">quoted in</a> · <a href="#podcasts">podcasts</a> · <a href="#webinars">webinars</a> · <a href="#coverage">about my work</a> · <a href="#bio">bio</a>
+  </nav>
+
+  <h2 id="written">Articles I've written</h2>
+  <p>{{ add (add (len $w.covertswarm) (len $w.bridewell)) (len $w.other) }} so far: {{ len $w.covertswarm }} for CovertSwarm, {{ len $w.bridewell }} for Bridewell, and pieces in {{ range $i, $o := $w.other }}{{ if $i }} and {{ end }}<em>{{ $o.publisher }}</em>{{ end }}. They're all on the <a href="{{ "writing/" | relURL }}">writing</a> page.</p>
+
+  <h2 id="research">Original research</h2>
+  <p>CVEs and write-ups for the vulnerabilities I've found are on the <a href="{{ "research/" | relURL }}">research</a> page.</p>
+
+  <h2 id="press">Quoted in the media</h2>
+  <p>Pieces by journalists where I was asked for comment, newest first. All from my time at Bridewell.</p>
+  <ul class="ext-list press-list">
+    {{- range sort $m.quotes "date" "desc" }}
+    <li><span class="outlet">{{ .outlet }}</span> <a href="{{ .url }}">{{ .title }}</a> <span class="dim">{{ if .approx }}{{ (time .date).Format "Jan 2006" }}{{ else }}<time datetime="{{ (time .date).Format "2006-01-02" }}">{{ (time .date).Format "2 Jan 2006" }}</time>{{ end }}</span>{{ with .note }}<br>{{ . }}{{ end }}</li>
+    {{- end }}
+  </ul>
+
+  <h2 id="podcasts">Podcasts and interviews</h2>
+  <ul class="ext-list">
+    {{- range $m.podcasts }}
+    <li><span class="outlet">podcast</span> <a href="{{ .url }}">{{ .title }}</a> <span class="dim">{{ .show }}, <time datetime="{{ (time .date).Format "2006-01-02" }}">{{ (time .date).Format "2 Jan 2006" }}</time>, {{ .length }}</span><br>{{ .note }}</li>
+    {{- end }}
+  </ul>
+
+  <h2 id="webinars">Webinars and speaking</h2>
+  <ul class="ext-list">
+    {{- range $m.webinars }}
+    <li><span class="outlet">webinar</span> <a href="{{ .url }}">{{ .title }}</a> <span class="dim">{{ .host }}, {{ with .date }}{{ (time .).Format "2 Jan 2006" }}{{ else }}{{ .when }}{{ end }}</span><br>{{ .note }}</li>
+    {{- end }}
+  </ul>
+  <p>If you'd like me on a podcast or at an event, email {{ partial "email.html" . }}.</p>
+
+  <h2 id="coverage">Written about my work</h2>
+  <ul class="ext-list">
+    {{- range $m.coverage }}
+    <li><span class="outlet">{{ .outlet }}</span> <a href="{{ .url }}">{{ .title }}</a> <span class="dim">{{ (time .date).Format "2 Jan 2006" }}</span>{{ with .note }}<br>{{ . }}{{ end }}{{ with .video }} <a href="{{ . }}">Watch the video</a>.{{ end }}</li>
+    {{- end }}
+  </ul>
+
+  <h2 id="bio">Bio and photo</h2>
+  <p>For event listings and articles. Use it as it is or cut it down.</p>
+  <blockquote class="bio" id="bio-text">
+    <p>James Smith (smittix) is Red Team Lead at CovertSwarm, with over 20 years in technology and security. Before that he spent seven years at Bridewell, where he built the offensive security team from one tester to more than 20, became Head of Offensive Security and led the company through NCSC CHECK accreditation. He has published CVEs in xrdp, Pi-hole and Gigastone hardware, and created iNTERCEPT, an open-source signals intelligence platform{{ $gh := partialCached "github.html" "gh" }}{{ with $gh.intercept.stars }} with more than {{ partial "stars.html" . }} stars on GitHub{{ end }}. He's also a long-time Fedora ambassador and a licensed radio amateur, M7JZS.</p>
+  </blockquote>
+  <p><button class="btn no-print" type="button" data-copy="bio-text" hidden>copy bio</button></p>
+  <div class="bio-photo">
+    {{- partial "avatar.html" (dict "size" 160) }}
+    <p class="small">This illustrated portrait is the photo I use. <a href="{{ "images/avatar-512.png" | relURL }}">Download it (512 × 512 PNG)</a>.</p>
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}
+{{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

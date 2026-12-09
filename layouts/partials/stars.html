@@ -1,0 +1,8 @@
+{{- /* Format a star count: 2512 -> 2.5k. Unknown (nil) gives "". */ -}}
+{{- $s := "" -}}
+{{- if ne . nil -}}
+  {{- $n := int . -}}
+  {{- $s = string $n -}}
+  {{- if ge $n 1000 }}{{ $s = printf "%.1fk" (div (float $n) 1000) }}{{ end -}}
+{{- end -}}
+{{- return $s -}}

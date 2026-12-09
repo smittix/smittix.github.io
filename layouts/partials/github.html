@@ -1,0 +1,31 @@
+{{- /*
+  GitHub stats for the projects page, the homepage, /now/ and the terminal.
+
+  Read from data/github/, which scripts/update-github-stats.py refreshes. The
+  deploy workflow runs that script just before Hugo builds, so the live site
+  gets current numbers. If GitHub is down or rate-limits the runner, the
+  script leaves the committed copy alone and the build carries on with it.
+  Hugo itself never calls the API, so GitHub can't break or slow the build.
+
+  Returns a dict:
+    intercept: stars, forks, release (tag, name, url, date), contributors (others)
+    repos:     map of repo name -> dict stars, forks
+    fetched:   date the figures are from, e.g. "9 Dec 2026"
+
+  A figure GitHub didn't give us is nil, never 0, so templates can hide it
+  with "with". Show "fetched" next to the figures so nobody mistakes the
+  committed fallback for live numbers.
+*/ -}}
+{{- $cache := site.Data.github }}
+{{- $ic := $cache.intercept }}
+{{- $repos := dict }}
+{{- range $cache.repos.repos }}
+  {{- $repos = merge $repos (dict .name (dict "stars" .stargazers_count "forks" .forks_count "fork" .fork "language" .language)) }}
+{{- end }}
+{{- $rel := dict }}
+{{- with $ic.release }}{{ if .tag_name }}
+  {{- $date := "" }}{{ with .published_at }}{{ $date = time . }}{{ end }}
+  {{- $rel = dict "tag" .tag_name "name" .name "url" .html_url "date" $date }}
+{{- end }}{{ end }}
+{{- $fetched := "" }}{{ with $ic.fetched }}{{ $fetched = (time .).Format "2 Jan 2006" }}{{ end }}
+{{- return dict "intercept" (dict "stars" $ic.stargazers_count "forks" $ic.forks_count "release" $rel "contributors" $ic.contributors_others) "repos" $repos "fetched" $fetched }}

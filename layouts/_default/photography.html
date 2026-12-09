@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- $items := site.Data.photos.items | default slice }}
+<section class="wrap prose photography">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ ls ~/photos</p>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  {{- if $items }}
+  <ul class="gallery">
+    {{- range $i, $p := $items }}
+    {{- $id := printf "photo-%d" (add $i 1) }}
+    <li>
+      <figure>
+        <a href="#{{ $id }}" aria-label="View larger: {{ $p.alt }}">
+          <picture>
+            <source type="image/webp" srcset="{{ printf "images/photos/%s-thumb.webp" $p.file | relURL }}">
+            <img src="{{ printf "images/photos/%s-thumb.jpg" $p.file | relURL }}" alt="{{ $p.alt }}" width="800" height="600" loading="lazy" decoding="async">
+          </picture>
+        </a>
+        {{- with $p.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+    </li>
+    {{- end }}
+  </ul>
+  {{- range $i, $p := $items }}
+  <a class="lightbox" id="photo-{{ add $i 1 }}" href="#_" aria-label="Close">
+    <picture>
+      <source type="image/webp" srcset="{{ printf "images/photos/%s.webp" $p.file | relURL }}">
+      <img src="{{ printf "images/photos/%s.jpg" $p.file | relURL }}" alt="{{ $p.alt }}" width="{{ $p.width }}" height="{{ $p.height }}" loading="lazy" decoding="async">
+    </picture>
+    <span>{{ with $p.caption }}{{ . }} · {{ end }}close ×</span>
+  </a>
+  {{- end }}
+  {{- else }}
+  <p class="dim">No photos up yet.</p>
+  {{- end }}
+</section>
+{{ end }}

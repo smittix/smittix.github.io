@@ -1,0 +1,14 @@
+{
+  "fetched": "2026-12-09T10:18:23Z",
+  "stargazers_count": 2512,
+  "forks_count": 365,
+  "open_issues_count": 37,
+  "subscribers_count": 61,
+  "release": {
+    "tag_name": "v2.33.89",
+    "name": "v2.33.89 \u2014 SSTV uses saved PPM, macOS dump1090, account panel fix",
+    "published_at": "2026-11-12T13:21:36Z",
+    "html_url": "https://github.com/smittix/intercept/releases/tag/v2.33.89"
+  },
+  "contributors_others": 23
+}

@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- $w := site.Data.writing }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $research := sort (where site.RegularPages "Section" "research") "Date" "desc" }}
+<section class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ ls ~/writing</p>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+
+  <h2 id="here">On this site</h2>
+  <h3 id="research">Research write-ups</h3>
+  <ul class="listing">
+    {{- range $research }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+  <h3 id="posts">Blog posts</h3>
+  <ul class="listing">
+    {{- range $posts }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time> <span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if lt .Date.Year site.Params.oldBefore }} <span class="badge old" title="Old post">old</span>{{ end }}</span></li>
+    {{- end }}
+  </ul>
+  <p class="small">The older posts are from 2016 to 2019 and I've left them as they were. Some of the tools and versions have moved on. <a href="{{ "posts/index.xml" | relURL }}">RSS</a></p>
+
+  <h2 id="elsewhere">Published elsewhere</h2>
+  <p class="small">These open on the publisher's site.</p>
+  {{- $groups := slice
+    (dict "id" "covertswarm" "name" "CovertSwarm" "items" $w.covertswarm "bio" $w.bio)
+    (dict "id" "bridewell" "name" "Bridewell" "items" $w.bridewell "bio" $w.bridewell_bio)
+    (dict "id" "other" "name" "Other publications" "items" $w.other)
+  }}
+  {{- range $groups }}
+  {{- $g := . }}
+  {{- with .items }}
+  <h3 id="writing-{{ $g.id }}">{{ $g.name }}</h3>
+  <ul class="ext-list">
+    {{- range sort . "date" "desc" }}
+    <li>
+      <a href="{{ .url }}">{{ .title }}</a>
+      <span class="dim">{{ .publisher | default $g.name }}, <time datetime="{{ (time .date).Format "2006-01-02" }}">{{ (time .date).Format "2 Jan 2006" }}</time></span>
+      {{- with .desc }}<br>{{ . }}{{ end }}{{ with .research }} <a href="{{ . | relURL }}">My notes on it</a>.{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- with $g.bio }}<p class="small">Source: my <a href="{{ . }}">{{ $g.name }} author page</a>.</p>{{ end }}
+  {{- end }}
+  {{- end }}
+</section>
+{{ end }}

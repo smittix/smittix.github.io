@@ -13,7 +13,6 @@
       </div>
     </div>
   </header>
-  <p class="no-print"><button class="btn" type="button" onclick="window.print()">print / save as PDF</button></p>
 
   <h2 id="profile">Profile</h2>
   {{- range split $cv.profile "\n\n" }}{{- with strings.TrimSpace . }}
@@ -21,36 +20,52 @@
   {{- end }}{{- end }}
   <p><span class="dim">Focus:</span> {{ $cv.focus }}</p>
 
-  <h2 id="ai">AI</h2>
-  <p>{{ $cv.ai.summary }}</p>
-  <ul>{{ range $cv.ai.skills }}<li>{{ . }}</li>{{ end }}</ul>
-
   <h2 id="experience">Experience</h2>
   {{- range $cv.experience }}
   <section class="role">
     {{- $org := .org }}
-    {{- range $i, $r := .roles }}
-    <h3>{{ $r.title }}{{ if or (eq $i 0) $r.showOrg }}<span class="dim">, </span><span class="org">{{ $org }}</span>{{ end }}</h3>
-    {{- if or $r.when $r.where }}
-    <p class="when">{{ $r.when }}{{ if and $r.when $r.where }} · {{ end }}{{ with $r.where }}{{ . }}{{ end }}</p>
+    {{- if gt (len .roles) 1 }}
+    <h3 class="org-head"><span class="org">{{ $org }}</span>{{ with .note }} <span class="dim small">{{ . }}</span>{{ end }}</h3>
+    <ul class="career">
+      {{- range .roles }}
+      <li>
+        <h4>{{ .title }}</h4>
+        {{- if or .when .where }}<p class="when">{{ .when }}{{ if and .when .where }} · {{ end }}{{ with .where }}{{ . }}{{ end }}</p>{{ end }}
+        {{- with .bullets }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- with .highlights }}<p class="dim small highlights-label">Throughout my time there:</p><ul class="highlights">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{- else }}
+    {{- range .roles }}
+    <h3>{{ .title }}<span class="dim">, </span><span class="org">{{ $org }}</span></h3>
+    {{- if or .when .where }}<p class="when">{{ .when }}{{ if and .when .where }} · {{ end }}{{ with .where }}{{ . }}{{ end }}</p>{{ end }}
+    {{- with .bullets }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     {{- end }}
-    {{- with $r.bullets }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     {{- end }}
   </section>
   {{- end }}
 
-  <h2 id="research">Research</h2>
+  <h2 id="research">Research and open source</h2>
   <ul>
     {{- range sort (where site.RegularPages "Section" "research") "Date" "desc" }}
-    <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>, {{ .Params.product }}{{ with .Params.cwe }} ({{ . }}){{ end }}, {{ .Params.cvss }} {{ .Params.severity }}</li>
+    <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>, {{ .Params.product }}: {{ .Params.class }}, {{ .Params.cvss }} {{ .Params.severity }} ({{ .Date.Format "2006" }})</li>
     {{- end }}
-    <li><a href="{{ "research/#acknowledgements" | relURL }}">Synology Security Bug Bounty Programme</a>, acknowledged 2020 (while at Bridewell Consulting)</li>
-    <li>Open source: <a href="{{ "projects/" | relURL }}">iNTERCEPT, fedorable, radman and others</a></li>
+    <li><a href="{{ "research/#acknowledgements" | relURL }}">Synology Security Bug Bounty Programme</a>, acknowledged 2020</li>
+    {{- $gh := partialCached "github.html" "gh" }}
+    <li><a href="{{ "projects/#intercept" | relURL }}">iNTERCEPT</a>, creator and maintainer: open-source SIGINT platform{{ with partial "stars.html" $gh.intercept.stars }}, {{ . }} stars on GitHub{{ end }}</li>
+    <li>Other open source: <a href="{{ "projects/" | relURL }}">fedorable, radman, HamHelp and others</a></li>
   </ul>
 
-  <h2 id="certs">Certifications</h2>
+  <h2 id="ai">AI</h2>
+  <p>{{ $cv.ai.summary }}</p>
+  <ul>{{ range $cv.ai.skills }}<li>{{ . }}</li>{{ end }}</ul>
+
+  <h2 id="certs">Certifications and training</h2>
+  <h3>Previously held certifications</h3>
+  <p class="dim small">All now lapsed. Listed because they're part of how I got here.</p>
   <ul>
-    {{- range $cv.certs }}<li>{{ .name }}{{ with .status }} <span class="dim">({{ . }})</span>{{ end }}</li>{{ end }}
+    {{- range $cv.certs }}<li>{{ .name }}</li>{{ end }}
   </ul>
   <h3>Training</h3>
   <ul>
@@ -67,14 +82,9 @@
   {{- end }}
   <p>Amateur radio: <a href="{{ "radio/" | relURL }}">{{ site.Params.callsign }}</a>, UK Foundation licence since April 2026.</p>
 
-  <h2 id="education">Education</h2>
-  <ul>
-    {{- range $cv.education }}<li>{{ .name }}{{ with .when }} <span class="dim">({{ . }})</span>{{ end }}</li>{{ end }}
-  </ul>
-
-  <h2 id="writing">Writing and press</h2>
-  {{- partial "writing-list.html" . }}
-  <p>Places I've been quoted. The links live on my <a href="{{ site.Data.writing.bio }}">CovertSwarm bio</a>.</p>
-  <p class="print-only">Online version: {{ .Permalink }}</p>
+  <h2 id="writing">Writing, media and speaking</h2>
+  {{- $w := site.Data.writing }}
+  <p>{{ add (add (len $w.covertswarm) (len $w.bridewell)) (len $w.other) }} published articles, for CovertSwarm, Bridewell and others; quoted by BBC News, The Independent, the Daily Mail, IT Pro, SC Media and others; a guest on CovertSwarm's <em>You Deserve to be Hacked</em> podcast; and a Bridewell webinar on offensive security. The details are on the <a href="{{ "writing/" | relURL }}">writing</a> and <a href="{{ "media/" | relURL }}">media</a> pages.</p>
+  <p class="dim small">Want a formal copy of my CV? <a href="{{ "contact/" | relURL }}">Get in touch</a>.</p>
 </article>
 {{ end }}

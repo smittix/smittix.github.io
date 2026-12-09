@@ -1,0 +1,7 @@
+{{- /* "★ 2.5k · 365 forks · v2.33.89", leaving out anything GitHub didn't give us. */ -}}
+{{- $ic := (partialCached "github.html" "gh").intercept -}}
+{{- $bits := slice -}}
+{{- with partial "stars.html" $ic.stars }}{{ $bits = $bits | append (printf "★ %s" .) }}{{ end -}}
+{{- if ne $ic.forks nil }}{{ $bits = $bits | append (printf "%d forks" (int $ic.forks)) }}{{ end -}}
+{{- with $ic.release.tag }}{{ $bits = $bits | append . }}{{ end -}}
+{{- return delimit $bits " · " -}}

@@ -1,0 +1,17 @@
+# The station. Used by /radio/ and the terminal's radio command, so there's
+# one list to keep up to date.
+licence: UK Foundation
+licensed: April 2026
+station:
+  - k: home
+    v: Yaesu FT-991A, Icom IC-745
+  - k: mobile
+    v: Radtel RT-950 Pro, Radtel RT-4D (digital), Quansheng UV-K1(8), Quansheng UV-K5(8)
+  - k: VHF / UHF
+    v: VX1000 three-band colinear, 6m / 2m / 70cm
+  - k: HF
+    v: 40 metre multi-band long wire, 160m to 6m
+  - k: SDR
+    v: RTL-SDR Blog V3 and V4 receivers
+  - k: satellite
+    v: KrakenRF Discovery dish

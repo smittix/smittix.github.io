@@ -1,0 +1,14 @@
+{{- /* The station table, from data/radio.yaml (shared with the terminal's radio command). */ -}}
+{{- $r := site.Data.radio }}
+<div class="table-wrap">
+<table>
+  <caption class="sr-only">Station details for {{ site.Params.callsign }}</caption>
+  <tbody>
+    <tr><th scope="row">callsign</th><td><a href="{{ site.Params.qrz }}">{{ site.Params.callsign }} on QRZ</a></td></tr>
+    <tr><th scope="row">licence</th><td>{{ $r.licence }}, {{ $r.licensed }}</td></tr>
+    {{- range $r.station }}
+    <tr><th scope="row">{{ .k }}</th><td>{{ .v }}</td></tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>

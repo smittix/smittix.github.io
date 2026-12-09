@@ -1,72 +1,85 @@
-# Writing and press. CovertSwarm titles and dates from the articles
-# themselves. Bridewell titles, dates and URLs from
-# https://www.bridewell.com/authors/james-smith. Press quotes still
-# link to the CovertSwarm bio, which lists them.
+# Articles I've written that live somewhere else. Titles and dates are the
+# originals, from the articles themselves or the publisher's author page:
+#   https://www.covertswarm.com/authors/james-smith
+#   https://www.bridewell.com/authors/james-smith
+# Descriptions are short summaries of what each piece covers, not quotes.
 bio: https://www.covertswarm.com/authors/james-smith
 bridewell_bio: https://www.bridewell.com/authors/james-smith
 covertswarm:
   - title: "Patching isn't the question anymore."
     date: 2026-08-27
     url: https://www.covertswarm.com/post/patching-isnt-the-question-anymore
+    desc: Why waiting for a patch isn't a plan, and why the useful question is whether an attacker can exploit you right now.
   - title: "When \"Just Logging In\" Isn't Just Logging In: A look at xrdp and CVE-2026-33145"
     date: 2026-04-28
     url: https://www.covertswarm.com/post/xrdp-cve-2026-33145-authenticated-command-execution
+    desc: The write-up of my xrdp bug, where a client-supplied AlternateShell value ends up in /bin/sh -c.
+    research: /research/cve-2026-33145/
   - title: "CVE-2026-33727 – When \"Low Privilege\" Isn't Low Enough: A Pi-hole LPE Story"
     date: 2026-04-14
     url: https://www.covertswarm.com/post/cve-2026-33727
+    desc: A root-run script sourcing a file the pihole user can write, and the path from service account to root.
+    research: /research/cve-2026-33727/
   - title: "iNTERCEPT – How A Small RF Experiment Turned Into A Community SIGINT Platform"
     date: 2026-02-16
     url: https://www.covertswarm.com/post/intercept-rf-experiment-community-sigint-platform
+    desc: Where iNTERCEPT came from, building it with AI as a coding partner, and what happened when it took off over Christmas.
 bridewell:
   - title: "CVE-2024-44678: Identified Vulnerability in Gigastone Wi-Fi Range Extenders"
     date: 2024-09-24
     url: https://www.bridewell.com/insights/blogs/detail/cve-2024-44678-identified-vulnerability-in-gigastone-wi-fi-range-extenders
+    desc: Tearing down a cheap travel router, dumping its firmware over SPI and finding command injection in its web interface.
+    research: /research/cve-2024-44678/
   - title: "Why Do Emergency Service Still Use the POCSAG/FLEX Protocol in 2024?"
     date: 2024-08-30
     url: https://www.bridewell.com/insights/blogs/detail/why-do-emergency-service-still-use-the-pocsag-flex-protocol-in-2024
+    desc: Unencrypted pager protocols that are still in use by emergency services, and why that's a problem.
   - title: "What is Operational Technology Penetration Testing?"
     date: 2023-06-12
     url: https://www.bridewell.com/insights/blogs/detail/what-is-operational-technology-penetration-testing
+    desc: What OT penetration testing involves, how it differs from IT testing, and the steps to doing it safely.
   - title: "Understanding Malware"
     date: 2022-08-23
     url: https://www.bridewell.com/insights/blogs/detail/understanding-malware
+    desc: An introduction to malware and the main types out there.
   - title: "Lessons From The Travelex Cyber Attack"
     date: 2022-08-19
     url: https://www.bridewell.com/insights/blogs/detail/lessons-from-the-travelex-cyber-attack
+    desc: What the Travelex ransomware attack teaches other organisations.
   - title: "Social Engineering (And How To Avoid It)"
     date: 2022-03-01
     url: https://www.bridewell.com/insights/blogs/detail/social-engineering-and-how-to-avoid-it
+    desc: How attackers use the people inside an organisation to get what they want, and how to make that harder.
   - title: "Advanced Phishing Detections in Microsoft Threat Protection, Early Steps into KQL"
     date: 2020-06-11
     url: https://www.bridewell.com/insights/blogs/detail/advanced-phishing-detections-in-microsoft-threat-protection-early-steps-into-kql
+    desc: First steps in KQL for catching the phishing emails that get past the usual detections.
   - title: "Mitigating The Threat From Social Media Cybercrime"
     date: 2019-06-10
     url: https://www.bridewell.com/insights/blogs/detail/mitigating-the-threat-from-social-media-platform-cybercrime
+    desc: Social media platforms as a back door into businesses.
   - title: "Why Hackers Love Picking Locks"
     date: 2018-07-30
     url: https://www.bridewell.com/insights/blogs/detail/why-hackers-love-picking-locks
+    desc: Why so many hackers pick locks, and where lock picking fits into physical security testing.
   - title: "The Lowdown On Wi-Fi Weaknesses"
     date: 2017-10-31
     url: https://www.bridewell.com/insights/blogs/detail/the-lowdown-on-wi-fi-weaknesses
+    desc: A Wi-Fi flaw that could expose traffic on your network, and what to do about it.
   - title: "How Physical Security Impacts Your Cyber Security – And Why"
     date: 2017-03-07
     url: https://www.bridewell.com/insights/blogs/detail/how-physical-security-impacts-your-cyber-security-and-why
-press:
-  - title: "Camera tricks: Privacy concerns raised after massive surveillance cam breach"
-    outlet: SC Media
-    date: 2021-03-11
-  - title: "Why your old phone is a thief's paradise"
-    outlet: Daily Mail
-    date: 2021-01-14
-  - title: "Alexa... stalk my wife!"
-    outlet: Daily Mail
-    date: 2020-11-20
-  - title: "Travelex disruption caused by devastating ransomware attack"
-    outlet: IT Pro
-    date: 2020-08-01
-  - title: "Quoted on ransomware and data exfiltration"
-    outlet: BBC News
-    month: Apr 2021
-  - title: "Quoted on webcam security and working from home"
-    outlet: The Independent
-    month: Apr 2020
+    desc: Why physical security belongs in any serious approach to cyber security.
+other:
+  - title: "Potential pitfalls of MFA as passwords fade"
+    publisher: Professional Security Magazine
+    date: 2024-04-29
+    url: https://professionalsecurity.co.uk/news/interviews/potential-pitfalls-of-mfa-as-passwords-fade/
+    desc: With Google moving its apps to passwordless by default, where MFA can still be bypassed.
+  - title: "False Friends – Defending Businesses Against the Rising Tide of Social Media"
+    publisher: Finance Derivative
+    # Verified 9 Dec 2026: WordPress REST API date 2019-12-07T10:51:31 and
+    # article:published_time / JSON-LD datePublished in the Wayback copy.
+    date: 2019-12-07
+    url: https://www.financederivative.com/false-friends-defending-businesses-against-the-rising-tide-of-social-media/
+    desc: How social media and fake identities are used to target financial services firms, and how to test your resilience to it.

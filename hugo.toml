@@ -11,6 +11,7 @@ enableEmoji = true
 [permalinks]
   posts = "/posts/:slug/"
   research = "/research/:slug/"
+  notes = "/notes/:slug/"
 
 [taxonomies]
   tag = "tags"
@@ -18,7 +19,13 @@ enableEmoji = true
 
 [markup.highlight]
   style = "github-dark"
-  noClasses = true
+  # Classes rather than inline styles, so the Content Security Policy can
+  # block inline styles. The colours are in assets/css/syntax.css.
+  noClasses = false
+
+[outputs]
+  # JSON is the search index used by /search/ and the terminal's search command.
+  home = ["HTML", "RSS", "JSON"]
 
 [markup.goldmark.renderer]
   unsafe = false
@@ -27,7 +34,7 @@ enableEmoji = true
   limit = 40
 
 [params]
-  description = "James Smith (smittix), Red Team Lead at CovertSwarm. I get paid to break into things, and I publish what I find so it gets fixed. Over two decades in IT and security."
+  description = "James Smith (smittix): Red Team Lead at CovertSwarm, vulnerability researcher, creator of iNTERCEPT and radio amateur M7JZS. Over 20 years in technology and security."
   author = "James Smith"
   handle = "smittix"
   callsign = "M7JZS"
@@ -42,6 +49,9 @@ enableEmoji = true
   # GoatCounter site code, e.g. "smittix" for https://smittix.goatcounter.com.
   # Leave empty to switch analytics off. Nothing loads until this is set.
   goatcounter = ""
+  # GitHub stats (iNTERCEPT stars, forks, latest release) live in data/github/.
+  # The deploy workflow refreshes them just before each build with
+  # scripts/update-github-stats.py, and keeps the committed copy if that fails.
 
   [[params.social]]
     name = "GitHub"
@@ -66,30 +76,38 @@ enableEmoji = true
     url = "/about/"
     weight = 10
   [[menu.main]]
-    name = "posts"
-    url = "/posts/"
-    weight = 20
-  [[menu.main]]
     name = "research"
     url = "/research/"
-    weight = 30
+    weight = 20
   [[menu.main]]
     name = "projects"
     url = "/projects/"
+    weight = 30
+  [[menu.main]]
+    name = "ai"
+    url = "/ai/"
     weight = 40
   [[menu.main]]
     name = "radio"
     url = "/radio/"
     weight = 50
   [[menu.main]]
-    name = "setup"
-    url = "/setup/"
+    name = "lab"
+    url = "/lab/"
     weight = 55
+  [[menu.main]]
+    name = "writing"
+    url = "/writing/"
+    weight = 60
+  [[menu.main]]
+    name = "media"
+    url = "/media/"
+    weight = 65
   [[menu.main]]
     name = "cv"
     url = "/cv/"
-    weight = 60
+    weight = 70
   [[menu.main]]
     name = "contact"
     url = "/contact/"
-    weight = 70
+    weight = 80

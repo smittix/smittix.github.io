@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="wrap prose">
+  <header class="page-head">
+    <p class="cmd" aria-hidden="true">$ grep -ri</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{- /* Without JavaScript this is a plain GET form to DuckDuckGo, limited to this site.
+       With JavaScript, search.js searches /index.json in the browser and nothing is sent anywhere. */}}
+  <form class="search-form" id="search-form" action="https://duckduckgo.com/" method="get" role="search">
+    <label for="q">Search posts, research, projects and articles</label>
+    <div class="search-row">
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="100">
+      <input type="hidden" name="sites" value="smittix.net">
+      <button class="btn" type="submit">search</button>
+    </div>
+  </form>
+  <p class="small" id="search-note">Searches the site in your browser. Nothing you type is sent anywhere.</p>
+  <div id="search-results" aria-live="polite"></div>
+  <noscript><p class="small">JavaScript is off, so this will search the site with DuckDuckGo instead.</p></noscript>
+</section>
+{{ end }}
+{{ define "scripts" }}
+{{- $js := resources.Get "js/search.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

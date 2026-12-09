@@ -1,0 +1,91 @@
+# Media, podcasts, webinars and coverage. Every entry was opened and checked
+# on 9 Dec 2026: title, date, and that the James Smith quoted is James
+# (Bridewell / CovertSwarm). If something can't be checked, leave it out.
+# Authored articles live in data/writing.yaml, CVEs in content/research/.
+
+# Pieces by journalists that quote me. "role" is how the piece describes me.
+quotes:
+  - title: "Cyber-attack hackers threaten to share US police informant data"
+    outlet: BBC News
+    date: 2021-04-27
+    url: https://www.bbc.com/news/world-us-canada-56898711
+    note: Ransomware, and why paying doesn't help if the data was stolen before it was encrypted.
+  - title: "Camera tricks: Privacy concerns raised after massive surveillance cam breach"
+    outlet: SC Media
+    date: 2021-03-11
+    url: https://www.scworld.com/news/camera-tricks-privacy-concerns-raised-after-massive-surveillance-cam-breach
+    note: The Verkada camera breach, and what an attacker learns from watching a building's cameras.
+  - title: "Npower shuts down mobile app following data breach"
+    outlet: Computing
+    # The page shows no date. DataBreaches.net quoted it on 26 Feb 2021, so
+    # this date is only for ordering; "approx" shows the month instead.
+    date: 2021-02-25
+    approx: true
+    url: https://www.computing.co.uk/news/4027728/npower-mobile-app-breach
+    note: The Npower app breach, and how exposed the energy sector's OT is.
+  - title: "Npower shuts down mobile app following data breach….will not turn back on!"
+    outlet: Cyber News Group
+    date: 2021-02-26
+    url: https://www.cybernewsgroup.co.uk/2021/02/26/npower-shuts-down-mobile-app-following-data-breach-will-not-turn-back-on/
+    note: The same comments, picked up by Cyber News Group.
+  - title: "Why your old phone is a thief's paradise"
+    outlet: Daily Mail
+    date: 2021-01-14
+    url: https://www.dailymail.co.uk/news/article-9145033/HARRY-WALLOP-old-phone-thiefs-paradise.html
+    note: Harry Wallop gave me his "wiped" old iPhone to see what I could recover. Quite a lot, as it turned out.
+  - title: "Alexa... stalk my wife! It's the dark side of the smart-tech boom"
+    outlet: Daily Mail
+    date: 2020-11-20
+    url: https://www.dailymail.co.uk/femail/article-8968595/Its-dark-smart-tech-boom.html
+    note: How smart home kit gets misused, and how a weak device becomes a way onto the rest of a home network.
+  - title: "EasyJet hack: Passenger data could be sold on dark web after major cyber attack, experts warn"
+    outlet: The Independent
+    date: 2020-05-19
+    url: https://www.independent.co.uk/tech/easyjet-hack-passenger-data-dark-web-cyber-attack-a9522296.html
+    note: What happens to airline passenger data after a breach.
+  - title: "Is it safe to leave your webcam uncovered after using video chat apps?"
+    outlet: The Independent
+    date: 2020-04-17
+    url: https://www.independent.co.uk/life-style/webcam-zoom-privacy-safety-tech-security-hack-working-from-home-lockdown-a9469156.html
+    note: Webcam security during lockdown, and why the camera light isn't proof of anything.
+  - title: "Travelex disruption caused by devastating ransomware attack"
+    outlet: IT Pro
+    date: 2020-01-08
+    url: https://www.itpro.com/security/ransomware/354483/travelex-disruption-caused-by-devastating-ransomware-attack
+    note: How Travelex handled the attack, and whether to pay.
+  - title: "Travelex: Company cites cyber attack as key factor in administration announcement"
+    outlet: IFSEC Global
+    date: 2020-08-07
+    url: https://www.ifsecglobal.com/security/travelex-hit-by-cyber-attack/
+    note: First published when the attack happened and updated in August 2020. My comments are from the original piece.
+
+podcasts:
+  - title: "S2 E7: The Ghost in the Machine: Why Operational Technology is Everyone's Blind Spot"
+    show: "You Deserve to be Hacked (CovertSwarm)"
+    date: 2026-02-02
+    length: "51 min"
+    url: https://www.covertswarm.com/uk/resources/s2-e7-ghost-in-the-machine-operational-technology
+    short: "S2 E7: The Ghost in the Machine"
+    blurb: "why OT is everyone's blind spot, and what offensive OT testing looks like"
+    note: "With Amy Brooks, a chartered engineer who defends OT systems. How attackers get from a phishing email to a production floor, why you can't patch OT the way you patch IT, and what offensive OT testing looks like (paths, not payloads)."
+
+# No date unless one can be verified. The Bridewell one is listed as on demand.
+webinars:
+  - title: "Go on the Offensive: Enhanced Penetration Testing for Modern Threats"
+    host: Bridewell
+    url: https://www.bridewell.com/webinars/detail/go-on-the-offensive-enhanced-penetration-testing-for-modern-threats
+    when: on demand
+    note: "From my time as Head of Offensive Security. APT simulation, red teaming, social engineering and physical testing, and moving past one-and-done penetration tests."
+
+# Other people writing about my work.
+coverage:
+  - title: "Tech Minds: Testing Out A New Signals Intelligence Tool Called Intercept"
+    outlet: RTL-SDR.com
+    date: 2026-01-14
+    url: https://www.rtl-sdr.com/tech-minds-testing-out-a-new-signals-intelligence-tool-called-intercept/
+    note: "Covers the Tech Minds video, \"Intercept Radio Signals For Intelligence Gathering With An RTL SDR\", which installs iNTERCEPT on a Raspberry Pi 5."
+    video: https://www.youtube.com/watch?v=OcF1MNCpfac
+  - title: "Intercept - A SIGINT dashboard for your RTL-SDR dongle"
+    outlet: Korben
+    date: 2026-01-02
+    url: https://korben.info/en/intercept-sigint-dashboard-rtl-sdr.html

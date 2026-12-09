@@ -1,0 +1,39 @@
+# iNTERCEPT details for /projects/. Capabilities from the project README
+# (github.com/smittix/intercept, read 9 Dec 2026). Background from James's
+# CovertSwarm article, 16 Feb 2026. Stats come from data/github/ and the API.
+repo: https://github.com/smittix/intercept
+site: https://www.intercept-sigint.com/
+docs: https://github.com/smittix/intercept/tree/main/docs
+discord: https://discord.gg/EyeksEJmWE
+article: https://www.covertswarm.com/post/intercept-rf-experiment-community-sigint-platform
+licence: Apache-2.0
+started: 2025-12-19
+screenshots:
+  - src: images/intercept/dashboard
+    width: 1600
+    height: 1296
+    alt: "The iNTERCEPT start screen: a What's New panel on the left and a grid of modes on the right, grouped into SDR and RF, wireless, security and space."
+    caption: "The start screen. Pick a mode and go."
+  - src: images/intercept/satellite-tracker
+    width: 1600
+    height: 1039
+    alt: "iNTERCEPT's satellite tracker, with a polar sky plot of an ISS pass, a ground-track map, live telemetry and a list of upcoming passes."
+    caption: "Satellite tracking, here following an ISS pass."
+  - src: images/intercept/tscm
+    width: 1600
+    height: 1039
+    alt: "iNTERCEPT's TSCM counter-surveillance sweep, scoring WiFi networks, Bluetooth devices and RF signals against a baseline."
+    caption: "A TSCM sweep, comparing WiFi, Bluetooth and RF against a baseline."
+capabilities:
+  - group: Aircraft and ships
+    items: "ADS-B with a live map and history (dump1090), ACARS and VDL2 datalink messages, AIS vessel tracking with VHF DSC distress monitoring"
+  - group: Pagers, sensors and meters
+    items: "POCSAG and FLEX pagers (multimon-ng), 433 MHz weather stations, TPMS and IoT sensors (rtl_433), utility meters (rtlamr), a sub-GHz analyser for HackRF"
+  - group: Space
+    items: "NOAA APT and Meteor LRPT weather satellite images (SatDump), ISS and HF SSTV, satellite pass prediction, space weather from NOAA, NASA and HamQSL"
+  - group: WiFi, Bluetooth and drones
+    items: "Monitor-mode WiFi recon (aircrack-ng), Bluetooth discovery and tracker detection, WiFi and Bluetooth direction finding, drone Remote ID detection"
+  - group: Counter-surveillance
+    items: "TSCM sweeps that compare the RF environment against a recorded baseline"
+  - group: Everything else
+    items: "APRS (direwolf), Meshtastic, a wideband scanner, KiwiSDR WebSDR, a number stations database, remote sensor agents, offline mode and Docker"

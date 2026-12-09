@@ -1,0 +1,13 @@
+{{- /* Search index for /search/ and the terminal. Pages on this site plus external articles. */ -}}
+{{- $items := slice }}
+{{- range where site.Pages "Kind" "in" (slice "page" "section") }}
+  {{- if and .Title (not .Params.noindex) (ne .RelPermalink "/search/") }}
+    {{- $sum := .Description | default (.Summary | plainify | htmlUnescape) }}
+    {{- $items = $items | append (dict "t" .Title "u" .RelPermalink "s" (.Section | default "page") "d" (cond .Date.IsZero "" (.Date.Format "2006-01-02")) "x" (truncate 220 $sum) "k" (delimit (.Params.tags | default slice) " ")) }}
+  {{- end }}
+{{- end }}
+{{- $w := site.Data.writing }}
+{{- range $w.covertswarm }}{{ $items = $items | append (dict "t" .title "u" .url "s" "CovertSwarm" "d" (string .date) "x" .desc "k" "external") }}{{ end }}
+{{- range $w.bridewell }}{{ $items = $items | append (dict "t" .title "u" .url "s" "Bridewell" "d" (string .date) "x" .desc "k" "external") }}{{ end }}
+{{- range $w.other }}{{ $items = $items | append (dict "t" .title "u" .url "s" .publisher "d" (string .date) "x" .desc "k" "external") }}{{ end }}
+{{- $items | jsonify -}}

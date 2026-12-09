@@ -1,0 +1,31 @@
+{{- /* Structured data. One Person, referenced by id from everything else. */ -}}
+{{- $s := site.Params }}
+{{- $personID := printf "%s#person" site.BaseURL }}
+{{- $sameAs := slice }}
+{{- range $s.social }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{- $sameAs = $sameAs | append $s.qrz $s.employerURL "https://badges.fedoraproject.org/userpast/smittix" }}
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personID
+  "name" $s.author
+  "alternateName" $s.handle
+  "url" site.BaseURL
+  "image" (absURL "images/avatar-512.png")
+  "jobTitle" $s.role
+  "worksFor" (dict "@type" "Organization" "name" $s.employer "url" "https://www.covertswarm.com/")
+  "sameAs" $sameAs
+  "knowsAbout" (slice "Offensive security" "Red teaming" "Penetration testing" "Vulnerability research" "Software-defined radio" "Signals intelligence" "Amateur radio" "Linux")
+}}
+{{- $graph := slice }}
+{{- if .IsHome }}
+  {{- $graph = $graph | append (dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" $s.description "inLanguage" "en-GB" "publisher" (dict "@id" $personID)) }}
+  {{- $graph = $graph | append $person }}
+{{- else if in (slice "about" "cv") (path.Base (strings.TrimSuffix "/" .RelPermalink)) }}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" .Title "mainEntity" (dict "@id" $personID)) }}
+  {{- $graph = $graph | append $person }}
+{{- else if and .IsPage (in (slice "posts" "research") .Section) }}
+  {{- $graph = $graph | append (dict "@type" "BlogPosting" "headline" .Title "url" .Permalink "mainEntityOfPage" .Permalink "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "inLanguage" "en-GB" "author" (dict "@type" "Person" "@id" $personID "name" $s.author "url" site.BaseURL)) }}
+{{- end }}
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}

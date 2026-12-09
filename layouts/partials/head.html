@@ -1,5 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* GitHub Pages can't set response headers, so the policy goes in a meta tag.
+     No inline scripts or styles anywhere; everything is same-origin. */}}
+{{- $gc := site.Params.goatcounter }}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{{ with $gc }} https://gc.zgo.at{{ end }}; style-src 'self'; img-src 'self' data:{{ with $gc }} https://{{ . }}.goatcounter.com{{ end }}; font-src 'self'; connect-src 'self'{{ with $gc }} https://{{ . }}.goatcounter.com{{ end }}; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://duckduckgo.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {{- $title := cond .IsHome (printf "%s | %s, %s at %s" .Site.Title .Site.Params.author .Site.Params.role .Site.Params.employer) (printf "%s | %s" .Title .Site.Title) }}
 <title>{{ $title }}</title>
 {{- $desc := .Site.Params.description }}
@@ -7,6 +12,9 @@
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ .Site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex">
+{{- end }}
 <meta name="theme-color" content="#0d1117">
 <meta name="color-scheme" content="dark">
 {{- $ogType := "website" }}
@@ -41,8 +49,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1117'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%237ee787'%3E%3E_%3C/text%3E%3C/svg%3E">
 {{- end }}
 <link rel="preload" href="{{ "fonts/jbm-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{- $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- range .Site.Params.social }}{{ if .rel }}
 <link rel="{{ .rel }}" href="{{ .url }}">
 {{- end }}{{ end }}
+{{- if .IsHome }}
+{{- /* Sets html.js and the remembered terminal/plain preference before first paint. */}}
+{{- $view := resources.Get "js/view.js" | minify | fingerprint }}
+<script src="{{ $view.RelPermalink }}" integrity="{{ $view.Data.Integrity }}"></script>
+{{- end }}
+{{- partial "schema.html" . }}

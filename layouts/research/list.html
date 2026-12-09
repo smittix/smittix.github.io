@@ -1,49 +1,33 @@
 {{ define "main" }}
-{{- $w := site.Data.writing }}
 <section class="wrap prose">
   <header class="page-head">
-    <p class="cmd" aria-hidden="true">$ cat cves | sort -r</p>
+    <p class="cmd" aria-hidden="true">$ ls research | sort -r</p>
     <h1>{{ .Title }}</h1>
   </header>
   {{ .Content }}
-  <div class="table-wrap">
-    <table>
-      <caption class="sr-only">CVEs I've found and reported</caption>
-      <thead><tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">CVSS</th><th scope="col">Affected</th><th scope="col">Fixed in</th><th scope="col">Published</th></tr></thead>
-      <tbody>
-      {{- range sort .Pages "Date" "desc" }}
-        <tr>
-          <td><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a></td>
-          <td>{{ .Params.product }}</td>
-          <td><span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></td>
-          <td>{{ .Params.affected }}</td>
-          <td>{{ .Params.fixed }}</td>
-          <td><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></td>
-        </tr>
-      {{- end }}
-      </tbody>
-    </table>
-  </div>
+
+  <h2 id="cves">CVEs</h2>
+  {{- range sort .Pages "Date" "desc" }}
+  <article class="cve-card" aria-labelledby="h-{{ lower .Params.cve }}">
+    <h3 id="h-{{ lower .Params.cve }}"><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a> <span class="dim">{{ .Params.product }}</span></h3>
+    <p class="cve-sum">{{ .Description | replaceRE "^CVE-[0-9-]+: " "" }}</p>
+    <dl class="kv kv-tight">
+      <dt>class</dt><dd>{{ .Params.class }}{{ with .Params.cwe }} <span class="dim">({{ index (split . ",") 0 }})</span>{{ end }}</dd>
+      <dt>severity</dt><dd><span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></dd>
+      <dt>affected</dt><dd>{{ .Params.affected }}</dd>
+      <dt>status</dt><dd>{{ .Params.status | default .Params.fixed }}</dd>
+      <dt>published</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></dd>
+      {{- with .Params.links }}<dt>links</dt><dd>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</dd>{{ end }}
+    </dl>
+  </article>
+  {{- end }}
 
   <h2 id="acknowledgements">Acknowledgements</h2>
-  <p>Synology's bug bounty programme acknowledged me in 2020 for a vulnerability I reported while I was at Bridewell Consulting. There's no public advisory or CVE for it. I'm still on the <a href="https://www.synology.com/en-global/security/bounty_program/acknowledgement">acknowledgement list</a> (under the 2020 tab), and there's a <a href="https://web.archive.org/web/20210801033545/https://www.synology.com/en-global/security/bounty_program">copy in the Wayback Machine</a>.</p>
+  <p>Synology's Security Bug Bounty programme acknowledged me in 2020 for a vulnerability I reported while I was at Bridewell Consulting. There's no public advisory or CVE for it. I'm on the <a href="https://www.synology.com/en-global/security/bounty_program/acknowledgement">acknowledgement list</a> under the 2020 tab, and there's a <a href="https://web.archive.org/web/20210801033545/https://www.synology.com/en-global/security/bounty_program">copy in the Wayback Machine</a>.</p>
 
-  <h2 id="writing">Write-ups elsewhere</h2>
-  {{- partial "writing-list.html" . }}
-
-  <h2 id="talks">Podcasts and talks</h2>
-  <ul>
-    {{- range site.Data.talks.podcasts }}
-    <li><a href="{{ .url }}">{{ .title }}</a> <span class="dim">{{ .show }}, {{ (time .date).Format "2 Jan 2006" }}, {{ .length }}</span><br>{{ .note }}</li>
-    {{- end }}
-  </ul>
-
-  <h2 id="press">Press</h2>
-  <p>Places I've been quoted. The links live on my <a href="{{ $w.bio }}">CovertSwarm bio</a>.</p>
-  <ul>
-    {{- range $w.press }}
-    <li>{{ .title }} <span class="dim">{{ .outlet }}, {{ with .date }}{{ (time .).Format "2 Jan 2006" }}{{ else }}{{ .month }}{{ end }}</span></li>
-    {{- end }}
-  </ul>
+  <h2 id="elsewhere">Elsewhere</h2>
+  <p id="writing">Research I've written up for employers is listed on the <a href="{{ "writing/" | relURL }}">writing</a> page, alongside everything else I've written.</p>
+  <p id="talks">Podcasts, webinars and press are on the <a href="{{ "media/" | relURL }}">media</a> page.</p>
+  <p id="press" class="small">Older posts on this site, including exploit walkthroughs from 2016 to 2019, are in the <a href="{{ "posts/" | relURL }}">blog</a>.</p>
 </section>
 {{ end }}

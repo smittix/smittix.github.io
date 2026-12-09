@@ -1,0 +1,85 @@
+{
+  "fetched": "2026-12-09T10:18:23Z",
+  "repos": [
+    {
+      "name": "btrpa-scan",
+      "html_url": "https://github.com/smittix/btrpa-scan",
+      "description": "Bluetooth Low Energy (BLE) scanner with Resolvable Private Address (RPA) resolution using Identity Resolving Keys (IRKs)   ",
+      "stargazers_count": 8,
+      "forks_count": 0,
+      "language": null,
+      "fork": true,
+      "pushed_at": "2026-02-14T20:05:15Z"
+    },
+    {
+      "name": "fedorable",
+      "html_url": "https://github.com/smittix/fedorable",
+      "description": "Post install setup script for Fedora Linux",
+      "stargazers_count": 131,
+      "forks_count": 23,
+      "language": "Shell",
+      "fork": false,
+      "pushed_at": "2025-08-06T13:33:50Z"
+    },
+    {
+      "name": "HamHelp",
+      "html_url": "https://github.com/smittix/HamHelp",
+      "description": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "language": "Swift",
+      "fork": false,
+      "pushed_at": "2026-04-12T13:17:41Z"
+    },
+    {
+      "name": "intercept",
+      "html_url": "https://github.com/smittix/intercept",
+      "description": "iNTERCEPT, a free and open-source platform that unites the best signal intelligence tools into a single, accessible interface.",
+      "stargazers_count": 2512,
+      "forks_count": 365,
+      "language": "Python",
+      "fork": false,
+      "pushed_at": "2026-12-08T03:07:10Z"
+    },
+    {
+      "name": "kali-setup",
+      "html_url": "https://github.com/smittix/kali-setup",
+      "description": "A quick bash script that I created in order to speed up the creation of usable kali boxes.",
+      "stargazers_count": 18,
+      "forks_count": 3,
+      "language": "Shell",
+      "fork": false,
+      "pushed_at": "2021-10-29T15:54:33Z"
+    },
+    {
+      "name": "radman",
+      "html_url": "https://github.com/smittix/radman",
+      "description": "Native macOS RT-950 Pro radio manager with CPS import/export, USB programming, and backup workflows.",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "language": "Swift",
+      "fork": false,
+      "pushed_at": "2026-03-29T14:22:16Z"
+    },
+    {
+      "name": "smittix",
+      "html_url": "https://github.com/smittix/smittix",
+      "description": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "language": null,
+      "fork": false,
+      "pushed_at": "2026-12-05T16:06:15Z"
+    },
+    {
+      "name": "smittix.github.io",
+      "html_url": "https://github.com/smittix/smittix.github.io",
+      "description": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "language": "HTML",
+      "fork": false,
+      "pushed_at": "2026-12-09T09:22:52Z"
+    }
+  ]
+}

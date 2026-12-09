@@ -13,12 +13,17 @@
     {{- with .Params.cwe }}<dt>weakness</dt><dd>{{ . }}</dd>{{ end }}
     <dt>affected</dt><dd>{{ .Params.affected }}</dd>
     <dt>fixed in</dt><dd>{{ .Params.fixed }}</dd>
+    {{- with .Params.status }}{{ if not (hasPrefix . "Fixed") }}<dt>status</dt><dd>{{ . }}</dd>{{ end }}{{ end }}
     {{- with .Params.disclosed }}<dt>published</dt><dd>{{ . }}</dd>{{ end }}
     {{- with .Params.links }}<dt>links</dt><dd>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</dd>{{ end }}
   </dl>
   {{ .Content }}
   <footer class="post-foot">
     <p class="small">Text is <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>, code snippets are <a href="{{ "licence/" | relURL }}">MIT</a>. <a href="{{ "research/" | relURL }}">All research</a>.</p>
+    <nav class="pager" aria-label="More research">
+      {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">← {{ .Params.cve }}</a>{{ end }}
+      {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">{{ .Params.cve }} →</a>{{ end }}
+    </nav>
   </footer>
 </article>
 {{ end }}

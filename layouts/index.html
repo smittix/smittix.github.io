@@ -1,12 +1,16 @@
 {{ define "bodyclass" }}home-page{{ end }}
 {{ define "main" }}
 {{- $s := site.Params }}
-{{- $posts := first 6 (where site.RegularPages "Section" "posts") }}
+{{- $posts := first 5 (where site.RegularPages "Section" "posts") }}
 {{- $cves := sort (where site.RegularPages "Section" "research") "Date" "desc" }}
 {{- $proj := site.Data.projects.items }}
 {{- $r := site.Data.reading }}
 {{- $w := site.Data.writing }}
-<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("view")==="plain")document.documentElement.classList.add("plain-mode")}catch(e){}</script>
+{{- $gh := partialCached "github.html" "gh" }}
+{{- $ic := $gh.intercept }}
+{{- $icStars := partial "stars.html" $ic.stars }}
+{{- $icStats := partial "intercept-stats.html" . }}
+{{- $asOf := "" }}{{ with $gh.fetched }}{{ $asOf = printf "GitHub, %s" . }}{{ end }}
 <div class="wrap home">
 
   <section class="shell" id="shell" aria-label="Interactive terminal">
@@ -16,111 +20,131 @@
         <div class="out" id="out" role="log" aria-live="polite" aria-relevant="additions"></div>
         <form class="cmdline" id="cmdline" autocomplete="off">
           <label for="cmd"><span class="p-user">{{ $s.handle }}@{{ $s.callsign }}</span>:<span class="p-path">~</span>$</label>
-          <input id="cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="shell-hint">
+          <input id="cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200" aria-describedby="shell-hint">
         </form>
       </div>
     </div>
     <ul class="chips" aria-label="Run a command">
-      {{- $cmds := slice "help" "whoami" "cves" "cv" "projects" "writing" "talks" "ai" "radio" "setup" }}
-      {{- with $r.current }}{{ $cmds = $cmds | append "reading" }}{{ end }}
-      {{- $cmds = $cmds | append "contact" }}
-      {{- range $cmds }}
+      {{- range slice "help" "whoami" "research" "projects" "ai" "radio" "lab" "writing" "media" "cv" "now" "contact" }}
       <li><button class="chip" type="button" data-run="{{ . }}">{{ . }}</button></li>
       {{- end }}
+      <li><button class="chip chip-alt" type="button" data-run="plain">plain page</button></li>
     </ul>
-    <p class="shell-hint" id="shell-hint">Type <kbd>help</kbd> and press Enter, or tap a command. Tab completes, ↑ and ↓ go through history, Esc leaves the prompt. Not your thing? <button class="linkish" type="button" data-run="plain">Switch to the plain page</button>, or just scroll down.</p>
+    <p class="shell-hint" id="shell-hint">Type <kbd>help</kbd> and press Enter, or tap a command. <kbd>Tab</kbd> completes, <kbd>↑</kbd> and <kbd>↓</kbd> go through history, <kbd>Esc</kbd> leaves the prompt. Not your thing? <button class="linkish" type="button" data-run="plain">Use the plain page</button> instead. I'll remember which you prefer.</p>
   </section>
 
-  {{- /* Output for each command. Templates aren't rendered until the terminal asks for them. */}}
-  <template data-cmd="help"><pre class="block"><span class="hl">commands</span>
-<span class="k">whoami</span>who is this
-<span class="k">cves</span>CVEs and acknowledgements
+  {{- /* Output for each command. Nothing here is rendered until the terminal asks for it.
+       The text comes from the same data files and pages as the rest of the site. */}}
+  <template data-cmd="help"><pre class="block"><span class="hl">about me</span>
+<span class="k">whoami</span>the short version
 <span class="k">cv</span>roles and experience
-<span class="k">projects</span>things i build
-<span class="k">writing</span>articles and press
-<span class="k">talks</span>podcasts and talks
-<span class="k">ai</span>inference, AI tools, AI security
-<span class="k">posts</span>the blog
-<span class="k">radio</span>{{ $s.callsign }}
-<span class="k">setup</span>the shack and kit
+<span class="k">now</span>what i'm up to at the moment
+<span class="k">contact</span>how to get hold of me
+
+<span class="hl">the work</span>
+<span class="k">research</span>CVEs and write-ups
+<span class="k">projects</span>intercept and the rest
+<span class="k">ai</span>LLMs and security research
+<span class="k">blog</span>posts on this site
+<span class="k">writing</span>articles here and elsewhere
+<span class="k">media</span>press quotes, podcasts, webinars
+
+<span class="hl">off the clock</span>
+<span class="k">radio</span>{{ $s.callsign }} and the station
+<span class="k">lab</span>proxmox, radios, the dish, the printer
 {{- with $r.current }}
 <span class="k">reading</span>what i'm reading
 {{- end }}
-<span class="k">contact</span>how to reach me
-<span class="k">coffee</span>buy me a coffee
+
+<span class="hl">the shell</span>
+<span class="k">search &lt;words&gt;</span>search the site
+<span class="k">cd &lt;page&gt;</span>go to a page, e.g. cd lab
 <span class="k">ls</span>list pages
-<span class="k">cd &lt;page&gt;</span>go to a page, e.g. cd posts
-<span class="k">clear</span>clear the screen
-<span class="k">plain</span>switch to the plain page</pre></template>
+<span class="k">neofetch</span>system info, sort of
+<span class="k">history</span>what you've typed
+<span class="k">clear</span>clear the screen (or ctrl+l)
+<span class="k">plain</span>switch to the plain page
+<span class="dim">there are a few others. you'll find them.</span></pre></template>
 
   <template data-cmd="whoami"><pre class="block"><span class="ok">james smith</span>, aka smittix
-i get paid to break into things, and i publish what i find so it gets fixed.
-{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. over two decades in IT and security.
+i get paid to break into things. in my spare time, i tend to do much the same.
 
-<span class="hl">track record</span>
-<span class="k">roles</span>head of offensive security and head of penetration testing at bridewell, seven years
-           built the team from one tester to more than 20
-           led bridewell through NCSC CHECK accreditation
-           part of the CHECK team and a penetration tester at DXC; IT manager; systems administrator
-<span class="k">worked in</span>CNI, central government, OT
-           including government work under strict rules
-<span class="k">cves</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product }}){{ end }}
-           plus a <a href="{{ "research/#acknowledgements" | relURL }}">synology acknowledgement</a>, 2020
-<span class="k">built</span><a href="https://github.com/smittix/intercept">intercept</a>, an open-source SIGINT platform
-<span class="k">into</span>red teaming, hardware, AI security
-<span class="k">off duty</span>radio <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>, SDR, satellites
-<span class="k">more</span><a href="{{ "cv/" | relURL }}">/cv</a> · <a href="{{ "research/" | relURL }}">/research</a> · <a href="{{ "about/" | relURL }}">/about</a></pre></template>
+<span class="k">now</span>{{ lower $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>
+<span class="k">before</span>bridewell, 2018 to 2025. built the offensive security team from one tester to 20+, led the company through NCSC CHECK accreditation, left as head of offensive security
+<span class="k">earlier</span>CHECK team at DXC (2016 to 2018), IT manager at the health store (2006 to 2015), sysadmin before that
+<span class="k"></span><span class="dim">over 20 years in technology and security, all told</span>
+<span class="k">research</span>{{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ lower $c.Params.product | replaceRE " \\(.*\\)" "" }}){{ end }}
+<span class="k">built</span><a href="{{ "projects/#intercept" | relURL }}">intercept</a>, open-source SIGINT{{ with $icStars }} · ★ {{ . }}{{ end }}
+<span class="k">off duty</span>radio as <a href="{{ "radio/" | relURL }}">{{ $s.callsign }}</a>, SDR, satellites, local LLMs, linux, 3D printing, photography
+<span class="k">next</span><button class="linkish" type="button" data-run="research">research</button> · <button class="linkish" type="button" data-run="projects">projects</button> · <button class="linkish" type="button" data-run="ai">ai</button> · <button class="linkish" type="button" data-run="lab">lab</button> · <button class="linkish" type="button" data-run="help">help</button></pre></template>
 
-  <template data-cmd="ai"><pre class="block"><span class="k">inference</span>getting models running fast and cheap on real hardware
-<span class="k">tools</span>a handful of AI-powered tools built on top of that
-<span class="k">security</span>how AI systems get attacked, and how to stop it
-<span class="k">unreleased</span><span class="err">[REDACTED]</span> a couple of tools in the works i can't talk about yet
-more: <a href="{{ "about/#ai" | relURL }}">/about#ai</a></pre></template>
+  <template data-cmd="research"><pre class="block">{{ range $cves }}<span class="k"><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a></span>{{ lower .Params.product | replaceRE " \\(.*\\)" "" }}, {{ .Params.class | default "" | replaceRE "^Privilege" "privilege" }} · <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ lower .Params.severity }}</span>
+{{ end }}<span class="k"><a href="{{ "research/#acknowledgements" | relURL }}">synology</a></span>bug bounty acknowledgement, 2020
+more: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
 
-  <template data-cmd="projects"><pre class="block">{{ range $proj }}<a href="{{ .url }}">{{ lower .slug }}</a>{{ strings.Repeat (sub 12 (len .slug)) " " }}{{ printf "%-21s" .short }} ★ {{ .stars }}
-{{ end }}<span class="err">[REDACTED]</span>  <span class="dim">unreleased           ★ ?</span>
-<span class="err">[REDACTED]</span>  <span class="dim">unreleased           ★ ?</span>
+  <template data-cmd="projects"><pre class="block"><span class="k"><a href="{{ "projects/#intercept" | relURL }}">intercept</a></span>open-source SIGINT platform{{ with $icStats }} · {{ . }} <span class="dim">({{ lower $asOf }})</span>{{ end }}
+{{ range where $proj "featured" "!=" true }}{{ $st := "" }}{{ with .repo }}{{ with index $gh.repos . }}{{ with partial "stars.html" .stars }}{{ $st = printf " · ★ %s" . }}{{ end }}{{ end }}{{ end }}<span class="k"><a href="{{ if hasPrefix .url "/" }}{{ .url | relURL }}{{ else }}{{ .url }}{{ end }}">{{ lower .slug }}</a></span>{{ .short }}{{ $st }}{{ if .fork }} <span class="dim">(fork)</span>{{ end }}
+{{ end }}<span class="k">ai tooling</span>AI-assisted security research tooling, see <button class="linkish" type="button" data-run="ai">ai</button>
 more: <a href="{{ "projects/" | relURL }}">/projects</a></pre></template>
 
+  <template data-cmd="ai"><pre class="block">how reliably LLMs can do security research, and whether the findings stand up.
+<span class="k">research</span>autonomous vulnerability discovery: give a model a repo and some tools, see what it finds
+<span class="k">measuring</span>coverage, reliability, evidence, repeatability, agents vs talking to the model directly
+<span class="k">local</span>AMD Radeon RX 7900 XT, 20GB. models, quantisation, inference settings
+<span class="k">tools</span>e.g. llama.cpp, ollama, lm studio, codex, claude code
+<span class="k">offence</span>AI in offensive security, and testing AI systems
+<span class="k">built</span><a href="{{ "projects/#intercept" | relURL }}">intercept</a>, with AI as a coding partner
+
+I'm currently spending quite a bit of time developing and experimenting with AI-assisted security research tooling, particularly around autonomous vulnerability discovery, source code analysis and evaluating how reliably LLMs can conduct technical research.
+
+more: <a href="{{ "ai/" | relURL }}">/ai</a></pre></template>
+
   <template data-cmd="posts"><pre class="block">{{ range $posts }}{{ .Date.Format "2006-01-02" }}  <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if lt .Date.Year $s.oldBefore }} <span class="dim">(old)</span>{{ end }}
-{{ end }}all of them: <a href="{{ "posts/" | relURL }}">/posts</a></pre></template>
+{{ end }}all of them: <a href="{{ "posts/" | relURL }}">/posts</a> · elsewhere: <button class="linkish" type="button" data-run="writing">writing</button></pre></template>
 
-  <template data-cmd="cves"><pre class="block">{{ range $cves }}<a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>  {{ printf "%-20s" (lower .Params.product) }} <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ lower .Params.severity }}</span>
-{{ end }}<a href="{{ "research/#acknowledgements" | relURL }}">acknowledgement</a>  {{ printf "%-20s" "synology bounty" }} <span class="dim">2020</span>
-details: <a href="{{ "research/" | relURL }}">/research</a></pre></template>
+  <template data-cmd="writing"><pre class="block"><span class="hl">elsewhere</span> <span class="dim">{{ len $w.covertswarm }} at covertswarm, {{ len $w.bridewell }} at bridewell, {{ len $w.other }} more</span>
+{{ range first 5 (sort ($w.covertswarm | append $w.bridewell | append $w.other) "date" "desc") }}{{ (time .date).Format "2006-01-02" }}  <a href="{{ .url }}">{{ .title }}</a>
+{{ end }}<span class="hl">on this site</span>
+{{ range first 3 $posts }}{{ .Date.Format "2006-01-02" }}  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{ end }}everything: <a href="{{ "writing/" | relURL }}">/writing</a></pre></template>
 
-  <template data-cmd="writing"><pre class="block">{{ len $w.covertswarm }} pieces at covertswarm, {{ len $w.bridewell }} articles at bridewell, plus press
-{{ range $w.covertswarm }}{{ with .date }}{{ (time .).Format "2006-01-02" }}{{ else }}          {{ end }}  <a href="{{ .url }}">{{ .title }}</a>
-{{ end }}all of them: <a href="{{ "research/#writing" | relURL }}">/research#writing</a></pre></template>
+  <template data-cmd="media"><pre class="block">{{ $m := site.Data.media }}<span class="hl">quoted in</span>
+{{ range sort $m.quotes "date" "desc" }}<span class="k">{{ (time .date).Format "2006-01" }}</span>{{ lower .outlet }}: <a href="{{ .url }}">{{ .title }}</a>
+{{ end }}<span class="hl">podcasts</span>
+{{ range $m.podcasts }}<span class="k">{{ (time .date).Format "2006-01" }}</span><a href="{{ .url }}">{{ lower .short }}</a>, {{ .blurb }}
+{{ end }}<span class="hl">webinars</span>
+{{ range $m.webinars }}<span class="k">{{ .when }}</span><a href="{{ .url }}">{{ lower .title }}</a> ({{ lower .host }})
+{{ end }}articles I've written: <button class="linkish" type="button" data-run="writing">writing</button> · research: <button class="linkish" type="button" data-run="research">research</button>
+more: <a href="{{ "media/" | relURL }}">/media</a></pre></template>
 
-  <template data-cmd="talks"><pre class="block">{{ range site.Data.talks.podcasts }}<span class="k">podcast</span><a href="{{ .url }}">{{ lower .short }}</a>
-           {{ lower .show }}, {{ (time .date).Format "2006-01-02" }}
-           {{ .blurb }}
-{{ end }}all of them: <a href="{{ "research/#talks" | relURL }}">/research#talks</a></pre></template>
+  <template data-cmd="photos"><pre class="block">{{ $ph := site.Data.photos.items | default slice }}{{ if $ph }}{{ range $ph }}<span class="k">{{ .file }}</span>{{ with .caption }}{{ lower . }}{{ else }}{{ lower .alt }}{{ end }}
+{{ end }}more: <a href="{{ "photography/" | relURL }}">/photography</a>{{ else }}photography is one of the things i do for the fun of it.
+<span class="dim">there aren't any photos on the site at the minute.</span>{{ end }}</pre></template>
 
-  <template data-cmd="cv"><pre class="block"><span class="ok">{{ $s.role | lower }}</span>, {{ $s.employer }}           nov 2025 - now
-head of offensive security, bridewell    2021 - 2025
-head of penetration testing, bridewell   2019 - 2025
-  built the team from one tester to more than 20
-  led bridewell through NCSC CHECK accreditation
-penetration tester, DXC Technology
-CHECK team member, DXC Technology
-IT manager, the health store
-systems administrator, centralised services
+  <template data-cmd="cv"><pre class="block">{{ range site.Data.cv.experience }}<span class="k">{{ .span }}</span>{{ lower .org }}: {{ range $i, $r := .roles }}{{ if $i }} · {{ end }}{{ lower $r.title | replaceRE "\\(.*\\)" "" | strings.TrimSpace | replaceRE "check" "CHECK" | replaceRE "^it " "IT " }}{{ end }}
+{{ end }}<span class="k">certs</span>previously held, all lapsed: {{ range $i, $c := site.Data.cv.certs }}{{ if $i }}, {{ end }}{{ $c.short }}{{ end }}
+<span class="dim">over 20 years in technology and security, most recent first.</span>
 full cv: <a href="{{ "cv/" | relURL }}">/cv</a></pre></template>
 
-  <template data-cmd="radio"><pre class="block">callsign  <a href="{{ $s.qrz }}">{{ $s.callsign }}</a> (UK Foundation, licensed apr 2026)
-home      yaesu ft-991a, icom ic-745
-mobile    radtel rt-950 pro, radtel rt-4d (digital)
-          quansheng uv-k1(8), quansheng uv-k5(8)
-antennas  vx1000 colinear 6m/2m/70cm, 40m long wire
-more: <a href="{{ "radio/" | relURL }}">/radio</a></pre></template>
+  <template data-cmd="radio"><pre class="block"><span class="k">callsign</span><a href="{{ $s.qrz }}">{{ $s.callsign }}</a> ({{ site.Data.radio.licence }}, licensed {{ lower site.Data.radio.licensed }})
+{{ range site.Data.radio.station }}<span class="k">{{ lower .k }}</span>{{ lower .v }}
+{{ end }}more: <a href="{{ "radio/" | relURL }}">/radio</a> · <button class="linkish" type="button" data-run="lab">lab</button></pre></template>
 
-  <template data-cmd="setup"><pre class="block">the shack
-<span class="k">dish</span>krakenrf discovery (GOES, Elektro-L, Inmarsat)
-<span class="k">station</span>yaesu ft-991a, icom ic-745
-<span class="k">alert</span>ESP32 lightning display, tempest weather station
-more: <a href="{{ "setup/" | relURL }}">/setup</a></pre></template>
+  <template data-cmd="lab"><pre class="block">part radio shack, part security research lab, part workshop. rarely finished.
+<span class="k">compute</span>proxmox cluster, AMD Radeon RX 7900 XT (20GB) for <button class="linkish" type="button" data-run="ai">local AI</button>
+<span class="k">radio</span>yaesu ft-991a, icom ic-745, handhelds, RTL-SDR Blog V3 and V4 receivers. see <button class="linkish" type="button" data-run="radio">radio</button>
+<span class="k">satellites</span>krakenrf discovery dish
+<span class="k">making</span>bambu lab a1, 3D-printed enclosures, ESP32 projects
+<span class="k">hardware</span>bus pirate on SPI flash for <a href="{{ "research/cve-2024-44678/" | relURL }}">the gigastone bug</a>
+more: <a href="{{ "lab/" | relURL }}">/lab</a> (photos)</pre></template>
+
+  {{- with site.GetPage "/now" }}
+  <template data-cmd="now"><pre class="block"><span class="dim">last updated: {{ lower .Params.updated }}</span>
+{{ range split (strings.TrimSpace .RawContent) "\n\n" }}
+{{ . | markdownify | plainify }}
+{{ end }}
+more: <a href="{{ .RelPermalink }}">/now</a></pre></template>
+  {{- end }}
 
   {{- with $r.current }}
   <template data-cmd="reading"><pre class="block"><span class="k">now</span><a href="{{ .url }}">{{ .title | lower }}</a>
@@ -131,16 +155,40 @@ more: <a href="{{ "about/#reading" | relURL }}">/about#reading</a></pre></templa
   <template data-cmd="contact"><pre class="block"><span class="k">email</span>{{- partial "email.html" . }}
 {{ range $s.social }}<span class="k">{{ lower .name }}</span><a href="{{ .url }}">{{ replaceRE "^https?://(www\\.)?" "" .url | strings.TrimSuffix "/" }}</a>
 {{ end }}<span class="k">qrz</span><a href="{{ $s.qrz }}">qrz.com/db/{{ $s.callsign }}</a>
+<span class="k">bugs</span>intercept issues go on <a href="https://github.com/smittix/intercept/issues">github</a>
 <span class="k">coffee</span><a href="{{ $s.coffee }}">buymeacoffee.com/smittix</a></pre></template>
 
   <template data-cmd="coffee"><pre class="block">☕ cheers. <a href="{{ $s.coffee }}">buymeacoffee.com/smittix</a>
-it keeps intercept going.</pre></template>
+not expected, always appreciated.</pre></template>
 
-  <template data-cmd="ls"><pre class="block">{{ range site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}/</a>  {{ end }}</pre></template>
+  <template data-cmd="ls"><pre class="block">{{ range site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}/</a>  {{ end }}<a href="{{ "posts/" | relURL }}">posts/</a>  <a href="{{ "now/" | relURL }}">now/</a>  <a href="{{ "search/" | relURL }}">search/</a></pre></template>
+
+  <template data-cmd="neofetch"><pre class="block neofetch"><span class="ok">   .--.   </span>  <span class="ok">smittix</span>@<span class="ok">{{ $s.callsign }}</span>
+<span class="ok">  |o_o |  </span>  ---------------
+<span class="ok">  |:_/ |  </span>  <span class="hl">host</span>     smittix.net
+<span class="ok"> //   \ \ </span>  <span class="hl">built</span>    hugo, vanilla js, no frameworks
+<span class="ok">(|     | )</span>  <span class="hl">uptime</span>   20+ years in technology and security
+<span class="ok">/'\_   _/`\</span>  <span class="hl">role</span>     {{ lower $s.role }}, {{ lower $s.employer }}
+<span class="ok">\___)=(___/</span>  <span class="hl">cves</span>     {{ len $cves }} published
+             <span class="hl">repos</span>    intercept{{ with $icStars }} ★ {{ . }}{{ end }}, fedorable, radman, hamhelp
+             <span class="hl">radio</span>    {{ $s.callsign }}, {{ lower site.Data.radio.licence }}
+             <span class="hl">distro</span>   fedora fan since red hat linux 6
+             <span class="hl">trackers</span> {{ if $s.goatcounter }}goatcounter page counts, no cookies{{ else }}none. no cookies, no analytics{{ end }}</pre></template>
 
   <template data-cmd="joshua"><pre class="block"><span class="ok">GREETINGS PROFESSOR FALKEN.</span>
 SHALL WE PLAY A GAME?
-<span class="dim">how about a nice game of chess? (wrong film for that, but you get the idea)</span></pre></template>
+<span class="dim">how about a nice game of chess?</span></pre></template>
+
+  <template data-cmd="setec"><pre class="block"><span class="ok">SETEC ASTRONOMY</span>
+<span class="dim">rearranging...</span>
+<span class="err">TOO MANY SECRETS</span>
+<span class="dim">no black box here, just a static site. the anagram still works though.</span></pre></template>
+
+  <template data-cmd="73"><pre class="block">73 de {{ $s.callsign }}. <span class="dim">best regards, and thanks for stopping by.</span></pre></template>
+
+  <template data-cmd="cq"><pre class="block">CQ CQ CQ de {{ $s.callsign }} {{ $s.callsign }} K
+<span class="dim">...</span>
+<span class="dim">no reply. this is a web page, not a radio. try <a href="{{ $s.qrz }}">QRZ</a> instead.</span></pre></template>
 
   {{- /* The plain page. Real HTML, always in the page, readable without JavaScript. */}}
   <div class="plain" id="plain">
@@ -149,99 +197,71 @@ SHALL WE PLAY A GAME?
     <section id="whoami" class="intro" aria-labelledby="h-whoami">
       {{- partial "avatar.html" (dict "size" 128 "eager" true) }}
       <div>
-        <h1 id="h-whoami">James Smith, aka smittix</h1>
-        <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>. I get paid to break into things, and I publish what I find so it gets fixed.</p>
-        <p>Over two decades in IT and security, from systems administration and IT management through to being part of the CHECK team at DXC Technology and then leading offensive security at Bridewell. At Bridewell I spent seven years as Head of Offensive Security and Head of Penetration Testing, built the team from one tester to more than 20, and led the company through NCSC CHECK accreditation. I've worked across critical national infrastructure, central government and operational technology, some of it government work under strict rules.</p>
-        <ul>
-          <li>CVEs: {{ range $i, $c := $cves }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.cve }}</a> ({{ $c.Params.product }}){{ end }}, plus a <a href="{{ "research/#acknowledgements" | relURL }}">Synology acknowledgement</a>, 2020</li>
-          <li>I built <a href="https://github.com/smittix/intercept">iNTERCEPT</a>, an open-source SIGINT platform</li>
-        </ul>
-        <p class="dim">Off the clock I'm a radio amateur, <a href="{{ $s.qrz }}">{{ $s.callsign }}</a>. <a href="{{ "cv/" | relURL }}">CV</a> · <a href="{{ "research/" | relURL }}">Research</a> · <a href="{{ "about/" | relURL }}">More about me</a>.</p>
+        <h1 id="h-whoami">James Smith <span class="dim">//</span> smittix</h1>
+        <p class="lede">I get paid to break into things. In my spare time, I tend to do much the same.</p>
       </div>
     </section>
-
-    <section id="cves" aria-labelledby="h-cves">
-      <h2 id="h-cves">cves</h2>
-      <ul>
-        {{- range $cves }}
-        <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a>: {{ .Params.product }}, <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></li>
-        {{- end }}
-        <li><a href="{{ "research/#acknowledgements" | relURL }}">Synology Security Bug Bounty Programme</a>, acknowledged 2020</li>
-      </ul>
-      <p><a href="{{ "research/" | relURL }}">Research and write-ups</a> · <a href="{{ "cv/" | relURL }}">CV</a></p>
+    <section class="intro-text" aria-label="Introduction">
+      <p>I'm {{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a>, and I've spent over 20 years working in technology and security. Along the way I built Bridewell's offensive security team from one tester to more than 20, found vulnerabilities in software and hardware, and started <a href="{{ "projects/#intercept" | relURL }}">iNTERCEPT</a>, which got a lot bigger than I expected.</p>
+      <p>Outside work I'm usually messing about with AI, Linux, radio, electronics, 3D printing or whatever else has caught my attention. This is where I write some of it up.</p>
     </section>
 
-    <section id="cv" aria-labelledby="h-cv">
-      <h2 id="h-cv">cv</h2>
-      <p>{{ $s.role }} at <a href="{{ $s.employerURL }}">{{ $s.employer }}</a> since November 2025. <a href="{{ "cv/" | relURL }}">The long version</a>.</p>
+    <section id="research" aria-labelledby="h-research">
+      <h2 id="h-research">research</h2>
+      <ul class="entries">
+        {{- range $cves }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.cve }}</a> <span class="dim">{{ .Params.product }} · {{ .Params.class }} ·</span> <span class="sev sev-{{ lower .Params.severity }}">{{ .Params.cvss }} {{ .Params.severity }}</span></li>
+        {{- end }}
+        <li><a href="{{ "research/#acknowledgements" | relURL }}">Synology Security Bug Bounty</a> <span class="dim">acknowledgement, 2020</span></li>
+      </ul>
+      <p><a href="{{ "research/" | relURL }}">All research and write-ups</a></p>
     </section>
 
     <section id="projects" aria-labelledby="h-projects">
       <h2 id="h-projects">projects</h2>
-      <ul>
-        {{- range $proj }}
-        <li><a href="{{ .url }}">{{ .name }}</a>: {{ .short }}{{ if .fork }} (fork){{ end }}, ★ {{ .stars }}</li>
-        {{- end }}
-      </ul>
-      <p><a href="{{ "projects/" | relURL }}">All projects</a></p>
+      <div class="feature">
+        <p><a href="{{ "projects/#intercept" | relURL }}"><strong>iNTERCEPT</strong></a> {{ with $icStats }}<span class="dim">{{ . }}</span> <span class="dim small">({{ $asOf }})</span>{{ end }}</p>
+        <p>An open-source SIGINT platform. ADS-B, AIS, pagers, weather satellites, WiFi, Bluetooth, TSCM and a lot more from cheap SDR hardware, all in one web interface.</p>
+      </div>
+      <p>Also: {{ range $i, $p := where $proj "featured" "!=" true }}{{ if $i }}, {{ end }}<a href="{{ "projects/" | relURL }}#{{ $p.slug }}">{{ $p.name }}</a>{{ end }}. <a href="{{ "projects/" | relURL }}">All projects</a></p>
     </section>
 
     <section id="writing" aria-labelledby="h-writing">
       <h2 id="h-writing">writing</h2>
-      <ul>
-        {{- range first 5 $w.covertswarm }}
-        <li>{{ with .date }}<time datetime="{{ . }}" class="dim">{{ (time .).Format "2006-01-02" }}</time> {{ end }}<a href="{{ .url }}">{{ .title }}</a></li>
+      <ul class="entries">
+        {{- range first 4 (sort ($w.covertswarm | append $w.bridewell | append $w.other) "date" "desc") }}
+        <li><time datetime="{{ (time .date).Format "2006-01-02" }}" class="dim">{{ (time .date).Format "2006-01-02" }}</time> <a href="{{ .url }}">{{ .title }}</a></li>
         {{- end }}
       </ul>
-      <p><a href="{{ "research/#writing" | relURL }}">All write-ups, including Bridewell</a></p>
-    </section>
-
-    <section id="talks" aria-labelledby="h-talks">
-      <h2 id="h-talks">talks</h2>
-      <ul>
-        {{- range site.Data.talks.podcasts }}
-        <li><time datetime="{{ (time .date).Format "2006-01-02" }}" class="dim">{{ (time .date).Format "2006-01-02" }}</time> <a href="{{ .url }}">{{ .short }}</a>, {{ .show }}</li>
-        {{- end }}
-      </ul>
-      <p><a href="{{ "research/#talks" | relURL }}">Podcasts and talks</a></p>
+      <p><a href="{{ "writing/" | relURL }}">Everything I've written, here and elsewhere</a> · <a href="{{ "posts/" | relURL }}">blog</a> · <a href="{{ "media/" | relURL }}">media and speaking</a></p>
     </section>
 
     <section id="ai" aria-labelledby="h-ai">
       <h2 id="h-ai">ai</h2>
-      <p>I spend a lot of my time on AI inference: getting models running fast and cheap on real hardware. I've built a handful of tools on top of that, and since attacking things is the day job I'm just as interested in how AI systems get attacked. There are also a couple of tools in the works that I can't talk about yet. <a href="{{ "about/#ai" | relURL }}">More on that</a>.</p>
+      <p>I'm spending a lot of my time on how reliably LLMs can find real vulnerabilities on their own, how much of a codebase they actually look at, and whether what they find stands up. <a href="{{ "ai/" | relURL }}">More on the AI page</a>.</p>
     </section>
 
-    <section id="posts" aria-labelledby="h-posts">
-      <h2 id="h-posts">posts</h2>
-      <ul>
-        {{- range $posts }}
-        <li><time datetime="{{ .Date.Format "2006-01-02" }}" class="dim">{{ .Date.Format "2006-01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if lt .Date.Year $s.oldBefore }} <span class="badge old">old</span>{{ end }}</li>
+    <section id="lab" aria-labelledby="h-lab">
+      <h2 id="h-lab">radio and lab</h2>
+      <p>I'm {{ $s.callsign }}, licensed since {{ site.Data.radio.licensed }} after years of listening with SDRs. The <a href="{{ "radio/" | relURL }}">radio page</a> has the station, and the <a href="{{ "lab/" | relURL }}">lab</a> is everything else: part radio shack, part research lab, part workshop.</p>
+    </section>
+
+    <section id="more" aria-labelledby="h-more">
+      <h2 id="h-more">more</h2>
+      <ul class="entries">
+        <li><a href="{{ "about/" | relURL }}">About me</a>: where smittix came from, Fedora, films that got me into this</li>
+        <li><a href="{{ "cv/" | relURL }}">CV</a>: the professional version</li>
+        <li><a href="{{ "media/" | relURL }}">Media and speaking</a>: press quotes, a podcast and a webinar</li>
+        <li><a href="{{ "now/" | relURL }}">Now</a>: what I'm up to at the moment</li>
+        {{- with $r.current }}
+        <li><a href="{{ "about/#reading" | relURL }}">Reading</a>: {{ .title }}</li>
         {{- end }}
       </ul>
-      <p><a href="{{ "posts/" | relURL }}">All posts</a> · <a href="{{ "posts/index.xml" | relURL }}">RSS</a></p>
     </section>
-
-    <section id="radio" aria-labelledby="h-radio">
-      <h2 id="h-radio">radio</h2>
-      <p>Off the clock I'm {{ $s.callsign }}, UK Foundation licence since April 2026. Yaesu FT-991A and Icom IC-745 at home, Radtel and Quansheng handhelds when I'm out. <a href="{{ "radio/" | relURL }}">Station details</a> · <a href="{{ $s.qrz }}">QRZ</a></p>
-    </section>
-
-    <section id="setup" aria-labelledby="h-setup">
-      <h2 id="h-setup">setup</h2>
-      <p>Photos of the shack and kit, including the KrakenRF Discovery dish and the 3D-printed enclosure for the FT-991A, are on the <a href="{{ "setup/" | relURL }}">setup page</a>.</p>
-    </section>
-
-    {{- with $r.current }}
-    <section id="reading" aria-labelledby="h-reading">
-      <h2 id="h-reading">reading</h2>
-      <p>I'm currently reading <a href="{{ .url }}">{{ .title }}</a> by {{ .author }}. <a href="{{ "about/#reading" | relURL }}">More on the about page</a>.</p>
-    </section>
-    {{- end }}
 
     <section id="contact" aria-labelledby="h-contact">
       <h2 id="h-contact">contact</h2>
       <p>Email {{ partial "email.html" . }}. I'm also on {{ range $i, $x := $s.social }}{{ if $i }}, {{ end }}<a href="{{ $x.url }}"{{ with $x.rel }} rel="{{ . }}"{{ end }}>{{ $x.name }}</a>{{ end }}.</p>
-      <p>If iNTERCEPT or a post saved you some time, you can <a href="{{ $s.coffee }}">buy me a coffee</a>.</p>
     </section>
   </div>
 </div>

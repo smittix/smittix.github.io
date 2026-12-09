@@ -1,24 +1,98 @@
 {{ define "main" }}
 {{- $p := site.Data.projects }}
-<section class="wrap prose">
+{{- $i := site.Data.intercept }}
+{{- $gh := partialCached "github.html" "gh" }}
+{{- $ic := $gh.intercept }}
+<section class="wrap prose projects">
   <header class="page-head">
     <p class="cmd" aria-hidden="true">$ ls ~/projects</p>
     <h1>{{ .Title }}</h1>
+    {{ .Content }}
   </header>
-  {{ .Content }}
-  {{- range $p.items }}
-  <section class="role" id="{{ .slug }}">
-    <h2>{{ .name }}</h2>
-    <p class="when">{{ with .lang }}{{ . }} · {{ end }}{{ with .licence }}{{ . }} · {{ end }}★ {{ .stars }}{{ if .fork }} · fork{{ end }}</p>
+
+  <section class="feature-block" id="intercept" aria-labelledby="h-intercept">
+    <h2 id="h-intercept">iNTERCEPT</h2>
+    <p class="lede">An open-source signals intelligence platform. It takes the SDR and RF tools I'd otherwise be juggling in a dozen terminal windows and puts them behind one web interface.</p>
+    <dl class="stats" aria-label="iNTERCEPT on GitHub">
+      {{- if ne $ic.stars nil }}<div><dt>stars</dt><dd>{{ lang.FormatNumber 0 $ic.stars }}</dd></div>{{ end }}
+      {{- if ne $ic.forks nil }}<div><dt>forks</dt><dd>{{ $ic.forks }}</dd></div>{{ end }}
+      {{- with $ic.release }}{{ if .tag }}
+      <div><dt>latest release</dt><dd><a href="{{ .url }}">{{ .tag }}</a>{{ with .date }} <span class="dim">{{ .Format "2 Jan 2006" }}</span>{{ end }}</dd></div>
+      {{- end }}{{ end }}
+      {{- if $ic.contributors }}
+      <div><dt>contributors</dt><dd>{{ $ic.contributors }} besides me</dd></div>
+      {{- end }}
+      <div><dt>licence</dt><dd>{{ $i.licence }}</dd></div>
+    </dl>
+    <p class="links"><a href="{{ $i.repo }}">GitHub</a> · <a href="{{ $i.site }}">intercept-sigint.com</a> · <a href="{{ $i.docs }}">Documentation</a> · <a href="{{ $i.discord }}">Discord</a> · <a href="{{ $i.repo }}/releases">Releases</a></p>
+
+    {{- with index $i.screenshots 0 }}
+    <figure class="fig wide">
+      <picture>
+        <source type="image/webp" srcset="{{ printf "%s.webp" .src | relURL }}">
+        <img src="{{ printf "%s.jpg" .src | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>{{ .caption }}</figcaption>
+    </figure>
+    {{- end }}
+
+    <h3>Why I built it</h3>
+    <p>I've always been fascinated by RF, but digging into it means one tool for ADS-B, another for AIS, another for pagers, another for WiFi. Some run in a terminal, some in a browser, some don't bother with documentation. iNTERCEPT is my answer to all that window-juggling.</p>
+    <p>It started in December 2025 as an experiment with AI coding tools. The first thing worked, then the next, and at some point it stopped being a toy. Over Christmas a YouTube video picked it up and my quiet break turned into GitHub issues and feature requests. It passed 1,100 stars within weeks, a Discord community grew into the hundreds, and contributors started suggesting improvements and new modules. It's been open source from the start because the RF and security communities have given me a lot, and this is a way of giving some of it back.</p>
+
+    <h3>What it does</h3>
+    <ul>
+      {{- range $i.capabilities }}
+      <li><strong>{{ .group }}:</strong> {{ .items }}.</li>
+      {{- end }}
+    </ul>
+    <p>Most of it works with a basic RTL-SDR dongle. Anything SoapySDR supports will work too, with the right module, and the WiFi and Bluetooth modes need suitable adapters. It runs on Linux and macOS, natively or in Docker, and there's a setup wizard that installs the tools you pick.</p>
+
+    <div class="fig-row">
+      {{- range after 1 $i.screenshots }}
+      <figure class="fig">
+        <a href="{{ printf "%s.jpg" .src | relURL }}"><picture>
+          <source type="image/webp" srcset="{{ printf "%s.webp" .src | relURL }}">
+          <img src="{{ printf "%s.jpg" .src | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+        </picture></a>
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+
+    <h3>Community</h3>
+    <p>Bug reports and ideas go in <a href="{{ $i.repo }}/issues">GitHub issues</a>, and pull requests are welcome. {{ if $ic.contributors }}{{ $ic.contributors }} people other than me have had code merged so far. {{ end }}Most of the day-to-day chat happens on <a href="{{ $i.discord }}">Discord</a>. It's also been <a href="{{ "media/#coverage" | relURL }}">written up by other people</a>, and I wrote about <a href="{{ $i.article }}">how it came about</a> on the CovertSwarm blog.</p>
+    <p class="small">Figures from GitHub{{ with $gh.fetched }} as of {{ . }}{{ end }}, updated when the site is built. Screenshots from the project's documentation.</p>
+  </section>
+
+  {{- range $p.categories }}
+  {{- $cat := .id }}
+  {{- $items := where (where $p.items "cat" $cat) "featured" "!=" true }}
+  {{- with $items }}
+  <h2 id="{{ $cat }}">{{ (index (where $p.categories "id" $cat) 0).name }}</h2>
+  {{- range . }}
+  <section class="role project" id="{{ .slug }}">
+    <h3>{{ .name }}{{ if .fork }} <span class="badge">fork</span>{{ end }}{{ if .old }} <span class="badge old">old</span>{{ end }}</h3>
+    {{- $st := "" }}{{ with .repo }}{{ with index $gh.repos . }}{{ with partial "stars.html" .stars }}{{ $st = printf "★ %s" . }}{{ end }}{{ end }}{{ end }}
+    {{- $meta := slice }}{{ with .lang }}{{ $meta = $meta | append . }}{{ end }}{{ with .licence }}{{ $meta = $meta | append . }}{{ end }}{{ with $st }}{{ $meta = $meta | append . }}{{ end }}
+    {{- with $meta }}<p class="when">{{ delimit . " · " }}</p>{{ end }}
     <p>{{ .blurb }}</p>
-    <p><a href="{{ .url }}">Code on GitHub</a>{{ with .site }} · <a href="{{ . }}">{{ replaceRE "^https?://(www\\.)?([^/]+)/?$" "$2" . }}</a>{{ end }}{{ with .article }} · <a href="{{ . }}">CovertSwarm write-up</a>{{ end }}</p>
+    {{- if hasPrefix .url "/" }}
+    <p><a href="{{ .url | relURL }}">Photos and details</a></p>
+    {{- else }}
+    <p><a href="{{ .url }}">Code on GitHub</a>{{ with .site }} · <a href="{{ . }}">{{ replaceRE "^https?://(www\\.)?([^/]+)/?$" "$2" . }}</a>{{ end }}</p>
+    {{- end }}
   </section>
   {{- end }}
-  <section class="role" id="redacted">
-    <h2>[REDACTED]</h2>
-    <p class="when">unreleased</p>
-    <p>A couple of things in the works that I can't talk about yet. Ask me again later.</p>
+  {{- end }}
+  {{- if eq $cat "ai" }}
+  <h2 id="ai">AI</h2>
+  <section class="role project" id="ai-tooling">
+    <h3>AI research tooling</h3>
+    <p>I&rsquo;m currently spending quite a bit of time developing and experimenting with AI-assisted security research tooling, particularly around autonomous vulnerability discovery, source code analysis and evaluating how reliably LLMs can conduct technical research. More on the <a href="{{ "ai/" | relURL }}">AI page</a>.</p>
   </section>
-  <p class="small">Star counts as of {{ $p.asof }}. Everything else is on <a href="https://github.com/smittix">GitHub</a>.</p>
+  {{- end }}
+  {{- end }}
+  <p class="small">Everything else is on <a href="https://github.com/smittix">GitHub</a>.</p>
 </section>
 {{ end }}

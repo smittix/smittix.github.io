@@ -11,7 +11,10 @@
     </p>
     {{- end }}
   </header>
-  {{- if and (eq .Section "posts") (lt .Date.Year .Site.Params.oldBefore) }}
+  {{- /* Historical notice: automatic for posts before oldBefore. Set historical: true or false in front matter to override. */}}
+  {{- $old := and (eq .Section "posts") (lt .Date.Year .Site.Params.oldBefore) }}
+  {{- with .Params.historical }}{{ $old = . }}{{ end }}{{ if eq .Params.historical false }}{{ $old = false }}{{ end }}
+  {{- if $old }}
   {{- partial "old-note.html" . }}
   {{- end }}
   {{ .Content }}

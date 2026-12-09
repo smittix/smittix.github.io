@@ -1,0 +1,11 @@
+# Photography gallery for /photography/ and the terminal's photos command.
+# Empty until James supplies photos. Add them with scripts/add-photo.sh,
+# which strips EXIF/GPS and makes the web sizes, then add an entry here and
+# set draft: false in content/photography.md.
+#
+#   - file: harbour-dusk        # static/images/photos/<file>{,-thumb}.{jpg,webp}
+#     width: 2000               # size of the full image
+#     height: 1333
+#     alt: "What's in the photo, for screen readers"
+#     caption: "Optional. Only if James has one."
+items: []
